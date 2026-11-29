@@ -1033,6 +1033,25 @@ button.gsearch span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:elli
 .wt-all{flex:none;margin:0 0 7px;height:24px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);font-size:12px;cursor:pointer;white-space:nowrap}
 .wt-all:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
 .split-d{top:calc(var(--top) + var(--wtabs) + 8px)}
+/* 어뷰징 관리 */
+.ab-cc{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;background:var(--info-bg);color:var(--info);font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.ab-t tbody tr{cursor:pointer} .ab-t tbody tr:hover,.ab-t tbody tr:focus-visible{background:var(--brand-50);outline:0}
+.ab-t td{white-space:nowrap}
+.ab-ms{display:flex;flex-wrap:wrap;gap:4px}
+.ab-ms span{height:22px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;font-size:11.5px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);text-decoration:line-through}
+.ab-ms span.on{background:var(--info-bg);color:var(--info);border-color:transparent;text-decoration:none;font-weight:600}
+.ab-sgl{display:flex;flex-wrap:wrap;gap:6px} .ab-sgl>span{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.ab-bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:180px}
+.ab-bc{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;height:100%;text-align:center;font-size:11px;color:var(--muted)}
+.ab-bk{display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:4px 4px 0 0;overflow:hidden}
+.ab-bk i{display:block;width:100%} .ab-bk i.s{background:var(--brand)} .ab-bk i.w{background:var(--brand-100)}
+.ab-lg{display:flex;gap:14px;margin-top:12px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.ab-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px} .ab-lg i.s{background:var(--brand)} .ab-lg i.w{background:var(--brand-100)}
+.ab-wl{display:grid;gap:8px}
+.ab-w{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:inherit;font-size:13px;font-weight:600}
+.ab-w:hover{border-color:var(--brand)} .ab-w.hi{border-left:3px solid var(--bad)} .ab-w .r{margin-left:auto;font-weight:500;font-size:12px;color:var(--ink-2)}
+.ab-h4{margin:20px 0 12px;font-size:14px} .ab-h4 .muted{font-weight:400;font-size:12.5px}
+.ab-tl li.me .t{color:var(--brand)} .ab-tl li.me .dot{box-shadow:0 0 0 3px var(--brand-100)}
 </style>
 </head>
 <body>
@@ -1364,7 +1383,7 @@ const LOGS = [
  ['11-01 09:02:41','hi-master','마스터','211.234.10.5','보관기간 변경','미개통 보관 30일 (변경 없음 → 확인)','hi'],
  ['10-31 16:22:09','vn-gm','총괄','113.160.92.7','엑셀 다운로드','여권인증 이력 · 61건 · 마스킹 유지','vn'],
 ].map(l => ({ dt:'2026-' + l[0], id:l[1], lv:l[2], ip:l[3], act:l[4], target:l[5], scope:l[6] }));
-const LOG_KIND = { '로그인':/로그인|메일 인증|잠금/, '개인정보 열람':/마스킹|원문/, '다운로드':/다운로드|발급/, '서류':/서류/, '개통 · 삭제':/개통|삭제/, '계정':/계정|잠금 해제/, '정책':/보관기간/, '이용 · 과금':/확장팩|유료|한도|용량/ };
+const LOG_KIND = { '로그인':/로그인|메일 인증|잠금/, '개인정보 열람':/마스킹|원문/, '다운로드':/다운로드|발급/, '서류':/서류/, '개통 · 삭제':/개통|삭제/, '계정':/계정|잠금 해제/, '정책':/보관기간/, '이용 · 과금':/확장팩|유료|한도|용량/, '어뷰징':/어뷰징/ };
 
 /* =====================================================================
    STATE
@@ -1567,12 +1586,13 @@ const MENU = [
   { sec:'서비스' }, { id:'start', l:'여권인증', i:'scan', only:['master','general','sub'] }, { id:'history', l:'인증결과', i:'shield' },
   { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] },
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
+  { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
 ];
 const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboard' : 'login'));
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
    계정마다 저장(a.perm = { 메뉴: 'vcedx' }), 발급 관리자는 자기 권한 안에서만 부여. 대시보드 조회는 항상 허용 */
 const OPS = [['v','조회','View'],['c','등록','Create'],['e','수정','Edit'],['d','삭제','Delete'],['x','다운로드','Download / Export']];
-const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx' };
+const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx' };
 const STAFF_DEF = { dashboard:'v', start:'vc', history:'vce', usage:'v', retention:'v', logs:'v' };
 const lvMenus = lv => MENU.filter(m => m.id && (lv === 'staff' ? (!m.only || m.only.includes('sub')) && m.id !== 'accounts' : !m.only || m.only.includes(lv)));
 const permDef = lv => Object.fromEntries(lvMenus(lv).map(m => [m.id, lv === 'staff' ? (STAFF_DEF[m.id] || '') : PERM_OPS[m.id]]));
@@ -1609,7 +1629,7 @@ function render() {
   if (p === 'issue') { location.hash = arg ? '#/customer/' + arg : '#/history'; return; } /* C4 독립 메뉴 제거 → 고객 상세 */
   let body;
   if (!allowed(p)) body = Denied(p);
-  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs })[p]?.() ?? Dashboard();
+  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg) })[p]?.() ?? Dashboard();
   root.innerHTML = Shell(p, Banner(p) + body, arg);
   if (r !== lastR) window.scrollTo(0, 0); lastR = r;
   bindPage(p); roPaint(p);
@@ -1631,12 +1651,15 @@ function roPaint(p) {
 function crumb(p, arg) {
   const m = MENU.find(x => x.id === p);
   if (p === 'customer') return ['서비스', '인증결과', arg || ''];
+  if (m?.kids) return ['보안', m.l, (m.kids.find(k => k[0] === arg) || m.kids[0])[1]];
   if (!m || p === 'dashboard') return ['대시보드'];
   return [MENU.slice(0, MENU.indexOf(m)).reverse().find(x => x.sec)?.sec || '', m.l].filter(Boolean);
 }
 function Shell(p, body, arg) {
   const vis = MENU.filter(m => m.sec || allowed(m.id)).filter((m, i, l) => !m.sec || (l[i + 1] && !l[i + 1].sec));
   const nav = vis.map(m => m.sec ? `<div class="nav-sec">${m.sec}</div>`
+    : m.kids ? `<div class="nav-g ${p === m.id ? 'open' : ''}"><a class="nav-btn ${p === m.id ? 'has' : ''}" href="#/${m.id}/${m.kids[0][0]}" title="${m.l}">${ic(m.i)}<span>${m.l}</span>${ic('chev', 'chev')}</a>
+      <div class="nav-sub">${m.kids.map(([k, l]) => `<a href="#/${m.id}/${k}" class="${p === m.id && (arg || m.kids[0][0]) === k ? 'on' : ''}">${l}</a>`).join('')}</div></div>`
     : `<a class="nav-btn ${p === m.id || (p === 'customer' && m.id === 'history') ? 'on' : ''}" href="#/${m.id}" title="${m.l}">${ic(m.i)}<span>${m.l}</span></a>`).join('');
   const fl = S.mini ? '메뉴 펼치기' : '메뉴 접기';
   const cr = crumb(p, arg), R = ROLES[S.role], M = me();
@@ -1665,6 +1688,230 @@ function Shell(p, body, arg) {
 const PH = (title, desc, acts = '', pre = '') => `<div class="ph"><div>${pre}<h1>${title}</h1>${desc ? `<p>${desc}</p>` : ''}</div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
 const KPI = (l, v, u, d, icon, cls = '') => `<div class="card kpi ${cls}"><div class="l">${icon ? ic(icon) : ''}${l}</div><div class="v">${v}<small>${u}</small></div>${d ? `<div class="d">${d}</div>` : ''}</div>`;
 const Card = (title, body, opt = {}) => `<section class="card" ${opt.style ? `style="${opt.style}"` : ''}><div class="card-h"><h3>${title}</h3>${opt.sub ? `<span class="sub">${opt.sub}</span>` : ''}${opt.r ? `<div class="r">${opt.r}</div>` : ''}</div><div class="${opt.flush ? '' : 'card-b'}">${body}</div></section>`;
+/* =====================================================================
+   어뷰징 관리 (KT 통합 어드민) — SIGNION 백오피스 Abuse Monitor와 같은 AI 서버 데이터를 대리점 범위로 조회
+   하위 메뉴: 어뷰징 모니터링 · 국가별 모니터링 · 탐지 · 차단 정책 · 어뷰징 이벤트 조회 · 어뷰징 로그 · 상세 이력
+   판정 · 제한 · 룰 · 국가 감시 · 정책 변경은 SIGNION 보안팀(백오피스)이 처리 → 여기서는 조회 · 다운로드만
+   조회 범위: KT 헤드마스터 = 전체 대리점 / 마스터 = 자기 대리점 (총괄 · 서브 · 직원은 메뉴 없음). 데이터는 모두 가상
+   ===================================================================== */
+const AB_RULES = [
+  ['R01','토큰 재사용','보통','자격증명','차단',1.5,3], ['R03','요청 재전송·변조','높음','자격증명','차단',1,2], ['R05','얼굴 위변조 (PAD)','매우 높음','계정','차단',1,2],
+  ['R06','딥페이크·영상 주입','매우 높음','계정','모니터링',1,2], ['R07','에뮬레이터·루팅 기기','높음','기기','차단',1,2], ['R08','여권 위변조','매우 높음','여권','차단',1,2],
+  ['R09','재시도 중 신원 변경','높음','기기','차단',1,2.5], ['R10','동일 얼굴 다중 신원','매우 높음','여권','차단',1,2], ['R11','반복 시도','보통','계정','모니터링',1.5,4],
+  ['R12','동일 기기 다중 계정','높음','기기','차단',1.5,3], ['R13','IP·위치 불일치','보통','계정','모니터링',1.5,4], ['R14','실패 다수 후 성공','높음','계정','차단',1.5,3],
+].map(([code, name, sev, kind, mode, susp, blk]) => ({ code, name, sev, kind, mode, susp, blk }));
+const AB_RULE = Object.fromEntries(AB_RULES.map(r => [r.code, r]));
+const AB_SIGS = {
+  R01:[['ABU_001','강','이미 사용한 발행 토큰으로 인증 요청'],['ABU_002','약','토큰 발급 IP와 요청 IP가 다름']], R03:[['ABU_004','강','요청 서명(HMAC) 불일치'],['ABU_005','약','같은 nonce로 요청 재전송']],
+  R05:[['ABU_009','강','라이브니스 실패 — 화면 재촬영 패턴'],['ABU_010','약','라이브니스 점수 경계값 (0.51)']], R06:[['ABU_006','강','가상 카메라 장치 감지'],['ABU_007','강','딥페이크 점수 0.92 (기준 0.80)'],['ABU_024','약','영상 프레임 반복 패턴']],
+  R07:[['ABU_011','강','에뮬레이터 실행 환경'],['ABU_012','약','루팅 · 탈옥 흔적']], R08:[['ABU_013','강','MRZ 체크디지트 불일치'],['ABU_014','강','NFC 칩 서명 검증 실패'],['ABU_015','약','여권 사진 영역 합성 흔적']],
+  R09:[['ABU_016','강','재시도 중 여권번호 변경'],['ABU_017','약','재시도 중 얼굴 유사도 급락']], R10:[['ABU_018','강','같은 얼굴 · 다른 여권으로 인증']], R11:[['ABU_019','약','10분 안에 5회 이상 시도']],
+  R12:[['ABU_020','약','같은 기기에서 3번째 계정']], R13:[['ABU_021','약','접속 국가와 여권 국적 불일치']], R14:[['ABU_022','약','실패 4회 뒤 성공'],['ABU_023','강','실패 뒤 다른 얼굴로 성공']],
+};
+/* 국가별 모니터링 — 단계 · 가중치 · 의심 기준 조정 · NFC · 갤러리 업로드 · 딥페이크 검증 · 성공 표본 검토 · 사유 · 수정 */
+const AB_CC = { VNM:'베트남', NPL:'네팔', MNG:'몽골', UZB:'우즈베키스탄', KHM:'캄보디아', IDN:'인도네시아' };
+const AB_WATCH = [
+  ['VNM','집중 감시',1.5,'-20%','필수','차단','독립 검증','10%','최근 30일 딥페이크 · 여권 위변조 급증','2026-11-02 14:20'],
+  ['NPL','집중 감시',1.5,'-20%','필수','차단','독립 검증','10%','타인 여권 대리 인증 반복','2026-11-02 14:20'],
+  ['MNG','주의',1.2,'-10%','선택','차단','기본','5%','위변조 여권 유통 제보 (11월)','2026-11-01 16:45'],
+  ['UZB','주의',1.2,'-10%','선택','허용','기본','5%','동일 기기 다중 계정 증가','2026-10-15 10:00'],
+  ['KHM','기본',1,'0%','선택','허용','기본','0%','','2026-10-15 10:00'], ['IDN','기본',1,'0%','선택','허용','기본','0%','','2026-10-15 10:00'],
+].map(([cc, level, w, adj, nfc, gal, deep, sample, why, upd]) => ({ cc, level, w, adj, nfc, gal, deep, sample, why, upd }));
+const AB_W = Object.fromEntries(AB_WATCH.map(w => [w.cc, w]));
+const AB_POL = { strong:1, weak:0.5, autoHours:24, approve:'영구 차단 · 여권 단위 제한은 2차 승인', sla:'매우 높음 1시간 · 높음 4시간 · 보통 24시간', fpWarn:30, keepEv:365, keepCase:1095, upd:'2026-10-15 10:00' };
+const AB_NOW = new Date(TODAY + 'T10:30:00');
+const abT = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const abMs = at => new Date(at.replace(' ', 'T')).getTime();
+const AB = (() => {
+  let sd = 20261103; const r = () => (sd = (sd * 16807) % 2147483647, (sd - 1) / 2147483646), pk = a => a[Math.floor(r() * a.length)], rn = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const wp = l => { let t = l.reduce((x, [, w]) => x + w, 0) * r(); for (const [k, w] of l) if ((t -= w) <= 0) return k; return l[0][0]; };
+  const OFFW = [['vn-hn', 24], ['vn-hcm', 20], ['vn-dn', 9], ['np-ktm', 16], ['np-pkr', 7], ['mn-ub', 12]];
+  const RW = [['R01', 3], ['R03', 4], ['R05', 9], ['R06', 8], ['R07', 5], ['R08', 10], ['R09', 6], ['R10', 4], ['R11', 8], ['R12', 5], ['R13', 6], ['R14', 7]];
+  const KIND = { 계정:'ac', 여권:'pp', 자격증명:'cr', 기기:'dv' }, hex = () => Math.floor(r() * 0xffffff).toString(16).padStart(6, '0');
+  const staff = ['SIGNION 보안팀 이서연', 'SIGNION 보안팀 김도현', 'SIGNION 보안팀 박지훈'];
+  const EV = [], CS = [], LM = []; let refN = 0;
+  for (let i = 0; i < 150; i++) {
+    const office = wp(OFFW), cc = r() < .9 ? OFF_CC[office] : pk(['UZB', 'KHM', 'IDN']), rule = wp(RW), R = AB_RULE[rule], w = AB_W[cc].w;
+    const n = wp([[1, 40], [2, 30], [3, 20], [4, 10]]), sigs = AB_SIGS[rule], tid = KIND[R.kind] + '_' + hex();
+    let t = AB_NOW.getTime() - Math.pow(r(), 1.6) * 30 * 864e5 - 20 * 60000, s = 0;
+    const susp = Math.round(R.susp * (1 + (parseInt(AB_W[cc].adj, 10) || 0) / 100) * 100) / 100;
+    const evs = Array.from({ length:n }, (_, j) => { if (j) t += rn(20, 1800) * 1000; const [code, sig, desc] = pk(sigs); s += (sig === '강' ? AB_POL.strong : AB_POL.weak) * w;
+      return { at:abT(new Date(t)), code, sig, desc, rule, rname:R.name, tid, kind:R.kind, cc, office, ag:agOf(office), score:Math.round((sig === '강' ? AB_POL.strong : AB_POL.weak) * w * 100) / 100, total:Math.round(s * 100) / 100, ref:'AB' + String(26110000 + 7310 + (refN++) * 37) }; });
+    if (abMs(evs.at(-1).at) > AB_NOW.getTime()) continue;
+    EV.push(...evs);
+    const hit = evs.findIndex(e => e.total >= susp); if (hit < 0) continue;
+    const c = { rule, rname:R.name, sev:R.sev, kind:R.kind, tid, cc, office, ag:agOf(office), events:evs, score:evs.at(-1).total, susp, blk:R.blk, created:evs[hit].at, hist:[{ at:evs[hit].at, who:'AI 서버', act:'케이스 생성', what:`의심 기준(${susp}) 초과 — 케이스 생성` }] };
+    const bi = evs.findIndex(e => e.total >= R.blk);
+    if (R.mode === '차단' && bi >= 0) { const at = evs[bi].at; c.hist.push({ at, who:'AI 서버', act:'자동 제한', what:`차단 기준(${R.blk}) 초과 — 자동 제한 ${AB_POL.autoHours}시간` });
+      LM.push({ tid, kind:R.kind, cc, office, ag:c.ag, lkind:'인증 차단', from:at, until:abT(new Date(abMs(at) + AB_POL.autoHours * 36e5)), by:'AI 서버 (자동)', why:`${rule} 차단 기준 초과`, c }); }
+    const ageH = (AB_NOW - abMs(c.created)) / 36e5;
+    if (ageH < 6 && r() < .6) c.st = '대기';
+    else if (ageH < 20) { c.st = '검토중'; c.owner = pk(staff); c.hist.push({ at:abT(new Date(abMs(c.created) + rn(5, 50) * 60000)), who:c.owner, act:'검토 시작', what:'검토 시작' }); }
+    else { c.st = '처리 완료'; c.owner = pk(staff); const fp = r() < ({ R11:.4, R13:.5, R01:.2, R14:.3 }[rule] || .12); c.verdict = fp ? '오탐' : '어뷰징 확정';
+      const at = abT(new Date(abMs(c.created) + rn(30, 600) * 60000)); c.doneAt = at;
+      c.lim = fp ? '' : R.sev === '매우 높음' ? '인증 차단 30일' : R.sev === '높음' ? '인증 차단 7일' : '추가 인증 필수 30일';
+      c.memo = fp ? pk(['본인 재촬영 후 정상 인증 확인', '대리점 확인 — 정상 고객 (조명 문제)']) : pk(['여권 원본 확인 요청 후 미응답', '같은 기기에서 다른 신원 반복 확인', '합성 흔적 육안 확인']);
+      c.hist.push({ at, who:c.owner, act:c.verdict, what:`${c.verdict}${c.lim ? ' · ' + c.lim : ''} — ${c.memo}` });
+      if (c.lim) { const d = parseInt(c.lim.replace(/\D/g, ''), 10); LM.push({ tid, kind:R.kind, cc, office, ag:c.ag, lkind:c.lim.startsWith('추가') ? '추가 인증 필수' : '인증 차단', from:at, until:abT(new Date(abMs(at) + d * 864e5)), by:c.owner, why:`판정 — ${c.memo}`, c }); } }
+    CS.push(c);
+  }
+  CS.sort((a, b) => a.created.localeCompare(b.created)); CS.forEach((c, i) => { c.cid = 'CASE-' + (2619 - (CS.length - 1 - i)); c.events.forEach(e => e.cid = c.cid); });
+  LM.sort((a, b) => a.from.localeCompare(b.from)); const nowS = abT(AB_NOW);
+  LM.forEach((l, i) => { l.lid = 'LM-' + String(301 + i).padStart(4, '0'); l.cid = l.c.cid; delete l.c; l.st = l.until < nowS ? '기간 만료' : '적용중'; });
+  const lift = LM.filter(l => l.st === '적용중')[2]; if (lift) { lift.st = '해제'; lift.liftAt = abT(new Date(abMs(lift.from) + 3 * 36e5)); lift.liftBy = 'SIGNION 보안팀 김도현'; lift.liftWhy = '대리점 요청 — 고객 여권 원본 확인 완료'; }
+  EV.sort((a, b) => b.at.localeCompare(a.at));
+  /* 로그 · 상세 이력 */
+  const LG = [];
+  CS.forEach(c => c.hist.forEach(h => LG.push({ at:h.at, cat:'케이스', act:h.act, ref:c.cid, tid:c.tid, kind:c.kind, cc:c.cc, office:c.office, ag:c.ag, who:h.who, what:h.what })));
+  LM.forEach(l => { if (l.liftAt) LG.push({ at:l.liftAt, cat:'차단 · 제한', act:'제한 해제', ref:l.lid, tid:l.tid, kind:l.kind, cc:l.cc, office:l.office, ag:l.ag, who:l.liftBy, what:`${l.lkind} 해제 (${l.cid}) — ${l.liftWhy}` }); });
+  [['2026-10-15 10:00:00', '공통 정책', '정책 적용', 'POLICY', '어뷰징 정책 최초 적용 — 강 1점 · 약 0.5점 · 자동 제한 24시간', '', '강 1 · 약 0.5 · 자동 24h'],
+   ['2026-10-15 10:00:00', '탐지 룰', '룰 적용', 'R01~R14', '탐지 룰 AI 서버 배포', '', '차단 모드 9 · 모니터링 3'],
+   ['2026-11-01 16:45:00', '국가별 모니터링', '감시 단계 변경', 'MNG', '몽골 기본 → 주의 · 갤러리 업로드 차단', '기본 · ×1.0 · 갤러리 허용', '주의 · ×1.2 · 갤러리 차단'],
+   ['2026-11-02 09:10:00', '탐지 룰', '기준 변경', 'R06', 'R06 딥페이크·영상 주입 — 차단 → 모니터링 모드', '차단 모드 · 의심 1.5 · 차단 3', '모니터링 모드 · 의심 1 · 차단 2'],
+   ['2026-11-02 14:20:00', '국가별 모니터링', '감시 단계 변경', 'VNM', '베트남 주의 → 집중 감시 · 가중치 ×1.2 → ×1.5', '주의 · ×1.2 · -10%', '집중 감시 · ×1.5 · -20% · NFC 필수'],
+   ['2026-11-02 14:20:00', '국가별 모니터링', '감시 단계 변경', 'NPL', '네팔 기본 → 집중 감시 · 가중치 ×1.0 → ×1.5', '기본 · ×1.0 · 0%', '집중 감시 · ×1.5 · -20% · NFC 필수']]
+    .forEach(([at, cat, act, ref, what, before, after]) => LG.push({ at, cat, act, ref, cc:cat === '국가별 모니터링' ? ref : '', who:'SIGNION 보안팀', what, before, after, all:true }));
+  LG.sort((a, b) => b.at.localeCompare(a.at)); LG.forEach((x, i) => x.id = 'lg' + i);
+  return { EV, CS, LM, LG };
+})();
+const AB_KIDS = [['home', '어뷰징 모니터링'], ['country', '국가별 모니터링'], ['policy', '탐지 · 차단 정책'], ['event', '어뷰징 이벤트 조회'], ['log', '어뷰징 로그 · 상세 이력']];
+const abF = () => S.ab ||= { per:'30', ag:'', cc:'', rule:'', cat:'', q:'', ptab:'rule' };
+/* 조회 범위 — 마스터: 자기 대리점 / 헤드마스터: 전체 (대리점 선택 가능). 공통 설정 이력(all)은 모두 */
+const abIn = x => x.all || (inScope(x.office) && (!abF().ag || x.ag === abF().ag));
+const abFrom = () => abF().per ? abT(new Date(AB_NOW.getTime() - (+abF().per - 1) * 864e5)).slice(0, 10) : '';
+const abPer = at => !abF().per || at.slice(0, 10) >= abFrom();
+const abSevB = s => badge(s, s === '매우 높음' ? 'bad' : s === '높음' ? 'warn' : '');
+const abSigB = s => badge(s, s === '강' ? 'bad' : 'warn');
+const abStB = s => badge(s, s === '대기' ? 'warn' : s === '검토중' ? 'info' : s === '처리 완료' ? 'ok' : '');
+const abLvB = l => badge(l, l === '집중 감시' ? 'bad' : l === '주의' ? 'warn' : '');
+const abOpenC = c => c.st !== '처리 완료';
+const abOffL = o => `${esc(OFFICE[o] || o)} <span class="muted">${esc(AG[agOf(o)]?.name || '')}</span>`;
+const abCcL = cc => `<span class="ab-cc">${cc}</span> ${esc(AB_CC[cc] || cc)}`;
+const abQ = (...v) => { const q = abF().q.trim().toLowerCase(); return !q || v.join(' ').toLowerCase().includes(q); };
+function abBar(extra = '') {
+  const f = abF(), sel = (k, l, list) => `<select class="select" data-abf="${k}" aria-label="${l}"><option value="">${l} 전체</option>${list.map(([v, t]) => `<option value="${esc(v)}" ${f[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  return `<div class="tb"><span class="seg" role="group" aria-label="기간">${[['7', '7일'], ['30', '30일'], ['', '전체']].map(([v, l]) => `<button type="button" class="${f.per === v ? 'on' : ''}" data-act="ab-per" data-v="${v}">${l}</button>`).join('')}</span>
+    ${S.role === 'head' ? sel('ag', '대리점', Object.values(AG).map(a => [a.id, a.name])) : ''}${sel('cc', '발급국', Object.entries(AB_CC))}${extra}
+    <span class="grow"></span><label class="sfield" style="width:220px">${ic('search')}<input id="abq" value="${esc(f.q)}" placeholder="케이스 · 대상 ID · 코드 검색" autocomplete="off"></label></div>`;
+}
+const abRO = () => `<div class="callout info" style="margin-bottom:16px">${ic('lock')}<div><b>조회 전용</b> — 판정 · 제한 · 탐지 룰 · 국가 감시 · 정책은 SIGNION 보안팀이 관리합니다. ${S.role === 'head' ? 'KT 전체 대리점' : esc(AG[myAg()]?.name || '') + ' 대리점'} 데이터만 보이고, 상세 열람 · 다운로드는 관리자 사용 로그에 남습니다.</div></div>`;
+function Abuse(sub) {
+  sub = AB_KIDS.some(k => k[0] === sub) ? sub : 'home';
+  return ({ home:AbHomeK, country:AbCountryK, policy:AbPolicyK, event:AbEventK, log:AbLogK })[sub]();
+}
+const abCaseTbl = rows => `<div class="tbl-wrap"><table class="tbl ab-t"><thead><tr><th>케이스</th><th>룰</th><th>위험도</th><th>대상</th><th>발급국</th><th>영업소</th><th class="n">점수</th><th>생성</th><th>상태</th><th>담당</th></tr></thead><tbody>
+  ${rows.length ? rows.map(c => `<tr data-act="ab-case" data-c="${c.cid}" tabindex="0"><td class="mono">${c.cid}</td><td><span class="mono">${c.rule}</span> ${esc(c.rname)}</td><td>${abSevB(c.sev)}</td><td>${esc(c.kind)} <span class="mono">${c.tid}</span></td><td>${abCcL(c.cc)}</td><td>${abOffL(c.office)}</td><td class="n num">${c.score}</td><td class="num">${c.created.slice(5, 16)}</td><td>${abStB(c.st)}</td><td>${c.owner ? esc(c.owner.replace('SIGNION 보안팀 ', '')) : '<span class="muted">미배정</span>'}</td></tr>`).join('')
+  : `<tr><td colspan="10"><div class="empty">${ic('check')}<div>처리 전 케이스가 없습니다.</div></div></td></tr>`}</tbody></table></div>`;
+function AbHomeK() {
+  const cs = AB.CS.filter(abIn), ev = AB.EV.filter(abIn), lm = AB.LM.filter(abIn), open = cs.filter(abOpenC), f30 = abT(new Date(AB_NOW.getTime() - 29 * 864e5)).slice(0, 10);
+  const ev30 = ev.filter(e => e.at >= f30), done30 = cs.filter(c => c.st === '처리 완료' && c.doneAt >= f30);
+  const days = Array.from({ length:14 }, (_, i) => abT(new Date(AB_NOW.getTime() - (13 - i) * 864e5)).slice(0, 10));
+  const per = days.map(d => ({ d, s:ev.filter(e => e.at.startsWith(d) && e.sig === '강').length, w:ev.filter(e => e.at.startsWith(d) && e.sig === '약').length, c:cs.filter(c => c.created.startsWith(d)).length })), mx = Math.max(1, ...per.map(x => x.s + x.w));
+  const byCc = Object.keys(AB_CC).map(cc => ({ w:AB_W[cc], n:ev30.filter(e => e.cc === cc).length, c:cs.filter(c => c.cc === cc && c.created >= f30).length })).filter(x => x.n || x.w.level !== '기본');
+  return PH('어뷰징 모니터링', `여권 · 안면 인증 어뷰징 탐지 현황 · ${esc(ROLES[S.role].range)} · 집계 ${abT(AB_NOW).slice(0, 16)}`, xlBtn('xl-ab')) + abRO()
+  + `<div class="kpis">${KPI('처리 전 케이스', open.length, '건', `대기 ${open.filter(c => c.st === '대기').length} · 검토중 ${open.filter(c => c.st === '검토중').length}`, 'alert')}${KPI('30일 탐지 이벤트', fmt(ev30.length), '건', `강 신호 ${ev30.filter(e => e.sig === '강').length} · 약 신호 ${ev30.filter(e => e.sig === '약').length}`, 'log')}${KPI('적용 중 제한', lm.filter(l => l.st === '적용중').length, '건', `자동 ${lm.filter(l => l.st === '적용중' && l.by.startsWith('AI')).length} · 판정 ${lm.filter(l => l.st === '적용중' && !l.by.startsWith('AI')).length}`, 'lock')}${KPI('30일 판정', done30.length, '건', `어뷰징 확정 ${done30.filter(c => c.verdict === '어뷰징 확정').length} · 오탐 ${done30.filter(c => c.verdict === '오탐').length}`, 'check')}</div>
+  <div class="g2">${Card('일별 탐지 이벤트', `<div class="ab-bars" role="img" aria-label="최근 14일 일별 탐지 이벤트">${per.map(x => `<div class="ab-bc" title="${x.d} · 강 ${x.s} · 약 ${x.w} · 케이스 ${x.c}"><div class="ab-bk"><i class="w" style="height:${(x.w * 100 / mx).toFixed(1)}%"></i><i class="s" style="height:${(x.s * 100 / mx).toFixed(1)}%"></i></div><span class="num">${x.d.slice(8)}</span></div>`).join('')}</div>
+      <div class="ab-lg"><span><i class="s"></i>강 신호</span><span><i class="w"></i>약 신호</span><span class="muted">14일 케이스 ${per.reduce((a, x) => a + x.c, 0)}건</span></div>`, { sub:'최근 14일' })}
+    ${Card('국가별 모니터링', `<div class="ab-wl">${byCc.map(x => `<a class="ab-w ${x.w.level === '집중 감시' ? 'hi' : ''}" href="#/abuse/country"><span>${abCcL(x.w.cc)}</span>${abLvB(x.w.level)}<span class="r num">이벤트 ${x.n} · 케이스 ${x.c}</span></a>`).join('') || '<div class="empty">감시 중인 국가가 없습니다.</div>'}</div>`, { sub:'30일', r:`<a class="btn btn-sm btn-ghost" href="#/abuse/country">전체 ${ic('chev')}</a>` })}</div>
+  ${Card('처리 전 케이스', abCaseTbl(open.sort((a, b) => b.created.localeCompare(a.created)).slice(0, 10)), { flush:1, sub:'최신 순 · 판정은 SIGNION 보안팀', r:`<a class="btn btn-sm btn-ghost" href="#/abuse/log">로그 · 이력 ${ic('chev')}</a>` })}`;
+}
+function AbCountryK() {
+  const ev = AB.EV.filter(abIn).filter(e => abPer(e.at)), cs = AB.CS.filter(abIn).filter(c => abPer(c.created));
+  const ms = w => [['NFC 필수', w.nfc === '필수'], ['갤러리 업로드 차단', w.gal === '차단'], ['딥페이크 독립 검증', w.deep === '독립 검증'], [`성공 표본 ${w.sample} 검토`, w.sample !== '0%']];
+  const rows = AB_WATCH.filter(w => !abF().cc || w.cc === abF().cc);
+  return PH('국가별 모니터링', '여권 발급국별 감시 단계와 추가 조치, 대리점 범위의 탐지 현황. 가중치 · 의심 기준 조정은 케이스 점수에 바로 반영됩니다.', xlBtn('xl-ab')) + abRO()
+  + `<div class="kpis kpis-sm">${KPI('집중 감시', AB_WATCH.filter(w => w.level === '집중 감시').length, '개국', AB_WATCH.filter(w => w.level === '집중 감시').map(w => AB_CC[w.cc]).join(' · '), 'shield')}${KPI('주의', AB_WATCH.filter(w => w.level === '주의').length, '개국', AB_WATCH.filter(w => w.level === '주의').map(w => AB_CC[w.cc]).join(' · '), 'alert')}${KPI('감시국 이벤트', fmt(ev.filter(e => AB_W[e.cc].level !== '기본').length), '건', `전체 ${fmt(ev.length)}건 중`, 'log')}${KPI('감시국 케이스', fmt(cs.filter(c => AB_W[c.cc].level !== '기본').length), '건', '의심 기준 초과', 'bell')}</div>
+  <section class="card">${abBar()}<div class="tbl-wrap"><table class="tbl"><thead><tr><th>국가</th><th>감시 단계</th><th class="n">가중치</th><th>의심 기준 조정</th><th>추가 조치</th><th class="n">이벤트</th><th class="n">케이스</th><th class="n">처리 전</th><th>감시 사유</th><th>수정</th></tr></thead><tbody>
+  ${rows.map(w => `<tr><td>${abCcL(w.cc)}</td><td>${abLvB(w.level)}</td><td class="n num">×${w.w.toFixed(1)}</td><td class="num">${w.adj}</td><td><div class="ab-ms">${ms(w).map(([l, on]) => `<span class="${on ? 'on' : ''}">${esc(l)}</span>`).join('')}</div></td><td class="n num">${fmt(ev.filter(e => e.cc === w.cc).length)}</td><td class="n num">${cs.filter(c => c.cc === w.cc).length}</td><td class="n num">${cs.filter(c => c.cc === w.cc && abOpenC(c)).length}</td><td>${esc(w.why) || '<span class="muted">—</span>'}</td><td class="num">${w.upd.slice(0, 10)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tf">감시 단계 조정이 필요하면 SIGNION 담당자에게 요청하세요 · 이벤트 · 케이스 기간 ${abF().per ? '최근 ' + abF().per + '일' : '전체'}</div></section>`;
+}
+function AbPolicyK() {
+  const f = abF(), t = f.ptab, lm = AB.LM.filter(abIn).filter(l => abPer(l.from) && (!f.cc || l.cc === f.cc) && abQ(l.lid, l.tid, l.cid));
+  const tab = (k, l) => `<button type="button" class="tab ${t === k ? 'on' : ''}" data-act="ab-ptab" data-t="${k}">${l}</button>`;
+  const body = t === 'rule' ? `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>룰</th><th>룰 이름</th><th>위험도</th><th>대상</th><th>모드</th><th class="n">의심 기준</th><th class="n">차단 기준</th><th>신호</th><th class="n">케이스</th></tr></thead><tbody>
+      ${AB_RULES.map(r => `<tr><td class="mono">${r.code}</td><td class="strong">${esc(r.name)}</td><td>${abSevB(r.sev)}</td><td>${esc(r.kind)}</td><td>${badge(r.mode, r.mode === '차단' ? 'bad' : 'info')}</td><td class="n num">${r.susp}</td><td class="n num">${r.blk}</td><td><div class="ab-sgl">${AB_SIGS[r.code].map(([c, s, d]) => `<span title="${esc(d)}"><span class="mono">${c}</span>${abSigB(s)}</span>`).join('')}</div></td><td class="n num">${AB.CS.filter(abIn).filter(c => c.rule === r.code).length}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tf">의심 기준을 넘으면 케이스가 생기고, 차단 모드 룰은 차단 기준을 넘는 순간 AI 서버가 ${AB_POL.autoHours}시간 자동 제한합니다. 모니터링 모드는 기록 · 케이스만 남깁니다.</div></section>`
+    : t === 'limit' ? `<section class="card">${abBar()}<div class="tbl-wrap"><table class="tbl"><thead><tr><th>제한 ID</th><th>대상</th><th>발급국</th><th>영업소</th><th>제한</th><th>기간</th><th>상태</th><th>케이스</th><th>적용</th><th>사유</th></tr></thead><tbody>
+      ${lm.length ? [...lm].reverse().map(l => `<tr><td class="mono">${l.lid}</td><td>${esc(l.kind)} <span class="mono">${l.tid}</span></td><td>${abCcL(l.cc)}</td><td>${abOffL(l.office)}</td><td>${badge(l.lkind, l.lkind === '인증 차단' ? 'bad' : 'warn')}</td><td class="num">${l.from.slice(5, 16)} ~ ${l.until.slice(5, 16)}</td><td>${badge(l.st, l.st === '적용중' ? 'bad' : l.st === '해제' ? 'ok' : '')}</td><td><button class="linkbtn mono" data-act="ab-case" data-c="${l.cid}">${l.cid}</button></td><td>${esc(l.by)}</td><td>${esc(l.liftWhy ? '해제 — ' + l.liftWhy : l.why)}</td></tr>`).join('') : `<tr><td colspan="10"><div class="empty">${ic('lock')}<div>이 조건의 제한이 없습니다.</div></div></td></tr>`}</tbody></table></div>
+      <div class="tf">표시 <b class="num">${lm.length}</b>건 · 제한 기간 동안 해당 대상의 인증 요청은 AI 서버가 실패로 돌려보냅니다 · 해제 요청은 SIGNION 담당자에게</div></section>`
+    : `<div class="g2e">${Card('신호 점수 · 자동 제한', `<dl class="kv"><dt>강 신호</dt><dd class="num">${AB_POL.strong}점</dd><dt>약 신호</dt><dd class="num">${AB_POL.weak}점</dd><dt>국가 가중치</dt><dd>국가별 모니터링 가중치를 곱해 대상별로 누적</dd><dt>자동 제한</dt><dd>차단 기준을 넘으면 ${AB_POL.autoHours}시간 인증 차단</dd></dl>`)}
+      ${Card('검토 · 보관', `<dl class="kv"><dt>2차 승인</dt><dd>${AB_POL.approve}</dd><dt>검토 SLA</dt><dd>${AB_POL.sla}</dd><dt>오탐률 경고</dt><dd>${AB_POL.fpWarn}% 이상이면 룰 재검토</dd><dt>보관</dt><dd>이벤트 ${AB_POL.keepEv}일 · 케이스 ${AB_POL.keepCase}일</dd><dt>마지막 변경</dt><dd class="num">${AB_POL.upd} · SIGNION 보안팀</dd></dl>`)}</div>`;
+  return PH('탐지 · 차단 정책', 'AI 서버의 탐지 룰, 대상에 걸린 차단 · 제한, 신호 점수 · 자동 제한 · 검토 기준', t === 'limit' ? xlBtn('xl-ab') : '') + abRO()
+    + `<div class="tabs" role="tablist">${tab('rule', `탐지 룰 ${AB_RULES.length}`)}${tab('limit', `차단 · 제한 ${AB.LM.filter(abIn).filter(l => l.st === '적용중').length}`)}${tab('policy', '공통 정책')}</div>${body}`;
+}
+function AbEventK() {
+  const f = abF(), rows = AB.EV.filter(abIn).filter(e => abPer(e.at) && (!f.cc || e.cc === f.cc) && (!f.rule || e.rule === f.rule) && abQ(e.code, e.tid, e.cid, e.ref, e.rname));
+  const rsel = `<select class="select" data-abf="rule" aria-label="룰"><option value="">룰 전체</option>${AB_RULES.map(r => `<option value="${r.code}" ${f.rule === r.code ? 'selected' : ''}>${r.code} ${esc(r.name)}</option>`).join('')}</select>`;
+  const vis = rows.slice(0, 200);
+  return PH('어뷰징 이벤트 조회', 'AI 서버가 남긴 탐지 이벤트 1건마다의 기록 (읽기 전용). 이벤트 1건 = 탐지 룰의 강 · 약 신호 1개', xlBtn('xl-ab')) + abRO()
+  + `<div class="kpis kpis-sm">${KPI('탐지 이벤트', fmt(rows.length), '건', '선택한 기간 · 조건', 'log')}${KPI('강 신호', fmt(rows.filter(e => e.sig === '강').length), '건', `약 신호 ${fmt(rows.filter(e => e.sig === '약').length)}건`, 'alert')}${KPI('케이스로 이어짐', fmt(rows.filter(e => e.cid).length), '건', `${rows.length ? Math.round(rows.filter(e => e.cid).length * 100 / rows.length) : 0}% · 의심 기준 초과`, 'bell')}${KPI('대상', fmt(new Set(rows.map(e => e.tid)).size), '개', `영업소 ${new Set(rows.map(e => e.office)).size}곳`, 'users')}</div>
+  <section class="card">${abBar(rsel)}<div class="tbl-wrap"><table class="tbl ab-t"><thead><tr><th>시각</th><th>코드</th><th>룰</th><th>신호</th><th>내용</th><th class="n">점수</th><th>대상</th><th>발급국</th><th>영업소</th><th>케이스</th><th>요청 ID</th></tr></thead><tbody>
+  ${vis.length ? vis.map(e => `<tr data-act="ab-ev" data-r="${e.ref}" tabindex="0"><td class="num">${e.at.slice(5)}</td><td class="mono">${e.code}</td><td><span class="mono">${e.rule}</span> ${esc(e.rname)}</td><td>${abSigB(e.sig)}</td><td>${esc(e.desc)}</td><td class="n num">${e.score}</td><td class="mono">${e.tid}</td><td>${abCcL(e.cc)}</td><td>${abOffL(e.office)}</td><td>${e.cid ? `<span class="mono">${e.cid}</span>` : '<span class="muted">—</span>'}</td><td class="mono">${e.ref}</td></tr>`).join('') : `<tr><td colspan="11"><div class="empty">${ic('log')}<div>이 조건의 이벤트가 없습니다.</div></div></td></tr>`}</tbody></table></div>
+  <div class="tf">표시 <b class="num">${vis.length}</b>${rows.length > vis.length ? ` / ${fmt(rows.length)}` : ''}건 · 여권번호 · 이름 · 얼굴 이미지는 저장하지 않습니다 · 보관 ${AB_POL.keepEv}일</div></section>`;
+}
+const AB_CATS = ['케이스', '차단 · 제한', '탐지 룰', '국가별 모니터링', '공통 정책'];
+const abActTone = a => /확정|자동 제한/.test(a) ? 'bad' : /오탐|해제/.test(a) ? 'ok' : /변경|생성/.test(a) ? 'warn' : 'info';
+function AbLogK() {
+  const f = abF(), rows = AB.LG.filter(abIn).filter(x => abPer(x.at) && (!f.cc || x.cc === f.cc) && (!f.cat || x.cat === f.cat) && abQ(x.ref, x.tid, x.what, x.who));
+  const csel = `<select class="select" data-abf="cat" aria-label="구분"><option value="">구분 전체</option>${AB_CATS.map(c => `<option ${f.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
+  return PH('어뷰징 로그 · 상세 이력', '케이스 생성부터 판정 · 제한 · 해제, 탐지 룰 · 국가 · 정책 변경까지 누가 언제 무엇을 했는지 (읽기 전용). 행을 누르면 대상의 전체 이력을 봅니다.', xlBtn('xl-ab')) + abRO()
+  + `<div class="kpis kpis-sm">${KPI('이력', fmt(rows.length), '건', '선택한 기간 · 조건', 'history')}${KPI('판정', rows.filter(x => /어뷰징 확정|오탐/.test(x.act)).length, '건', `오탐 ${rows.filter(x => x.act === '오탐').length}건`, 'check')}${KPI('제한 적용 · 해제', rows.filter(x => /제한/.test(x.act)).length, '건', `해제 ${rows.filter(x => x.act === '제한 해제').length}건`, 'lock')}${KPI('설정 변경', rows.filter(x => x.all).length, '건', '룰 · 국가 · 정책 (변경 전 · 후 보관)', 'settings')}</div>
+  <section class="card">${abBar(csel)}<div class="tbl-wrap"><table class="tbl ab-t"><thead><tr><th>일시</th><th>구분</th><th>처리</th><th>대상 ID</th><th>인증 대상</th><th>발급국</th><th>영업소</th><th>처리자</th><th>내용</th></tr></thead><tbody>
+  ${rows.length ? rows.map(x => `<tr data-act="ab-log" data-id="${x.id}" tabindex="0"><td class="num">${x.at.slice(5, 16)}</td><td>${esc(x.cat)}</td><td>${badge(x.act, abActTone(x.act))}</td><td class="mono">${esc(x.ref)}</td><td>${x.tid ? `<span class="mono">${x.tid}</span>` : '<span class="muted">—</span>'}</td><td>${x.cc ? abCcL(x.cc) : '<span class="muted">—</span>'}</td><td>${x.office ? abOffL(x.office) : '<span class="muted">전체 공통</span>'}</td><td>${esc(x.who)}</td><td>${esc(x.what)}</td></tr>`).join('') : `<tr><td colspan="9"><div class="empty">${ic('history')}<div>이 조건의 이력이 없습니다.</div></div></td></tr>`}</tbody></table></div>
+  <div class="tf">표시 <b class="num">${rows.length}</b>건 · 이력은 고치거나 지울 수 없습니다 · 보관 ${AB_POL.keepCase}일</div></section>`;
+}
+/* 상세 — 케이스 · 이벤트 · 로그 모두 같은 모달: 요약 + 인증 대상의 탐지 이벤트 · 케이스 · 제한 전체 이력 (설정 이력은 같은 대상 ID 변경 이력) */
+function abTimeline(tid, ref) {
+  if (!tid) return AB.LG.filter(x => x.ref === ref).sort((a, b) => a.at.localeCompare(b.at)).map(x => ({ at:x.at, ref:x.ref, t:esc(x.act), c:`${x.who} · ${x.what}`, k:'' }));
+  return [...AB.EV.filter(e => e.tid === tid).map(e => ({ at:e.at, ref:e.ref, t:`${e.code} ${e.sig} 신호`, c:`AI 서버 · ${e.rule} ${e.desc} (+${e.score}점 → 누적 ${e.total})`, k:'bad' })),
+    ...AB.LG.filter(x => x.tid === tid).map(x => ({ at:x.at, ref:x.ref, t:`${esc(x.act)} <span class="mono muted" style="font-weight:400">${esc(x.ref)}</span>`, c:`${x.who} · ${x.what}`, k:x.who === 'AI 서버' ? 'run' : '' }))].sort((a, b) => a.at.localeCompare(b.at));
+}
+function abDetail(o) {
+  const tl = abTimeline(o.tid, o.ref);
+  openModal(MH(o.title, o.sub) + `<div class="m-b">${o.top || ''}<dl class="kv">${o.kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <h4 class="ab-h4">상세 이력 <span class="muted">· ${o.tid ? `대상 ${esc(o.tid)}의 탐지 이벤트 · 케이스 · 제한` : `${esc(o.ref)} 변경 이력`} ${tl.length}건</span></h4>
+    <ul class="tl ab-tl">${tl.map(h => `<li class="${h.at === o.at && h.ref === o.ref ? 'me' : ''}"><span class="dot ${h.k}">${ic(h.k === 'bad' ? 'alert' : h.k === 'run' ? 'server' : 'user')}</span><div class="t">${h.t}</div><div class="c"><span class="num">${h.at.slice(0, 16)}</span> · ${esc(h.c)}</div></li>`).join('')}</ul>
+    <p class="muted" style="font-size:12px;margin:4px 0 0">판정 · 제한 해제 요청은 SIGNION 담당자에게 하세요. 이 열람은 관리자 사용 로그에 남습니다.</p></div>
+    <div class="m-f"><button class="btn" data-act="close-modal">닫기</button></div>`);
+  $('#modal').classList.add('wide'); addLog('어뷰징 상세 열람', o.ref);
+}
+function abCaseOpen(cid) {
+  const c = AB.CS.find(x => x.cid === cid); if (!c || !abIn(c)) return; const lm = AB.LM.filter(l => l.cid === cid);
+  abDetail({ ref:c.cid, tid:c.tid, at:c.created, title:`<span class="mono">${c.cid}</span> ${esc(c.rname)}`, sub:`${c.rule} · 위험도 ${c.sev} · ${c.st}`,
+    top:`<div class="callout ${c.verdict === '오탐' ? 'info' : c.verdict ? 'bad' : 'warn'}" style="margin-bottom:14px">${ic('alert')}<div><b>${c.verdict ? `${c.verdict}${c.lim ? ' · ' + c.lim : ''}` : c.st === '대기' ? 'SIGNION 보안팀 배정 대기' : `${esc(c.owner)} 검토 중`}</b><br><span style="font-size:12px">신호 누적 ${c.score}점 · 의심 기준 ${c.susp} · 차단 기준 ${c.blk}${AB_W[c.cc].w > 1 ? ` · ${AB_CC[c.cc]} 가중치 ×${AB_W[c.cc].w}` : ''}</span></div></div>`,
+    kv:[['대상', `${esc(c.kind)} <span class="mono">${c.tid}</span>`], ['발급국', abCcL(c.cc)], ['영업소', abOffL(c.office)], ['생성', `<span class="num">${c.created}</span>`], ['담당', esc(c.owner || '미배정')], ['제한', lm.length ? lm.map(l => `<span class="mono">${l.lid}</span> ${esc(l.lkind)} ${badge(l.st, l.st === '적용중' ? 'bad' : '')}`).join('<br>') : '<span class="muted">없음</span>'], ...(c.memo ? [['판정 메모', esc(c.memo)]] : [])] });
+}
+function abXls() {
+  const sub = route().split('/')[1] || 'home', fl = abF(), nm = AB_KIDS.find(k => k[0] === sub)?.[1] || AB_KIDS[0][1];
+  const meta = xlMeta([['조회 범위', S.role === 'head' ? (fl.ag ? AG[fl.ag].name : 'KT 전체 대리점') : AG[myAg()].name], ['기간', fl.per ? `최근 ${fl.per}일` : '전체'], ['발급국', fl.cc ? AB_CC[fl.cc] : '전체']]);
+  const sec = ({ event:() => ({ head:['시각','코드','룰','신호','내용','점수','대상','발급국','영업소','케이스','요청 ID'], rows:AB.EV.filter(abIn).filter(e => abPer(e.at) && (!fl.cc || e.cc === fl.cc) && (!fl.rule || e.rule === fl.rule)).map(e => [e.at, e.code, `${e.rule} ${e.rname}`, e.sig, e.desc, e.score, e.tid, e.cc, OFFICE[e.office], e.cid || '', e.ref]) }),
+    log:() => ({ head:['일시','구분','처리','대상 ID','인증 대상','발급국','영업소','처리자','내용','변경 전','변경 후'], rows:AB.LG.filter(abIn).filter(x => abPer(x.at) && (!fl.cc || x.cc === fl.cc) && (!fl.cat || x.cat === fl.cat)).map(x => [x.at, x.cat, x.act, x.ref, x.tid || '', x.cc || '', OFFICE[x.office] || '전체 공통', x.who, x.what, x.before || '', x.after || '']) }),
+    policy:() => ({ head:['제한 ID','대상','발급국','영업소','제한','시작','종료','상태','케이스','적용','사유'], rows:AB.LM.filter(abIn).filter(l => abPer(l.from) && (!fl.cc || l.cc === fl.cc)).map(l => [l.lid, l.tid, l.cc, OFFICE[l.office], l.lkind, l.from, l.until, l.st, l.cid, l.by, l.liftWhy || l.why]) }),
+    country:() => ({ head:['국가','감시 단계','가중치','의심 기준 조정','NFC','갤러리 업로드','딥페이크 검증','성공 표본 검토','사유','수정'], rows:AB_WATCH.map(w => [AB_CC[w.cc], w.level, w.w, w.adj, w.nfc, w.gal, w.deep, w.sample, w.why, w.upd]) }),
+    home:() => ({ head:['케이스','룰','위험도','대상','발급국','영업소','점수','생성','상태','판정','제한'], rows:AB.CS.filter(abIn).filter(c => abPer(c.created) && (!fl.cc || c.cc === fl.cc)).map(c => [c.cid, `${c.rule} ${c.rname}`, c.sev, c.tid, c.cc, OFFICE[c.office], c.score, c.created, c.st, c.verdict || '', c.lim || '']) }) }[sub] || (() => ({ head:[], rows:[] })))();
+  xlsxDownload(`어뷰징_${nm.replace(/[ ·]+/g, '_')}_${TODAY}.xlsx`, { title:nm, sheet:nm.slice(0, 28), meta, sections:[sec] });
+  addLog('엑셀 다운로드', `${nm} · ${sec.rows.length}건`); toast(`${nm} ${sec.rows.length}건을 내려받았습니다.`);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a || !route().startsWith('abuse')) return; const f = abF(), act = a.dataset.act;
+  if (act === 'ab-per') { f.per = a.dataset.v; render(); }
+  else if (act === 'ab-ptab') { f.ptab = a.dataset.t; render(); }
+  else if (act === 'ab-case') { e.stopPropagation(); abCaseOpen(a.dataset.c); }
+  else if (act === 'ab-ev') { const x = AB.EV.find(v => v.ref === a.dataset.r); if (!x) return;
+    abDetail({ ref:x.ref, tid:x.tid, at:x.at, title:`<span class="mono">${x.code}</span> ${abSigB(x.sig)}`, sub:`${x.at} · ${x.rule} ${x.rname}`, top:`<div class="callout ${x.sig === '강' ? 'bad' : 'warn'}" style="margin-bottom:14px">${ic('alert')}<div><b>${esc(x.desc)}</b><br><span style="font-size:12px">${x.sig} 신호 × ${AB_CC[x.cc]} 가중치 ${AB_W[x.cc].w} = ${x.score}점 · 대상 누적 ${x.total}점</span></div></div>`,
+      kv:[['요청 ID', `<span class="mono">${x.ref}</span>`], ['대상', `${esc(x.kind)} <span class="mono">${x.tid}</span>`], ['발급국', abCcL(x.cc)], ['영업소', abOffL(x.office)], ['케이스', x.cid ? `<button class="linkbtn mono" data-act="ab-case" data-c="${x.cid}">${x.cid}</button>` : '<span class="muted">의심 기준 미만 — 케이스 없음</span>']] }); }
+  else if (act === 'ab-log') { const x = AB.LG.find(v => v.id === a.dataset.id); if (!x) return;
+    if (x.cat === '케이스') return abCaseOpen(x.ref);
+    abDetail({ ref:x.ref, tid:x.tid, at:x.at, title:`${badge(x.act, abActTone(x.act))} <span class="mono">${esc(x.ref)}</span>`, sub:`${x.at} · ${x.cat} · ${x.who}`, top:`<div class="callout info" style="margin-bottom:14px">${ic('history')}<div><b>${esc(x.what)}</b></div></div>`,
+      kv:[['구분', esc(x.cat)], ['처리', esc(x.act)], ['처리자', esc(x.who)], ...(x.before || x.after ? [['변경 전', esc(x.before || '—')], ['변경 후', `<b>${esc(x.after)}</b>`]] : []), x.office ? ['영업소', abOffL(x.office)] : ['적용 범위', '전체 대리점 공통 (AI 서버)']] }); }
+  else if (act === 'xl-ab') { if (!can('abuse', 'x')) return toast('「어뷰징 관리」 다운로드 권한이 없습니다 · 상위 관리자에게 요청하세요.', true); abXls(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches?.('tr[data-act^="ab-"]')) e.target.click();
+  if (e.target.id === 'abq' && e.key === 'Enter') { abF().q = e.target.value; render(); setTimeout(() => { const q = $('#abq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }); }
+});
+document.addEventListener('change', e => { const s = e.target.closest?.('[data-abf]'); if (s) { abF()[s.dataset.abf] = s.value; render(); } });
+
 const Denied = p => PH('접근 권한이 없습니다', `「${MENU.find(m => m.id === p)?.l || p}」 메뉴는 ${LV[S.role]} 권한에 제공되지 않습니다.`) + `<div class="callout info">${ic('shieldl')}<div>여권인증 · 고객 · 문서 관리 기능은 마스터 · 총괄 · 서브 모두 같고 데이터 접근 범위만 다릅니다. KT 헤드마스터는 여권인증 없이 전체 대리점 데이터를 조회만 합니다(수정 불가). 계약 · 요금 · 월 이용료 · 계정 관리는 마스터(대리점)와 KT 헤드마스터 메뉴입니다.</div></div>`;
 /* 한도 경고 · 초과 안내 — 보관 용량 잔여 10% 경고 / 초과 시 업로드 · 다운로드 차단 / 문서 처리 월 한도 도달 */
 function Banner(p) {
@@ -2258,7 +2505,7 @@ function myMail() {
 const WT_MAX = 10;
 let WT = (() => { try { const a = JSON.parse(sessionStorage.getItem('sgp_tabs') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; } })();
 const wtSave = () => { try { sessionStorage.setItem('sgp_tabs', JSON.stringify(WT)); } catch (e) {} };
-const wtLabel = r => { const [p, arg] = r.split('/'); return p === 'customer' ? (arg || '고객') : (MENU.find(m => m.id === p)?.l || '대시보드'); };
+const wtLabel = r => { const [p, arg] = r.split('/'); const mk = MENU.find(m => m.id === p)?.kids; if (mk) return (mk.find(k => k[0] === arg) || mk[0])[1]; return p === 'customer' ? (arg || '고객') : (MENU.find(m => m.id === p)?.l || '대시보드'); };
 const wtIcon = r => { const p = r.split('/')[0]; return p === 'customer' ? 'user' : (MENU.find(m => m.id === p)?.i || 'file'); };
 function wtTouch(r) {
   if (!r || r === 'login') return;
