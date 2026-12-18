@@ -1076,16 +1076,20 @@ button.gsearch span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:elli
 .dev-trk{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden} .dev-trk i{display:block;height:100%;background:var(--brand)} .dev-trk i.warn{background:var(--warn)} .dev-trk i.bad{background:var(--bad)}
 .dev-side .tbl td{white-space:normal;vertical-align:top}
 .dev-pol{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13px} .dev-pol li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start} .dev-pol .badge{white-space:nowrap}
-/* 개발자 센터 — SDK 버전 이력 · 데모 앱 */
+/* 개발자 센터 — SDK 버전 이력 · 데모 앱 · 연동 규격서 */
+a.dev-vb{text-decoration:none}
+.dev-pg{padding:36px 44px 44px} .dev-pg h1{font-size:26px;margin:0 0 14px;letter-spacing:-.01em} .dev-pg h2{font-size:22px;margin:36px 0 10px} .dev-pg>p{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.7}
+.dev-vt2{border:1px solid var(--line);border-radius:4px;overflow:hidden} .dev-vt2 table{width:100%;border-collapse:collapse;font-size:13px}
+.dev-vt2 th{background:var(--brand-50);color:var(--ink);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.dev-vt2 td{padding:7px 12px;border-bottom:1px solid var(--line-2);border-right:1px solid var(--line-2);text-align:center} .dev-vt2 td:last-child{text-align:left} .dev-vt2 th:last-child,.dev-vt2 td:last-child{border-right:0} .dev-vt2 tr:last-child td{border-bottom:0}
+.dev-vt2 tr.sel td{background:var(--brand-50)}
+.dev-doc{padding:8px 24px 24px;max-width:960px} .dev-doc h2{font-size:16px;margin:24px 0 10px} .dev-doc p,.dev-doc li{font-size:13.5px;line-height:1.7} .dev-doc ul{padding-left:18px;margin:0} .dev-doc .tbl-wrap{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 .dev-vt th.c,.dev-vt td.c{text-align:center}
 .dev-vt td{vertical-align:middle;padding-top:12px;padding-bottom:12px}
-.dev-vt tr.cur{background:var(--brand-50)}
-.dev-vb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.dev-vb svg{width:13px;height:13px;color:var(--muted)}
-.dev-vb:hover{border-color:var(--brand);color:var(--brand)} .dev-vb:hover svg{color:var(--brand)}
-.dev-vb.on{background:var(--brand);border-color:var(--brand);color:#fff} .dev-vb.on svg{color:#fff}
-.dev-vd{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.dev-vd li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px} .dev-vd .badge{justify-self:start}
+.dev-vb{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:3px;border:0;background:#8EA3CC;color:#fff;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dev-vb:hover{background:var(--brand)} .dev-vb.on{background:var(--brand)}
+.dev-vd{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dev-vd li{font-size:13.5px;line-height:1.5} .dev-vd li::before{content:"- ";color:var(--muted)}
 .dev-apps{display:flex;gap:14px;flex-wrap:wrap}
 .dev-app{width:200px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:inherit;text-align:left;overflow:hidden}
 .dev-app:hover{border-color:var(--brand);box-shadow:var(--shadow)}
@@ -1631,7 +1635,7 @@ const MENU = [
   { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] },
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
   { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
-  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['guide','연동 가이드'],['android','Android SDK'],['ios','iOS SDK'],['web','Web SDK'],['demo','데모 앱'],['files','자료실']] },
+  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['android','Android SDK'],['ios','iOS SDK'],['spec','연동 규격서'],['demo','데모 앱']] },
 ];
 const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboard' : 'login'));
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
@@ -1966,7 +1970,7 @@ document.addEventListener('change', e => { const s = e.target.closest?.('[data-a
    - 자료실: 연동 규격서 · OpenAPI · 오류 코드표 · Postman · 웹훅 예시 · 테스트 데이터 · 샘플 앱, 문서 개정 이력
    다운로드는 관리자 사용 로그에 남음. 주소 · 패키지명은 모두 예시(.example). 프로토타입은 실제 SDK 바이너리 대신 안내 파일을 내려받음
    ===================================================================== */
-const DEV_KIDS = [['guide', '연동 가이드'], ['android', 'Android SDK'], ['ios', 'iOS SDK'], ['web', 'Web SDK'], ['demo', '데모 앱'], ['files', '자료실']];
+const DEV_KIDS = [['android','Android SDK'],['ios','iOS SDK'],['spec','연동 규격서'],['demo','데모 앱']];
 const SDK_PLAT = [
   { id:'ios', l:'iOS', v:'3.7.6', date:'2026-10-28', min:'iOS 14.0 이상 · Xcode 15 이상 · Swift 5.9', size:'8.4MB', core:true,
     install:[['CocoaPods', "pod 'SignionSDK', '~> 3.7'"], ['Swift Package Manager', 'https://sdk.signion.example/ios/SignionSDK.git\n# Dependency Rule: Up to Next Minor Version · 3.7.0']],
@@ -1976,10 +1980,6 @@ const SDK_PLAT = [
     install:[['Gradle (Kotlin DSL)', 'repositories {\n    maven("https://maven.signion.example/releases")\n}\ndependencies {\n    implementation("com.signion:sdk:3.7.6")\n}']],
     perm:'AndroidManifest — CAMERA(필수) · NFC(NFC 여권 읽기 시). 난독화 사용 시 SDK에 포함된 consumer-rules 자동 적용',
     run:`val config = SignionConfig(accessToken = token, locale = "vi")\nSignion.start(activity, config) { result, error ->\n    // result.transNo 로 서버에서 결과를 다시 조회하세요\n}` },
-  { id:'web', l:'Web', v:'3.7.6', date:'2026-10-28', min:'Chrome 100+ · Safari 15+ · Samsung Internet 18+ · HTTPS 필수', size:'412KB (gzip)', core:true,
-    install:[['npm', 'npm install @signion/web-sdk@3.7.6'], ['CDN', '<script src="https://cdn.signion.example/web-sdk/3.7.6/signion.min.js"><\/script>']],
-    perm:'카메라 권한은 브라우저가 묻습니다. iframe에 넣을 때는 allow="camera" 필요. NFC 여권 읽기는 지원하지 않음(앱 SDK 사용)',
-    run:`import { Signion } from '@signion/web-sdk';\n\nSignion.mount('#signion', {\n  accessToken: token,\n  locale: 'vi',\n  onResult: (result, error) => { /* result.transNo */ },\n});` },
   { id:'rn', l:'React Native', v:'3.7.4', date:'2026-10-20', min:'React Native 0.72 이상 · 포함 코어 iOS 3.7.5 · Android 3.7.5', size:'—',
     install:[['npm', 'npm install @signion/react-native-sdk@3.7.4\ncd ios && pod install']], perm:'iOS · Android 코어 SDK와 같음',
     run:`import { startSignion } from '@signion/react-native-sdk';\n\nconst { result, error } = await startSignion({ accessToken: token, locale: 'vi' });` },
@@ -1987,12 +1987,12 @@ const SDK_PLAT = [
     install:[['pub', 'flutter pub add signion_sdk:^3.7.2']], perm:'iOS · Android 코어 SDK와 같음',
     run:`final res = await SignionSdk.start(accessToken: token, locale: 'vi');\n// res.transNo` },
 ];
-/* 변경 이력 — p: 해당 플랫폼(없으면 코어 iOS · Android · Web 공통) */
+/* 변경 이력 — p: 해당 플랫폼(없으면 iOS · Android 공통) */
 const SDK_LOG = [
-  { v:'3.7.6', date:'2026-10-28', items:[['수정', 'NFC 여권 읽기 중 화면을 돌리면 세션이 끊기던 문제', 'ios'], ['개선', '가상 카메라 감지 정확도 향상 — 어뷰징 탐지 신호 ABU_006(R06)'], ['수정', '베트남어 오류 메시지 일부가 영어로 보이던 문제', 'web']] },
+  { v:'3.7.6', date:'2026-10-28', items:[['수정', 'NFC 여권 읽기 중 화면을 돌리면 세션이 끊기던 문제', 'ios'], ['개선', '가상 카메라 감지 정확도 향상 — 어뷰징 탐지 신호 ABU_006(R06)']] },
   { v:'3.7.5', date:'2026-10-14', items:[['새 기능', '결과 콜백에 deepfakeScore(0~1) 추가 — 서버 결과 조회에도 같은 값'], ['개선', '어두운 곳에서 라이브니스 실패 시 조명 안내 후 재시도'], ['보안', '같은 nonce로 다시 보낸 요청을 SDK에서 먼저 차단 (R03)']] },
   { v:'3.7.0', date:'2026-09-22', items:[['새 기능', '여권 NFC 칩 읽기(BAC · PACE) 정식 지원 — 칩 서명 검증 결과를 결과에 포함', 'ios'], ['새 기능', '여권 NFC 칩 읽기(BAC · PACE) 정식 지원', 'android'], ['새 기능', '네팔어 · 몽골어 화면 추가'], ['호환성 변경', '결과 콜백 onComplete(result) → onResult(result, error). 기존 콜백은 3.8에서 제거 예정']] },
-  { v:'3.6.2', date:'2026-08-11', items:[['수정', 'Android 14에서 카메라 권한을 계속 다시 묻던 문제', 'android'], ['수정', 'iOS 17 Safari WebView 안면 촬영 화면 깜빡임', 'web']] },
+  { v:'3.6.2', date:'2026-08-11', items:[['수정', 'Android 14에서 카메라 권한을 계속 다시 묻던 문제', 'android']] },
   { v:'3.6.0', date:'2026-07-07', items:[['새 기능', '테마 설정 — 색 · 글꼴 · 로고 · 버튼 모양'], ['개선', 'MRZ 인식 속도 약 30% 향상'], ['개선', '여권 촬영 가이드 박스를 여권 종류(TD3)에 맞게 조정']] },
   { v:'3.5.4', date:'2026-06-02', items:[['수정', '저사양 기기에서 촬영 직후 앱이 멈추던 문제', 'android']] },
   { v:'3.5.0', date:'2026-05-12', items:[['호환성 변경', '최소 지원 버전 변경 — iOS 13 → 14, Android API 21 → 24'], ['보안', '루팅 · 탈옥 · 에뮬레이터 실행 환경 감지 (R07)']] },
@@ -2005,19 +2005,17 @@ const SDK_WRAP = {
 const sdkSup = v => { const m = +v.split('.')[1]; return m >= 6 ? ['지원 중', 'ok'] : m === 5 ? ['지원 종료 예정 · 2027-01-31', 'warn'] : ['지원 종료', 'bad']; };
 const SDK_TAG = { '새 기능':'info', '개선':'ok', '수정':'', '호환성 변경':'bad', '보안':'warn' };
 /* 우리 대리점 최근 30일 인증 요청의 SDK 버전 (가상) */
-const SDK_USE = { hi:[['Android', '3.7.6', 41], ['Android', '3.6.2', 14], ['iOS', '3.7.6', 18], ['iOS', '3.7.5', 9], ['Web', '3.7.6', 6], ['Android', '3.5.4', 12]],
-  gb:[['Android', '3.7.5', 28], ['Android', '3.5.4', 31], ['iOS', '3.7.6', 11], ['Web', '3.6.2', 9]] };
-const DEV_ENV = [['테스트 (Sandbox)', 'https://sandbox-api.signion.example', 'sk_test_', '가상 여권만 통과 · 과금 없음 · 데이터 7일 뒤 삭제'], ['운영', 'https://api.signion.example', 'sk_live_', '실제 인증 · 건당 과금 · 허용 IP에서만 호출']];
+const SDK_USE = { hi:[['Android', '3.7.6', 41], ['Android', '3.6.2', 14], ['iOS', '3.7.6', 18], ['iOS', '3.7.5', 9], ['Android', '3.5.4', 12]],
+  gb:[['Android', '3.7.5', 28], ['Android', '3.5.4', 31], ['iOS', '3.7.6', 11]] };
+const DEV_ENV = [['개발계', 'https://dev-api.signion.example', 'sk_dev_', '연동 개발 · 동작 확인용 · 운영 전환 전 점검'], ['운영계', 'https://api.signion.example', 'sk_live_', '실제 인증 · 건당 과금 · 허용 IP에서만 호출']];
 const DEV_CODES = [['0000', '정상', '인증 성공'], ['0101', '여권 인식 실패', 'MRZ를 읽지 못함 — 다시 촬영'], ['0201', '얼굴 불일치', '여권 사진과 촬영 얼굴이 다름'], ['0301', '라이브니스 실패', '사진 · 화면 재촬영 등 의심'], ['0401', 'NFC 칩 검증 실패', '칩 서명이 맞지 않음 — 위변조 의심'], ['0901', '어뷰징 제한 중', '이 대상은 제한 기간 동안 인증할 수 없음 (어뷰징 관리 › 차단 · 제한)'], ['1001', '토큰 만료', '액세스 토큰(10분)을 다시 발급'], ['1002', '서명 불일치', 'HMAC 서명 · 시각(±5분)을 확인']];
 const DEV_FILES = [
-  { id:'spec', n:'SIGNION 연동 규격서', ext:'md', ver:'v2.3', at:'2026-10-14', size:'48KB', d:'인증 흐름 · 토큰 · 결과 조회 · 웹훅 · 오류 코드 · 보안 규칙 전체', main:1 },
   { id:'openapi', n:'OpenAPI 3.0 명세', ext:'yaml', ver:'v2.3', at:'2026-10-14', size:'22KB', d:'서버 API 정의 — 코드 생성 · Swagger UI에서 열기' },
   { id:'codes', n:'결과 · 오류 코드표', ext:'csv', ver:'v2.3', at:'2026-10-14', size:'4KB', d:'코드 · 의미 · 고객 안내 문구 · 재시도 가능 여부' },
-  { id:'postman', n:'Postman 컬렉션', ext:'json', ver:'v2.3', at:'2026-10-14', size:'9KB', d:'테스트 환경 토큰 발급 → 결과 조회 요청 모음' },
+  { id:'postman', n:'Postman 컬렉션', ext:'json', ver:'v2.3', at:'2026-10-14', size:'9KB', d:'개발계 토큰 발급 → 결과 조회 요청 모음' },
   { id:'webhook', n:'웹훅 페이로드 예시', ext:'json', ver:'v2.3', at:'2026-10-14', size:'2KB', d:'인증 완료 · 실패 · 어뷰징 제한 알림 본문과 서명 헤더' },
-  { id:'testdata', n:'테스트용 가상 여권 데이터', ext:'csv', ver:'2026-10', at:'2026-10-02', size:'3KB', d:'테스트 환경에서만 통과하는 가상 MRZ · 기대 결과 코드' },
   { id:'ui', n:'화면 문구 · UI 가이드', ext:'md', ver:'v1.4', at:'2026-09-22', size:'15KB', d:'SDK 화면 문구(한 · 영 · 베 · 네 · 몽), 테마 설정 예시' },
-  { id:'sample', n:'샘플 앱 (iOS · Android · Web)', ext:'txt', ver:'3.7.6', at:'2026-10-28', size:'1KB', d:'샘플 앱 저장소 주소와 실행 방법' },
+  { id:'sample', n:'샘플 앱 (iOS · Android)', ext:'txt', ver:'3.7.6', at:'2026-10-28', size:'1KB', d:'샘플 앱 저장소 주소와 실행 방법' },
 ];
 const DEV_REV = [['v2.3', '2026-10-14', '결과에 deepfakeScore 추가 · 웹훅 「abuse.limited」(어뷰징 제한) 추가 · 오류 코드 0901'], ['v2.2', '2026-09-22', 'NFC 칩 검증 결과 필드(chip.verified · chip.signer) 추가'], ['v2.1', '2026-07-07', '결과 조회 API 페이지 조회 · 웹훅 재전송 정책(5분 · 30분 · 2시간)'], ['v2.0', '2026-05-12', '액세스 토큰 방식(서버 발급 · 10분)으로 변경 — v1 API 키 직접 호출 종료']];
 const devF = () => S.dev ||= { plat:'android', tag:'' };
@@ -2025,24 +2023,57 @@ const DEV_SNIP = [];
 const devCode = (t, label = '') => { DEV_SNIP.push(t); return `<div class="dev-code">${label ? `<div class="dev-ch"><span>${esc(label)}</span><button class="btn btn-sm btn-ghost" data-act="dev-copy" data-i="${DEV_SNIP.length - 1}">${ic('copy')}복사</button></div>` : `<button class="btn btn-sm btn-ghost dev-cp" data-act="dev-copy" data-i="${DEV_SNIP.length - 1}">${ic('copy')}복사</button>`}<pre class="code">${esc(t)}</pre></div>`; };
 const devTagB = t => badge(t, SDK_TAG[t] ?? '');
 function Dev(sub) {
-  DEV_SNIP.length = 0; if (sub === 'sdk') sub = 'android'; sub = DEV_KIDS.some(k => k[0] === sub) ? sub : 'guide';
+  DEV_SNIP.length = 0; if (sub === 'sdk') sub = 'android'; sub = DEV_KIDS.some(k => k[0] === sub) ? sub : 'android';
   if (SDK_HIST[sub]) return DevSdkP(sub);
-  return ({ guide:DevGuide, demo:DevDemo, files:DevFiles })[sub]();
+  return ({ spec:DevSpec, demo:DevDemo })[sub]();
 }
-function DevGuide() {
-  const A = AG[myAg()] || AG.hi;
-  const step = (n, t, body) => `<li><span class="dev-n">${n}</span><div><h4>${t}</h4>${body}</div></li>`;
-  return PH('연동 가이드', '대리점 시스템(앱 · 웹 · 서버)에 SIGNION 여권 · 안면 인증을 붙이는 순서. 자세한 필드는 자료실의 연동 규격서를 보세요.', `<a class="btn" href="#/dev/files">${ic('file')}자료실</a><button class="btn btn-p" data-act="dev-dl" data-f="spec">${ic('download')}연동 규격서 v2.3</button>`)
-  + `<div class="g2">${Card('연동 순서', `<ol class="dev-steps">
-      ${step(1, '인증 키 받기', `<p>계약 후 SIGNION이 대리점별 키를 발급합니다. 키 · 허용 IP 변경은 SIGNION 담당자에게 요청하세요 (이 화면에서는 확인만).</p>`)}
-      ${step(2, '서버에서 액세스 토큰 발급', `<p>키는 서버에만 두고, 인증할 때마다 10분짜리 토큰을 받아 앱 · 웹에 넘깁니다. 요청 본문을 비밀 키로 HMAC-SHA256 서명합니다.</p>${devCode(`curl -X POST https://sandbox-api.signion.example/v2/auth/token \\\n  -H "X-Partner-Id: ${A.code}" \\\n  -H "X-Timestamp: 1730598600" \\\n  -H "X-Signature: <HMAC-SHA256(timestamp + body)>" \\\n  -d '{"office":"vn-hn","locale":"vi"}'\n\n# → {"accessToken":"at_…","expiresIn":600}`, '토큰 발급 (테스트 환경)')}`)}
-      ${step(3, '앱 · 웹에 SDK 넣기', `<p>플랫폼별 설치 방법과 최소 사양은 <a href="#/dev/android">Android</a> · <a href="#/dev/ios">iOS</a> · <a href="#/dev/web">Web SDK</a>에 있습니다. SDK는 촬영 · 라이브니스 · NFC 읽기를 하고 결과 번호(transNo)를 돌려줍니다.</p>`)}
-      ${step(4, '결과 받기', `<p>SDK 결과만 믿지 말고 서버에서 다시 확인하세요. 웹훅을 받거나 결과 조회 API를 부릅니다.</p>${devCode('GET https://sandbox-api.signion.example/v2/verifications/{transNo}\n\n# 웹훅: POST {대리점 웹훅 URL}  · 헤더 X-Signion-Signature\n# 이벤트 verification.completed · verification.failed · abuse.limited', '결과 조회 · 웹훅')}`)}
-      ${step(5, '운영 전환', `<p>테스트 환경에서 아래 결과 코드를 모두 확인한 뒤 SIGNION에 운영 키를 요청합니다. 운영 키는 허용 IP에서만 동작합니다.</p>`)}</ol>`)}
-    <div class="dev-side">${Card('환경 · 인증 키', `<dl class="kv dev-kv">${DEV_ENV.map(([l, url, pre, note]) => `<dt>${l}</dt><dd><span class="mono">${url}</span><br><span class="mono muted">${pre}••••••••${A.code.slice(-4)}</span><br><span class="muted" style="font-size:12px">${note}</span></dd>`).join('')}<dt>파트너 ID</dt><dd class="mono">${A.code}</dd><dt>토큰 유효</dt><dd>10분 · 1회 인증</dd></dl>`, { sub:esc(A.name) })}
-      ${Card('결과 · 오류 코드', `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>코드</th><th>의미</th><th>조치</th></tr></thead><tbody>${DEV_CODES.map(([c, l, d]) => `<tr><td class="mono">${c}</td><td class="strong">${esc(l)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div>`, { flush:1, r:`<button class="btn btn-sm btn-ghost" data-act="dev-dl" data-f="codes">${ic('download')}CSV</button>` })}</div></div>`;
+/* 연동 규격서 — 다운로드가 아니라 화면에서 HTML로 봄. 목록: 버전(누르면 그 버전 규격서 열림) · 개정일 · 개정 내용 */
+const specN = v => +v.replace('v', '');
+/* 버전 표 (참고: 개발자 포털 SDK 화면) — 버전 버튼 · 날짜 · 설명 한 줄. 최신이 맨 위 */
+const devVT = (h2, h3, rows) => `<div class="dev-vt2"><table><colgroup><col style="width:28%"><col style="width:20%"><col></colgroup><thead><tr><th>버전</th><th>${h2}</th><th>${h3}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const devPage = (title, lines, body) => `<section class="card dev-pg"><h1>${title}</h1><p>${lines.join('<br>')}</p>${body}</section>`;
+const SPEC_CSS = `*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif;color:#1d2433;background:#fff;line-height:1.7}.w{max-width:960px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid #e5e8ef;padding:14px 0;position:sticky;top:0;background:#fff}header b{color:#0063ff;font-size:17px;letter-spacing:.02em}header span{color:#667085;margin-left:6px;font-size:14px}
+h1{font-size:28px;margin:40px 0 6px}.meta{color:#667085;margin:0 0 20px;font-size:14px}.warn{background:#fff7e6;border:1px solid #ffd591;padding:10px 14px;border-radius:6px;font-size:14px}
+.toc{background:#f6f8fb;border:1px solid #e5e8ef;border-radius:8px;padding:14px 20px;margin:20px 0 8px;font-size:14px}.toc ol{margin:6px 0 0;padding-left:20px;columns:3}.toc a{color:#0063ff;text-decoration:none}
+h2{font-size:19px;margin:36px 0 10px;padding-top:8px;border-top:1px solid #eef0f4;scroll-margin-top:64px}p,li{font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}th{background:#eef3ff;text-align:left;font-weight:600}th,td{border:1px solid #e1e5ed;padding:8px 12px;vertical-align:top}
+.mono,td:first-child{font-family:'JetBrains Mono',Consolas,monospace;font-size:13px}.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:#e8f0ff;color:#0063ff;vertical-align:middle;font-family:inherit}.tag.old{background:#fff1e0;color:#d46b08}
+.tbl-wrap{overflow:auto}.muted{color:#667085}footer{color:#98a2b3;font-size:12.5px;padding:40px 32px 60px}@media print{header{position:static}}`;
+function DevSpec() {
+  return devPage('연동 규격서', ['SIGNION 연동 규격서를 버전별로 제공합니다.', '아래 버전 버튼을 누르면 해당 버전의 규격서가 새 탭에서 HTML 문서로 열립니다.'],
+    devVT('개정일', '개정 내용', DEV_REV.map(([rv, d, t]) => `<tr><td><button class="dev-vb" data-act="dev-spec" data-v="${rv}" title="연동 규격서 ${rv} 열기 (새 탭)">${rv}</button></td><td class="num">${d}</td><td>${esc(t)}</td></tr>`)));
 }
-/* SDK 버전 이력 — 플랫폼별 메뉴 (Android SDK · iOS SDK · Web SDK). 표: 버전(누르면 그 버전 다운로드) · 배포일 · 변경 내용 · 지원 상태. 오래된 순 */
+/* 버전별 연동 규격서 — 새 탭에 여는 독립 HTML 문서 */
+function specHTML(v) {
+  const cur = DEV_REV.find(x => x[0] === v) || DEV_REV[0]; v = cur[0];
+  const A = AG[myAg()] || AG.hi, n = specN(v), ge = x => n >= x, latest = DEV_REV[0][0] === v;
+  const T = (head, rows) => `<div class="tbl-wrap"><table class="tbl"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? '' : 'mono'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const fields = [['transNo', 'string', '인증 번호 (SDK가 돌려준 값)', 2.0], ['status', 'string', 'completed · failed', 2.0], ['resultCode', 'string', '결과 코드 (4자리)', 2.0], ['passport.nationality', 'string', '국적 (ISO 3166 alpha-3)', 2.0], ['passport.number', 'string', '여권번호 (마스킹)', 2.0], ['passport.expiry', 'date', '만료일', 2.0], ['face.similarity', 'number', '얼굴 유사도 0~1', 2.0], ['liveness', 'string', 'pass · fail', 2.0], ['chip.verified', 'boolean', 'NFC 칩 서명 검증 결과', 2.2], ['chip.signer', 'string', '칩 서명 발급국', 2.2], ['deepfakeScore', 'number', '딥페이크 의심 점수 0~1 (높을수록 의심)', 2.3]].filter(f => ge(f[3]));
+  const events = [['verification.completed', '인증 완료'], ['verification.failed', '인증 실패'], ...(ge(2.3) ? [['abuse.limited', '어뷰징 제한 대상으로 차단됨']] : [])];
+  const codes = DEV_CODES.filter(c => c[0] !== '0901' || ge(2.3));
+  const H = ['연동 흐름', '환경', '액세스 토큰 발급', 'SDK 실행', '결과 조회', '웹훅', '결과 코드', '보안 규칙', '개정 이력'];
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>SIGNION 연동 규격서 ${v}</title><style>${SPEC_CSS}</style></head><body><header><div class="w"><b>SIGNION</b> <span>연동 규격서</span></div></header><main class="w">
+    <h1>SIGNION 연동 규격서 ${v} <span class="tag ${latest ? '' : 'old'}">${latest ? '최신' : '지난 버전'}</span></h1>
+    <p class="meta">개정일 ${cur[1]} · ${esc(cur[2])} · 파트너 ${esc(A.name)} (${A.code})</p>
+    ${latest ? '' : `<p class="warn">지난 버전 규격서입니다. 최신은 ${DEV_REV[0][0]}입니다.</p>`}
+    <nav class="toc"><b>목차</b><ol>${H.map((h, i) => `<li><a href="#s${i + 1}">${h}</a></li>`).join('')}</ol></nav><article>
+    <h2 id="s1">1. 연동 흐름</h2><p>서버에서 액세스 토큰 발급 → 앱에서 SDK 실행 → SDK가 인증 번호(transNo) 반환 → 서버에서 결과 조회${ge(2.0) ? ' 또는 웹훅 수신' : ''}.</p>
+    <h2 id="s2">2. 환경</h2>${T(['환경', '주소', '키', '용도'], DEV_ENV.map(([l, u, k, t]) => [l, `<span class="mono">${u}</span>`, `<span class="mono">${k}…</span>`, esc(t)]).map(r => [r[0], r[1], r[2], r[3]]))}
+    <p class="muted">파트너 ID <span class="mono">${A.code}</span> · 운영계는 허용 IP에서만 호출됩니다.</p>
+    <h2 id="s3">3. 액세스 토큰 발급</h2><p><span class="mono">POST /v2/auth/token</span> · 유효 10분 · 인증 1회에 1개</p>
+    ${T(['헤더', '설명'], [['X-Partner-Id', '파트너 ID'], ['X-Timestamp', 'Unix 초 · 서버 시각과 ±5분 이내'], ['X-Signature', 'HMAC-SHA256(timestamp + body), 비밀 키로 서명']])}
+    <h2 id="s4">4. SDK 실행</h2><p>토큰과 화면 언어(locale)를 넘겨 SDK를 실행합니다. SDK는 파트너 관리자 › 개발자 센터의 Android SDK · iOS SDK 메뉴에서 받습니다. SDK 결과만 믿지 말고 서버에서 다시 조회하세요.</p>
+    <h2 id="s5">5. 결과 조회</h2><p><span class="mono">GET /v2/verifications/{transNo}</span>${ge(2.1) ? ` · 기간 조회 <span class="mono">GET /v2/verifications?from=&amp;to=&amp;page=</span> (페이지당 100건)` : ''}</p>
+    ${T(['필드', '형식', '설명'], fields.map(([f, t, d, since]) => [f, t, esc(d) + (since > 2.0 ? ` <span class="tag">v${since.toFixed(1)}</span>` : '')]))}
+    <h2 id="s6">6. 웹훅</h2><p>대리점 웹훅 URL로 <span class="mono">POST</span> · 헤더 <span class="mono">X-Signion-Signature</span>로 서명 확인.${ge(2.1) ? ' 2xx를 받지 못하면 5분 · 30분 · 2시간 뒤 다시 보냅니다.' : ''}</p>
+    ${T(['이벤트', '설명'], events)}
+    <h2 id="s7">7. 결과 코드</h2>${T(['코드', '의미', '조치'], codes.map(([c, l, d]) => [c, esc(l), esc(d)]))}
+    <h2 id="s8">8. 보안 규칙</h2><ul><li>비밀 키는 서버에만 둡니다. 앱에 넣지 마세요.</li><li>같은 요청(nonce)을 다시 보내면 거절됩니다.</li><li>여권 · 얼굴 원본 이미지는 결과에 포함되지 않습니다.</li></ul>
+    <h2 id="s9">9. 개정 이력</h2>${T(['버전', '개정일', '내용'], DEV_REV.filter(x => specN(x[0]) <= n).map(([rv, d, t]) => [rv, d, esc(t)]))}
+  </article></main><footer class="w">© SIGNION · 이 문서는 대리점 연동용이며 외부 공유를 금합니다.</footer></body></html>`;
+}
+/* SDK 버전 이력 — 플랫폼별 메뉴 (Android SDK · iOS SDK). 단순 리스트: 버전(누르면 다운로드) · 배포일 · 버전 설명. 데이터는 오래된 순, 화면은 최신이 위 */
 const SDK_HIST = {
   android:[
     ['3.5.0', '2026-05-12', [['호환성 변경', '최소 지원 Android API 21 → 24'], ['보안', '루팅 · 에뮬레이터 실행 환경 감지 (R07)']]],
@@ -2062,60 +2093,36 @@ const SDK_HIST = {
     ['3.7.5', '2026-10-14', [['새 기능', '결과에 deepfakeScore(0~1) 추가'], ['보안', '같은 nonce 재전송 요청 차단 (R03)']]],
     ['3.7.6', '2026-10-28', [['수정', 'NFC 여권 읽기 중 화면을 돌리면 세션이 끊기던 문제'], ['개선', '가상 카메라 감지 정확도 향상 (ABU_006)']]],
   ],
-  web:[
-    ['3.6.0', '2026-07-07', [['새 기능', '테마 설정'], ['개선', 'MRZ 인식 속도 향상']]],
-    ['3.6.2', '2026-08-11', [['수정', 'iOS 17 Safari WebView 안면 촬영 화면 깜빡임']]],
-    ['3.7.0', '2026-09-22', [['새 기능', '네팔어 · 몽골어 화면'], ['호환성 변경', 'onComplete → onResult(result, error)']]],
-    ['3.7.5', '2026-10-14', [['새 기능', '결과에 deepfakeScore 추가']]],
-    ['3.7.6', '2026-10-28', [['수정', '베트남어 오류 메시지 일부가 영어로 보이던 문제']]],
-  ],
 };
 const DEV_DEMO = [
-  { id:'android', l:'Android', st:'on', v:'1.4.2', note:'APK · 테스트 환경 전용' },
+  { id:'android', l:'Android', st:'on', v:'1.4.2', note:'APK · 개발계 전용' },
   { id:'ios', l:'iOS', st:'soon', v:'—', note:'TestFlight 준비 중' },
 ];
 function DevSdkP(pid) {
-  const P = SDK_PLAT.find(p => p.id === pid), H = SDK_HIST[pid], last = H.length - 1;
-  const mine = (S.role === 'head' ? Object.values(SDK_USE).flat() : (SDK_USE[myAg()] || [])).filter(([p]) => p === P.l);
-  const old = [...new Set(mine.filter(([, v]) => sdkSup(v)[1] !== 'ok').map(([, v]) => v))];
-  return PH(`${P.l} SDK`, `${P.l} SDK의 버전별 배포 이력입니다. 아래 버전 버튼을 누르면 그 버전을 내려받습니다.`, `<button class="btn btn-p" data-act="dev-dl" data-f="sdk-${pid}@${H[last][0]}${H[last][3] ? '~' + H[last][3] : ''}">${ic('download')}최신 ${H[last][0]} 받기</button>`)
-  + (old.length ? `<div class="callout warn" style="margin-bottom:16px">${ic('alert')}<div><b>지원 종료 예정 버전 사용 중</b> — ${P.l} ${old.join(' · ')}. 3.5.x는 2027-01-31 뒤 인증 요청이 거절됩니다. 최신 버전으로 올려 주세요.</div></div>` : '')
-  + `<section class="card"><div class="tbl-wrap"><table class="tbl dev-vt"><thead><tr><th class="c">버전</th><th class="c">배포일</th><th>변경 내용</th><th class="c">지원 상태</th></tr></thead><tbody>
-    ${H.map(([v, d, items, var_], i) => { const [sl, st] = sdkSup(v); return `<tr class="${i === last ? 'cur' : ''}"><td class="c"><button class="dev-vb ${i === last ? 'on' : ''}" data-act="dev-dl" data-f="sdk-${pid}@${v}${var_ ? '~' + var_ : ''}" title="${P.l} SDK ${v} 내려받기">${ic('download')}${v}${var_ ? ` (${esc(var_)})` : ''}</button></td>
-      <td class="c num">${d}</td><td><ul class="dev-vd">${items.map(([t, x]) => `<li>${devTagB(t)}<span>${esc(x)}</span></li>`).join('')}</ul></td><td class="c">${i === last ? badge('최신', 'info') : badge(sl.replace(/ · .*/, ''), st)}</td></tr>`; }).join('')}</tbody></table></div>
-    <div class="tf">지원 정책 · 3.7 · 3.6 지원 중 / 3.5 지원 종료 예정(2027-01-31) / 3.4 이하 지원 종료 · 「호환성 변경」이 있는 버전은 올릴 때 코드 수정이 필요합니다.</div></section>
-  ${Card('설치 · 최소 사양', `<dl class="kv dev-kv"><dt>최소 사양</dt><dd>${esc(P.min)}</dd><dt>권한 · 설정</dt><dd>${esc(P.perm)}</dd></dl><h4 class="dev-h4">설치</h4>${P.install.map(([l, t]) => devCode(t, l)).join('')}<h4 class="dev-h4">시작하기</h4>${devCode(P.run, '기본 호출')}`, { style:'margin-top:16px' })}`;
+  const P = SDK_PLAT.find(p => p.id === pid), H = [...SDK_HIST[pid]].reverse();
+  return devPage(`${P.l} SDK`, [`최신 버전의 ${P.l} SDK를 제공합니다.`, '아래 버전 버튼을 누르면 원하는 버전의 SDK를 내려받습니다.'],
+    devVT('배포일', '버전 설명', H.map(([v, d, items, var_]) => `<tr><td><button class="dev-vb" data-act="dev-dl" data-f="sdk-${pid}@${v}${var_ ? '~' + var_ : ''}" title="${P.l} SDK ${v} 내려받기">${v}${var_ ? ` (${esc(var_)})` : ''}</button></td><td class="num">${d}</td><td>${esc(items.map(i => i[1]).join(', '))}</td></tr>`)));
 }
 function DevDemo() {
-  return PH('데모 앱', '테스트 환경에서 여권 · 안면 인증 흐름을 직접 해 볼 수 있는 SIGNION 데모 앱입니다. 가상 여권 데이터는 자료실에 있습니다.')
-  + Card('다운로드', `<p class="muted" style="margin:0 0 16px;font-size:13.5px">플랫폼별로 데모 앱 설치 링크를 제공합니다.</p><div class="dev-apps">${DEV_DEMO.map(d => `<button type="button" class="dev-app ${d.st === 'on' ? '' : 'off'}" ${d.st === 'on' ? `data-act="dev-dl" data-f="demo-${d.id}"` : 'disabled'}>
+  return `<section class="card dev-pg"><h1>SIGNION 데모 앱</h1><p>여권 · 안면 인증 흐름을 직접 해 볼 수 있는 SIGNION 데모 앱을 설치할 수 있습니다.</p>
+    <h2>다운로드 링크</h2><p>플랫폼별로 데모 앱 설치 링크를 제공합니다.</p>
+    <div class="dev-apps">${DEV_DEMO.map(d => `<button type="button" class="dev-app ${d.st === 'on' ? '' : 'off'}" ${d.st === 'on' ? `data-act="dev-dl" data-f="demo-${d.id}" title="v${d.v} · ${esc(d.note)}"` : `disabled title="${esc(d.note)}"`}>
       <div class="dev-ai"><span class="dev-logo">${logo('sym')}</span><span class="dev-x">×</span><span class="dev-pl">${esc(d.l)}</span></div>
-      <div class="dev-at"><b>SIGNION 데모 앱</b><span>${d.st === 'on' ? `${esc(d.l)} · v${d.v} · ${esc(d.note)}` : esc(d.note)}</span></div></button>`).join('')}</div>`)
-  + `<div class="callout info" style="margin-top:16px">${ic('lock')}<div>데모 앱은 테스트(Sandbox) 환경에만 연결되며 실제 여권은 인증되지 않습니다. 대리점 테스트 키로 로그인하세요.</div></div>`;
-}
-function DevFiles() {
-  return PH('자료실', '연동 규격서 · API 명세 · 오류 코드 · 테스트 데이터 · 샘플 앱. 다운로드는 관리자 사용 로그에 남습니다.')
-  + `<div class="g2"><section class="card"><div class="card-h"><h3>연동 자료</h3><span class="sub">규격 v2.3 기준</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>자료</th><th>형식</th><th>버전</th><th>갱신일</th><th class="n">크기</th><th></th></tr></thead><tbody>
-    ${DEV_FILES.map(x => `<tr><td><b>${esc(x.n)}</b>${x.main ? ` ${badge('필독', 'info')}` : ''}<div class="muted" style="font-size:12px;margin-top:2px">${esc(x.d)}</div></td><td><span class="mono">.${x.ext}</span></td><td class="mono">${x.ver}</td><td class="num">${x.at}</td><td class="n num">${x.size}</td><td class="n"><button class="btn btn-sm" data-act="dev-dl" data-f="${x.id}">${ic('download')}받기</button></td></tr>`).join('')}
-    ${SDK_PLAT.filter(p => p.core).map(p => `<tr><td><b>${p.l} SDK</b><div class="muted" style="font-size:12px;margin-top:2px">${esc(p.min)}</div></td><td><span class="mono">패키지</span></td><td class="mono">${p.v}</td><td class="num">${p.date}</td><td class="n num">${esc(p.size)}</td><td class="n"><button class="btn btn-sm" data-act="dev-dl" data-f="sdk-${p.id}@${p.v}">${ic('download')}받기</button></td></tr>`).join('')}</tbody></table></div>
-    <div class="tf">프로토타입에서는 문서 예시 파일을 내려받고, SDK 패키지는 설치 안내 파일로 대신합니다.</div></section>
-    ${Card('규격 개정 이력', `<ul class="tl">${DEV_REV.map(([v, d, t], i) => `<li><span class="dot ${i ? '' : 'run'}">${ic(i ? 'check' : 'file')}</span><div class="t"><span class="mono">${v}</span>${i ? '' : badge('현재', 'info')}</div><div class="c"><span class="num">${d}</span> · ${esc(t)}</div></li>`).join('')}</ul>`, { sub:'연동 규격서 · OpenAPI 공통' })}</div>`;
+      <div class="dev-at"><b>SIGNION 데모 앱</b></div></button>`).join('')}</div></section>`;
 }
 /* 다운로드 파일 내용 (프로토타입 예시) */
 function devFile(id) {
   const A = AG[myAg()] || AG.hi, [pid0, vv] = id.split('@'), [ver, vr] = (vv || '').split('~'), P0 = SDK_PLAT.find(p => 'sdk-' + p.id === pid0), P = P0 && { ...P0, v:ver || P0.v, date:(SDK_HIST[P0.id] || []).find(h => h[0] === ver && (h[3] || '') === (vr || ''))?.[1] || P0.date, vr };
-  if (id.startsWith('demo-')) { const D = DEV_DEMO.find(d => 'demo-' + d.id === id); return [`SIGNION_Demo_${D.l}_${D.v}_설치안내.txt`, `SIGNION 데모 앱 ${D.l} v${D.v}\n\n설치: https://sdk.signion.example/demo/${D.id}\n테스트(Sandbox) 환경 전용 · 대리점 테스트 키로 로그인\n\n※ 프로토타입 안내 파일입니다.`]; }
+  if (id.startsWith('demo-')) { const D = DEV_DEMO.find(d => 'demo-' + d.id === id); return [`SIGNION_Demo_${D.l}_${D.v}_설치안내.txt`, `SIGNION 데모 앱 ${D.l} v${D.v}\n\n설치: https://sdk.signion.example/demo/${D.id}\n개발계 연결 · 대리점 개발계 키로 로그인\n\n※ 프로토타입 안내 파일입니다.`]; }
   if (P) return [`SIGNION_${P.l.replace(/\s/g, '')}_SDK_${P.v}${vr ? '_' + vr.replace(/\s/g, '') : ''}_설치안내.txt`, `SIGNION ${P.l} SDK ${P.v}${vr ? ` (${vr})` : ''} · 배포 ${P.date}\n\n최소 사양: ${P.min}\n권한 · 설정: ${P.perm}\n\n[설치]\n${P.install.map(([l, t]) => `# ${l}\n${t}`).join('\n\n')}\n\n[시작하기]\n${P.run}\n\n※ 프로토타입 안내 파일입니다. 실제 패키지는 위 저장소에서 받습니다.`];
   const F = DEV_FILES.find(x => x.id === id), nm = `SIGNION_${F.n.replace(/^SIGNION\s*/, '').replace(/[ ·()]+/g, '_').replace(/_+$/, '')}_${F.ver}.${F.ext}`;
   const body = {
-    spec:`# SIGNION 연동 규격서 ${F.ver}\n\n파트너: ${A.name} (${A.code}) · 갱신 ${F.at}\n\n## 1. 흐름\n서버 토큰 발급 → SDK 실행 → 결과 번호(transNo) → 서버에서 결과 조회 또는 웹훅 수신\n\n## 2. 환경\n${DEV_ENV.map(([l, u, , n]) => `- ${l}: ${u} — ${n}`).join('\n')}\n\n## 3. 토큰 발급 POST /v2/auth/token\n헤더 X-Partner-Id · X-Timestamp(±5분) · X-Signature(HMAC-SHA256)\n\n## 4. 결과 조회 GET /v2/verifications/{transNo}\nstatus · resultCode · passport(마스킹) · face.similarity · liveness · chip.verified · deepfakeScore\n\n## 5. 웹훅\nverification.completed · verification.failed · abuse.limited, 실패 시 5분 · 30분 · 2시간 재전송\n\n## 6. 결과 · 오류 코드\n${DEV_CODES.map(c => `- ${c[0]} ${c[1]} — ${c[2]}`).join('\n')}\n\n## 개정 이력\n${DEV_REV.map(r => `- ${r[0]} (${r[1]}) ${r[2]}`).join('\n')}\n`,
-    openapi:`openapi: 3.0.3\ninfo:\n  title: SIGNION Partner API\n  version: "2.3"\nservers:\n  - url: https://sandbox-api.signion.example\n  - url: https://api.signion.example\npaths:\n  /v2/auth/token:\n    post:\n      summary: 액세스 토큰 발급 (10분)\n  /v2/verifications/{transNo}:\n    get:\n      summary: 인증 결과 조회\n      parameters:\n        - { name: transNo, in: path, required: true, schema: { type: string } }\n`,
+    openapi:`openapi: 3.0.3\ninfo:\n  title: SIGNION Partner API\n  version: "2.3"\nservers:\n  - url: https://dev-api.signion.example\n  - url: https://api.signion.example\npaths:\n  /v2/auth/token:\n    post:\n      summary: 액세스 토큰 발급 (10분)\n  /v2/verifications/{transNo}:\n    get:\n      summary: 인증 결과 조회\n      parameters:\n        - { name: transNo, in: path, required: true, schema: { type: string } }\n`,
     codes:'코드,의미,조치\n' + DEV_CODES.map(c => c.join(',')).join('\n'),
-    postman:JSON.stringify({ info:{ name:'SIGNION Partner API v2.3 (Sandbox)' }, item:[{ name:'토큰 발급', request:{ method:'POST', url:'https://sandbox-api.signion.example/v2/auth/token' } }, { name:'결과 조회', request:{ method:'GET', url:'https://sandbox-api.signion.example/v2/verifications/{{transNo}}' } }] }, null, 2),
+    postman:JSON.stringify({ info:{ name:'SIGNION Partner API v2.3 (개발계)' }, item:[{ name:'토큰 발급', request:{ method:'POST', url:'https://dev-api.signion.example/v2/auth/token' } }, { name:'결과 조회', request:{ method:'GET', url:'https://dev-api.signion.example/v2/verifications/{{transNo}}' } }] }, null, 2),
     webhook:JSON.stringify({ event:'verification.completed', transNo:'KY2611030000001', resultCode:'0000', office:'vn-hn', face:{ similarity:0.94 }, liveness:'pass', chip:{ verified:true }, deepfakeScore:0.03, at:'2026-11-03T10:30:00+09:00' }, null, 2),
-    testdata:'용도,MRZ 2행(가상),기대 결과\n정상,TEST000017VNM9001015F3001012<<<<<<<<<<<<<<04,0000\n얼굴 불일치,TEST000025VNM9002020M3002028<<<<<<<<<<<<<<02,0201\nNFC 칩 위변조,TEST000033NPL8803031F3003035<<<<<<<<<<<<<<06,0401\n어뷰징 제한 대상,TEST000041MNG9104041M3104046<<<<<<<<<<<<<<08,0901\n',
     ui:`# 화면 문구 · UI 가이드 ${F.ver}\n\n지원 언어: 한국어 · English · Tiếng Việt · नेपाली · Монгол\n\n테마 예시:\n{ primary: "#0063FF", radius: 12, logo: "https://…/logo.png" }\n`,
-    sample:`SIGNION 샘플 앱 ${F.ver}\n\niOS: https://sdk.signion.example/samples/ios\nAndroid: https://sdk.signion.example/samples/android\nWeb: https://sdk.signion.example/samples/web\n\n테스트 환경 키를 넣고 실행하세요.`,
+    sample:`SIGNION 샘플 앱 ${F.ver}\n\niOS: https://sdk.signion.example/samples/ios\nAndroid: https://sdk.signion.example/samples/android\n\n개발계 키를 넣고 실행하세요.`,
   }[id];
   return [nm, body];
 }
@@ -2123,6 +2130,8 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a || !route().startsWith('dev')) return; const f = devF(), act = a.dataset.act;
   if (act === 'dev-plat') { f.plat = a.dataset.p; render(); }
   else if (act === 'dev-tag') { f.tag = a.dataset.t; render(); }
+  else if (act === 'dev-spec') { const w = window.open(URL.createObjectURL(new Blob([specHTML(a.dataset.v)], { type:'text/html;charset=utf-8' })), '_blank');
+    if (!w) toast('팝업이 차단되었습니다 · 브라우저에서 팝업을 허용해 주세요.', true); else addLog('연동 자료 열람', `연동 규격서 ${a.dataset.v}`); }
   else if (act === 'dev-copy') { const t = DEV_SNIP[+a.dataset.i] || '', done = () => { a.innerHTML = ic('check') + '복사됨'; setTimeout(() => { if (a.isConnected) a.innerHTML = ic('copy') + '복사'; }, 1500); };
     try { navigator.clipboard.writeText(t).then(done, done); } catch (x) { done(); } }
   else if (act === 'dev-dl') { if (!can('dev', 'x')) return toast('「개발자 센터」 다운로드 권한이 없습니다 · 상위 관리자에게 요청하세요.', true);
