@@ -64,7 +64,7 @@ O = မြင်ရ · – = မမြင်ရ
 | 개발 · 연동 | 개발자 센터 (developer center) — sub menu ၄ ခု | O | O | – | – | – |
 
 - **어뷰징 관리** sub menu: 어뷰징 모니터링 · 국가별 모니터링 · 탐지 · 차단 정책 · 어뷰징 이벤트 조회 · 어뷰징 로그 · 상세 이력။ **ကြည့် · download သာ** — ဆုံးဖြတ်ချက် · ကန့်သတ်ချက် · rule · မူဝါဒ ပြောင်းတာက SIGNION လုံခြုံရေးအဖွဲ့ (BackOffice) က လုပ်ပါတယ်။ ဝန်ထမ်းအထိ ပေးမလား **အတည်ပြုရန်လို**။
-- **개발자 센터** sub menu: Android SDK · iOS SDK · 연동 규격서 · 데모 앱။ 연동 규격서ကို download မလုပ်ဘဲ version နှိပ်ရင် စာမျက်နှာထဲမှာ HTML အဖြစ် ပြသည်။ SDK menu မှာ version history ဇယား (version ခလုတ် နှိပ်ရင် အဲဒီ version download)။ ကြည့် · download သာ။ မြင်ရမယ့်အဆင့် **အတည်ပြုရန်လို**။
+- **개발자 센터** sub menu (အစဉ်): 연동 규격서 · Android SDK · iOS SDK · 데모 앱/웹။ 연동 규격서ကို download မလုပ်ဘဲ version နှိပ်ရင် စာမျက်နှာထဲမှာ HTML အဖြစ် ပြသည်။ SDK menu မှာ version history ဇယား (version ခလုတ် နှိပ်ရင် အဲဒီ version download)။ ကြည့် · download သာ။ မြင်ရမယ့်အဆင့် **အတည်ပြုရန်လို**။
 - 「여권인증」 ကို KT Head master မှာ မပေးပါ (ကြည့်ရုံ account ဖြစ်လို့)။
 - ခွင့်မရှိတဲ့ menu ကို menu ထဲမှာ ဖျောက်ပြီး URL နဲ့ တိုက်ရိုက်ဝင်ရင် 「접근 권한이 없습니다」 ပြပါ။ Server ကလည်း ပိတ်ရပါမယ်။
 

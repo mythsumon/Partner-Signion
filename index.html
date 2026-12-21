@@ -1635,7 +1635,7 @@ const MENU = [
   { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] },
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
   { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
-  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['android','Android SDK'],['ios','iOS SDK'],['spec','연동 규격서'],['demo','데모 앱']] },
+  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK'],['demo','데모 앱/웹']] },
 ];
 const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboard' : 'login'));
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
@@ -1970,7 +1970,7 @@ document.addEventListener('change', e => { const s = e.target.closest?.('[data-a
    - 자료실: 연동 규격서 · OpenAPI · 오류 코드표 · Postman · 웹훅 예시 · 테스트 데이터 · 샘플 앱, 문서 개정 이력
    다운로드는 관리자 사용 로그에 남음. 주소 · 패키지명은 모두 예시(.example). 프로토타입은 실제 SDK 바이너리 대신 안내 파일을 내려받음
    ===================================================================== */
-const DEV_KIDS = [['android','Android SDK'],['ios','iOS SDK'],['spec','연동 규격서'],['demo','데모 앱']];
+const DEV_KIDS = [['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK'],['demo','데모 앱/웹']];
 const SDK_PLAT = [
   { id:'ios', l:'iOS', v:'3.7.6', date:'2026-10-28', min:'iOS 14.0 이상 · Xcode 15 이상 · Swift 5.9', size:'8.4MB', core:true,
     install:[['CocoaPods', "pod 'SignionSDK', '~> 3.7'"], ['Swift Package Manager', 'https://sdk.signion.example/ios/SignionSDK.git\n# Dependency Rule: Up to Next Minor Version · 3.7.0']],
@@ -2023,7 +2023,7 @@ const DEV_SNIP = [];
 const devCode = (t, label = '') => { DEV_SNIP.push(t); return `<div class="dev-code">${label ? `<div class="dev-ch"><span>${esc(label)}</span><button class="btn btn-sm btn-ghost" data-act="dev-copy" data-i="${DEV_SNIP.length - 1}">${ic('copy')}복사</button></div>` : `<button class="btn btn-sm btn-ghost dev-cp" data-act="dev-copy" data-i="${DEV_SNIP.length - 1}">${ic('copy')}복사</button>`}<pre class="code">${esc(t)}</pre></div>`; };
 const devTagB = t => badge(t, SDK_TAG[t] ?? '');
 function Dev(sub) {
-  DEV_SNIP.length = 0; if (sub === 'sdk') sub = 'android'; sub = DEV_KIDS.some(k => k[0] === sub) ? sub : 'android';
+  DEV_SNIP.length = 0; if (sub === 'sdk') sub = 'android'; sub = DEV_KIDS.some(k => k[0] === sub) ? sub : DEV_KIDS[0][0];
   if (SDK_HIST[sub]) return DevSdkP(sub);
   return ({ spec:DevSpec, demo:DevDemo })[sub]();
 }
@@ -2097,6 +2097,7 @@ const SDK_HIST = {
 const DEV_DEMO = [
   { id:'android', l:'Android', st:'on', v:'1.4.2', note:'APK · 개발계 전용' },
   { id:'ios', l:'iOS', st:'soon', v:'—', note:'TestFlight 준비 중' },
+  { id:'web', l:'Web', st:'on', v:'1.0.0', note:'브라우저에서 바로 체험 · 개발계 전용', web:true },
 ];
 function DevSdkP(pid) {
   const P = SDK_PLAT.find(p => p.id === pid), H = [...SDK_HIST[pid]].reverse();
@@ -2104,16 +2105,16 @@ function DevSdkP(pid) {
     devVT('배포일', '버전 설명', H.map(([v, d, items, var_]) => `<tr><td><button class="dev-vb" data-act="dev-dl" data-f="sdk-${pid}@${v}${var_ ? '~' + var_ : ''}" title="${P.l} SDK ${v} 내려받기">${v}${var_ ? ` (${esc(var_)})` : ''}</button></td><td class="num">${d}</td><td>${esc(items.map(i => i[1]).join(', '))}</td></tr>`)));
 }
 function DevDemo() {
-  return `<section class="card dev-pg"><h1>SIGNION 데모 앱</h1><p>여권 · 안면 인증 흐름을 직접 해 볼 수 있는 SIGNION 데모 앱을 설치할 수 있습니다.</p>
-    <h2>다운로드 링크</h2><p>플랫폼별로 데모 앱 설치 링크를 제공합니다.</p>
+  return `<section class="card dev-pg"><h1>SIGNION 데모 앱/웹</h1><p>여권 · 안면 인증 흐름을 직접 해 볼 수 있는 SIGNION 데모 앱을 설치하거나 데모 웹에서 바로 체험할 수 있습니다.</p>
+    <h2>다운로드 · 접속 링크</h2><p>플랫폼별로 데모 앱 설치 링크와 데모 웹 접속 안내를 제공합니다.</p>
     <div class="dev-apps">${DEV_DEMO.map(d => `<button type="button" class="dev-app ${d.st === 'on' ? '' : 'off'}" ${d.st === 'on' ? `data-act="dev-dl" data-f="demo-${d.id}" title="v${d.v} · ${esc(d.note)}"` : `disabled title="${esc(d.note)}"`}>
       <div class="dev-ai"><span class="dev-logo">${logo('sym')}</span><span class="dev-x">×</span><span class="dev-pl">${esc(d.l)}</span></div>
-      <div class="dev-at"><b>SIGNION 데모 앱</b></div></button>`).join('')}</div></section>`;
+      <div class="dev-at"><b>SIGNION 데모 ${d.web ? '웹' : '앱'}</b></div></button>`).join('')}</div></section>`;
 }
 /* 다운로드 파일 내용 (프로토타입 예시) */
 function devFile(id) {
   const A = AG[myAg()] || AG.hi, [pid0, vv] = id.split('@'), [ver, vr] = (vv || '').split('~'), P0 = SDK_PLAT.find(p => 'sdk-' + p.id === pid0), P = P0 && { ...P0, v:ver || P0.v, date:(SDK_HIST[P0.id] || []).find(h => h[0] === ver && (h[3] || '') === (vr || ''))?.[1] || P0.date, vr };
-  if (id.startsWith('demo-')) { const D = DEV_DEMO.find(d => 'demo-' + d.id === id); return [`SIGNION_Demo_${D.l}_${D.v}_설치안내.txt`, `SIGNION 데모 앱 ${D.l} v${D.v}\n\n설치: https://sdk.signion.example/demo/${D.id}\n개발계 연결 · 대리점 개발계 키로 로그인\n\n※ 프로토타입 안내 파일입니다.`]; }
+  if (id.startsWith('demo-')) { const D = DEV_DEMO.find(d => 'demo-' + d.id === id); return [`SIGNION_Demo_${D.l}_${D.v}_${D.web ? '접속' : '설치'}안내.txt`, `SIGNION 데모 ${D.web ? '웹' : '앱'} ${D.l} v${D.v}\n\n${D.web ? '접속' : '설치'}: https://sdk.signion.example/demo/${D.id}\n개발계 연결 · 대리점 개발계 키로 로그인\n\n※ 프로토타입 안내 파일입니다.`]; }
   if (P) return [`SIGNION_${P.l.replace(/\s/g, '')}_SDK_${P.v}${vr ? '_' + vr.replace(/\s/g, '') : ''}_설치안내.txt`, `SIGNION ${P.l} SDK ${P.v}${vr ? ` (${vr})` : ''} · 배포 ${P.date}\n\n최소 사양: ${P.min}\n권한 · 설정: ${P.perm}\n\n[설치]\n${P.install.map(([l, t]) => `# ${l}\n${t}`).join('\n\n')}\n\n[시작하기]\n${P.run}\n\n※ 프로토타입 안내 파일입니다. 실제 패키지는 위 저장소에서 받습니다.`];
   const F = DEV_FILES.find(x => x.id === id), nm = `SIGNION_${F.n.replace(/^SIGNION\s*/, '').replace(/[ ·()]+/g, '_').replace(/_+$/, '')}_${F.ver}.${F.ext}`;
   const body = {
