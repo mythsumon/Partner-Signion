@@ -1098,6 +1098,59 @@ a.dev-vb{text-decoration:none}
 .dev-logo{width:44px;height:44px;border-radius:10px;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow)} .dev-logo svg{width:28px;height:28px}
 .dev-x{color:var(--muted);font-size:18px} .dev-pl{font-weight:700;font-size:13.5px}
 .dev-at{display:grid;gap:3px;padding:12px 14px} .dev-at b{font-size:13.5px} .dev-at span{font-size:12px;color:var(--muted)}
+/* 화면 커스터마이즈 */
+.cz-g{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+@media (max-width:1100px){.cz-g{grid-template-columns:1fr}}
+.cz-set{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cz-pv{position:sticky;top:calc(var(--top) + 16px)}
+.cz-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cz-md{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.cz-md.on{border-color:var(--brand);background:var(--brand-50)}
+.cz-md input{margin:0}
+.cz-md span{display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.cz-md small{color:var(--muted);font-size:12px}
+.cz-sw{flex:none;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;border:1px solid var(--line)}
+.cz-sw.m-light{background:#fff;color:#0E1726}
+.cz-sw.m-dark{background:#0E1726;color:#fff;border-color:#0E1726}
+.cz-up{height:76px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;background:#fff}
+.cz-up.m-dark{background:#161B26}
+.cz-up img{max-height:44px;max-width:220px;object-fit:contain}
+.cz-ub{display:flex;align-items:center;gap:6px;margin:8px 0 6px;font-size:12px;flex-wrap:wrap}
+.cz-ub .grow{flex:1}
+.cz-cl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-2)}
+.cz-ub + .cz-cl{border-top:0}
+.cz-cll{display:flex;flex-direction:column;font-size:13.5px;font-weight:500}
+.cz-cll small{color:var(--muted);font-size:12px;font-weight:400}
+.cz-clv{display:flex;align-items:center;gap:6px}
+.cz-clv input[type=color]{width:36px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.cz-clv .input{min-height:0;height:34px;padding:0 10px;width:100px;text-transform:uppercase}
+.cz-crw{display:flex;align-items:center;gap:10px;font-size:12.5px;padding-top:10px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.cz-bad{color:var(--bad)}
+.cz-stage{display:flex;justify-content:center;padding:8px 0 14px;background:radial-gradient(circle,var(--line-2) 1px,transparent 1px) 0 0/14px 14px;border-radius:10px}
+.cz-ph{width:250px;height:500px;border-radius:34px;background:#0E1726;padding:9px;position:relative;box-shadow:var(--shadow-lg)}
+.cz-nt{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:34%;height:18px;background:#0E1726;border-radius:0 0 12px 12px;z-index:2}
+.cz-ps{height:100%;border-radius:26px;overflow:hidden;background:#fff;color:#0E1726;display:flex;flex-direction:column;align-items:center;text-align:center;padding:38px 16px 10px;gap:9px;font-size:12px}
+.cz-ph.m-dark .cz-ps{background:#161B26;color:#F1F4F8}
+.cz-lg{height:28px;display:flex;align-items:center}
+.cz-lg img{max-height:28px;max-width:150px;object-fit:contain}
+.cz-lgd{font-weight:800;font-size:16px;letter-spacing:.02em;color:#0E1726}
+.cz-lgd b{color:#0063FF}
+.m-dark .cz-lgd{color:#fff}
+.cz-art{width:100%;border-radius:14px}
+.cz-ps h4{margin:2px 0 0;font-size:15px;line-height:1.35}
+.cz-ps p{margin:0;color:#4A5568;line-height:1.5}
+.m-dark .cz-ps p,.m-dark .cz-ck{color:#A9B3C4}
+.cz-ck{display:flex;gap:6px;align-items:flex-start;text-align:left;font-size:11px;color:#4A5568;margin-top:auto}
+.cz-ck i{flex:none;width:15px;height:15px;border-radius:4px;font-style:normal;font-size:10px;display:grid;place-items:center}
+.cz-b{display:flex;align-items:center;justify-content:center;width:100%;height:40px;border-radius:10px;font-weight:600;font-size:13px}
+.cz-ck + .cz-b{margin-top:2px}
+.cz-ps > .cz-b:not(.cz-ck + .cz-b){margin-top:auto}
+.cz-b.sm{display:inline-flex;width:auto;height:32px;padding:0 16px;font-size:12.5px}
+.cz-pw{font-size:10px;color:#8792A4}
+.m-dark .cz-pw{color:#6B7689}
+.cz-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cz-tabs button{height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;cursor:pointer}
+.cz-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 </style>
 </head>
 <body>
@@ -1636,12 +1689,13 @@ const MENU = [
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
   { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
   { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK'],['demo','데모 앱/웹']] },
+  { id:'custom', l:'화면 커스터마이즈', i:'palette', only:['head','master'] },
 ];
 const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboard' : 'login'));
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
    계정마다 저장(a.perm = { 메뉴: 'vcedx' }), 발급 관리자는 자기 권한 안에서만 부여. 대시보드 조회는 항상 허용 */
 const OPS = [['v','조회','View'],['c','등록','Create'],['e','수정','Edit'],['d','삭제','Delete'],['x','다운로드','Download / Export']];
-const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx' };
+const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx', custom:'ve' };
 const STAFF_DEF = { dashboard:'v', start:'vc', history:'vce', usage:'v', retention:'v', logs:'v' };
 const lvMenus = lv => MENU.filter(m => m.id && (lv === 'staff' ? (!m.only || m.only.includes('sub')) && m.id !== 'accounts' : !m.only || m.only.includes(lv)));
 const permDef = lv => Object.fromEntries(lvMenus(lv).map(m => [m.id, lv === 'staff' ? (STAFF_DEF[m.id] || '') : PERM_OPS[m.id]]));
@@ -1653,7 +1707,7 @@ const ACT_PERM = { xls:['history','x'], 'xls-raw':['history','x'], 'form-dl':['h
   review:['history','e'], 'review-sel':['history','e'], memo:['history','e'], up:['history','e'], reup:['history','e'], 'form-up':['history','e'], done:['history','e'], mv:['history','e'], tok:['history','e'], rm:['history','d'],
   start:['start','c'], 'xl-dash':['dashboard','x'], 'xl-usage':['usage','x'], 'stmt-dl':['settle','x'], 'stmt-print':['settle','x'],
   'xl-acc':['accounts','x'], 'acc-new':['accounts','c'], 'org-new':['accounts','c'], 'acc-edit':['accounts','e'], 'acc-stop':['accounts','e'], unlock:['accounts','e'], 'acc-use':['accounts','e'], 'acc-del':['accounts','d'],
-  'xl-ret':['retention','x'], ret:['retention','e'], 'ret-save':['retention','e'], 'xl-logs':['logs','x'] };
+  'xl-ret':['retention','x'], ret:['retention','e'], 'ret-save':['retention','e'], 'xl-logs':['logs','x'], 'cz-save':['custom','e'], 'cz-revert':['custom','e'], 'cz-auto':['custom','e'], 'cz-logo-del':['custom','e'] };
 function permTable(lv, perm) {
   const ms = lvMenus(lv), cap = S.role === 'head' ? null : permOf(me().id);
   return `<div class="fld full"><label class="perm-h">메뉴별 권한<span class="muted" style="font-weight:400">— 내 권한 안에서만 줄 수 있습니다</span><span class="perm-q"><button type="button" class="btn btn-sm btn-ghost" data-act="perm-q" data-q="def">기본값</button><button type="button" class="btn btn-sm btn-ghost" data-act="perm-q" data-q="view">조회만</button><button type="button" class="btn btn-sm btn-ghost" data-act="perm-q" data-q="all">전체</button></span></label>
@@ -1678,14 +1732,14 @@ function render() {
   if (p === 'issue') { location.hash = arg ? '#/customer/' + arg : '#/history'; return; } /* C4 독립 메뉴 제거 → 고객 상세 */
   let body;
   if (!allowed(p)) body = Denied(p);
-  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg) })[p]?.() ?? Dashboard();
+  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg), custom:Custom })[p]?.() ?? Dashboard();
   root.innerHTML = Shell(p, Banner(p) + body, arg);
   if (r !== lastR) window.scrollTo(0, 0); lastR = r;
   bindPage(p); roPaint(p);
 }
 /* KT 헤드마스터 = 조회 전용 — 고객 · 서류 · 검수 · 발급 · 개통 등 수정 기능 없음 (조회 · 마스킹 해제 · 다운로드는 가능, 사용 로그 기록)
    서버에서도 KT 계정의 수정 요청을 거부해야 함 */
-const KT_RO = new Set(['org-new','org-lv','review-sel','hck','hck-all','memo','review','up','reup','rm','mv','tok','issue','form-up','done','ret','ret-save','pack-open','acc-new','acc-edit','acc-stop','acc-del','acc-use','unlock']);
+const KT_RO = new Set(['org-new','org-lv','review-sel','hck','hck-all','memo','review','up','reup','rm','mv','tok','issue','form-up','done','ret','ret-save','pack-open','acc-new','acc-edit','acc-stop','acc-del','acc-use','unlock','cz-save','cz-revert','cz-auto','cz-logo-del']);
 const isRO = () => S.role === 'head';
 function roPaint(p) {
   if (!isRO()) return;
@@ -2140,6 +2194,92 @@ document.addEventListener('click', e => {
     l.href = URL.createObjectURL(blob); l.download = nm; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
     addLog('연동 자료 다운로드', nm); toast(`${nm}을(를) 내려받았습니다.`); }
 });
+
+/* =====================================================================
+   화면 커스터마이즈 — 우리 대리점 고객이 보는 SDK · Web 본인인증 화면 (SIGNION 백오피스 › 화면 커스터마이즈와 같은 값)
+   SDK 테마(화이트 · 블랙) · 로고 · 브랜드 색상(버튼 · 버튼 텍스트) · 이미지 색상(주 · 보조 · 배경)만
+   마스터: 수정 · 저장 / KT 헤드마스터: 대리점을 골라 조회만
+   ===================================================================== */
+const CZ_DEF = { mode:'light', logo:'', btnBg:'#0063FF', btnFg:'#FFFFFF', imgMain:'#0063FF', imgSub:'#00E0FF', imgBg:'#EBF3FF' };
+const CZ = {
+  hi:{ ...CZ_DEF, mode:'dark', btnBg:'#0B8A5B', imgMain:'#0B8A5B', imgSub:'#7FD9B5', imgBg:'#E6F6EF', by:'SIGNION 운영', at:'2026-10-30 11:05' },
+  gb:{ ...CZ_DEF, by:'—', at:'' },
+};
+const CZ_MODE = [['light', '화이트', '흰 바탕 · 검은 글자 · 기본'], ['dark', '블랙', '검은 바탕 · 흰 글자']];
+const CZ_TX = { intro:['본인인증을 시작합니다', '여권과 얼굴 촬영으로 1분 안에 본인 확인을 마칩니다.', '시작하기'], ocr:['여권 촬영', '사진이 있는 면을 틀 안에 맞추고, 빛 반사가 없게 해 주세요.', '촬영하기'],
+  face:['얼굴 인증', '안경과 모자를 벗고 얼굴을 원 안에 맞춰 주세요.', '촬영 시작'], done:['인증 완료', '본인 확인이 끝났습니다. 원래 화면으로 돌아갑니다.', '확인'] };
+const CZ_SCR = [['intro', '안내 · 동의'], ['ocr', '여권 촬영'], ['face', '얼굴 인증'], ['done', '완료']];
+const CZS = { scr:0, d:{} };
+const czAg = () => (S.role === 'head' ? S.ag : myAg()) || 'hi';
+const czSaved = () => { const k = czAg(); return CZ[k] || (CZ[k] = { ...CZ_DEF, by:'—', at:'' }); };
+const czCur = () => CZS.d[czAg()] || czSaved();
+const czDraft = () => { const k = czAg(); return CZS.d[k] || (CZS.d[k] = JSON.parse(JSON.stringify(czSaved()))); };
+const czDirty = () => { const d = CZS.d[czAg()]; return !!d && JSON.stringify(d) !== JSON.stringify(czSaved()); };
+const czEd = () => S.role !== 'head' && can('custom', 'e');
+const czHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
+const czLum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const czCR = (a, b) => { const x = czLum(a), y = czLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+/* 안내 그림 — 주 · 보조 · 배경 색상만 사용 */
+function czArt(k, t) {
+  const m = t.imgMain, s = t.imgSub, b = t.imgBg, box = inner => `<svg viewBox="0 0 160 110" class="cz-art" aria-hidden="true"><rect width="160" height="110" rx="14" fill="${b}"/>${inner}</svg>`;
+  if (k === 'intro') return box(`<path d="M80 18l30 11v22c0 20-13 33-30 40-17-7-30-20-30-40V29z" fill="${m}"/><circle cx="80" cy="47" r="9" fill="#fff"/><path d="M66 72c3-9 9-13 14-13s11 4 14 13" fill="#fff"/><circle cx="116" cy="78" r="12" fill="${s}"/><path d="M110 78l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+  if (k === 'ocr') return box(`<rect x="34" y="22" width="92" height="66" rx="8" fill="${m}"/><rect x="44" y="34" width="26" height="32" rx="4" fill="${s}"/><circle cx="57" cy="45" r="6" fill="#fff"/><path d="M49 62c2-6 5-8 8-8s6 2 8 8" fill="#fff"/><rect x="78" y="36" width="38" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="78" y="47" width="30" height="5" rx="2.5" fill="#fff" opacity=".7"/><rect x="44" y="74" width="72" height="5" rx="2.5" fill="#fff" opacity=".6"/><path d="M26 16h10M26 16v10M134 16h-10M134 16v10M26 94h10M26 94v-10M134 94h-10M134 94v-10" stroke="${s}" stroke-width="3" stroke-linecap="round"/>`);
+  if (k === 'face') return box(`<circle cx="80" cy="55" r="36" fill="#fff"/><circle cx="80" cy="55" r="36" fill="none" stroke="${s}" stroke-width="5" stroke-dasharray="150 76" stroke-linecap="round"/><circle cx="80" cy="47" r="12" fill="${m}"/><path d="M60 80c4-12 12-17 20-17s16 5 20 17" fill="${m}"/>`);
+  return box(`<circle cx="80" cy="55" r="34" fill="${m}"/><circle cx="80" cy="55" r="42" fill="none" stroke="${s}" stroke-width="4" opacity=".7"/><path d="M64 56l11 11 21-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+}
+function czPhone(k, t) {
+  const [h, p, b] = CZ_TX[k], logo = t.logo ? `<img src="${t.logo}" alt="로고">` : '<span class="cz-lgd">SIGN<b>ION</b></span>';
+  return `<div class="cz-ph m-${t.mode}"><div class="cz-nt"></div><div class="cz-ps"><div class="cz-lg">${logo}</div>${czArt(k, t)}<h4>${h}</h4><p>${p}</p>
+    ${k === 'intro' ? `<span class="cz-ck"><i style="background:${t.btnBg};color:${t.btnFg}">✓</i>SIGNION 이용약관 및 개인정보 처리방침에 동의합니다</span>` : ''}
+    <span class="cz-b" style="background:${t.btnBg};color:${t.btnFg}">${b}</span><div class="cz-pw">Powered by <b>SIGNION</b></div></div></div>`;
+}
+const czPrev = t => `<div class="cz-stage">${czPhone(CZ_SCR[CZS.scr][0], t)}</div><div class="cz-tabs" role="tablist">${CZ_SCR.map(([, l], i) => `<button type="button" role="tab" class="${i === CZS.scr ? 'on' : ''}" data-act="cz-scr" data-i="${i}">${l}</button>`).join('')}</div>`;
+const czCrH = t => { const cr = czCR(t.btnBg, t.btnFg); return `<span class="cz-b sm" style="background:${t.btnBg};color:${t.btnFg}">시작하기</span><span class="${cr < 4.5 ? 'cz-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
+const czColor = (k, l, t, dis, hint = '') => `<div class="cz-cl"><span class="cz-cll">${l}${hint ? `<small>${hint}</small>` : ''}</span><span class="cz-clv"><input type="color" value="${t[k]}" data-cz="${k}" ${dis} aria-label="${l}"><input class="input mono" value="${t[k].toUpperCase()}" data-czx="${k}" maxlength="7" ${dis} aria-label="${l} HEX"></span></div>`;
+function Custom() {
+  const t = czCur(), ed = czEd(), dis = ed ? '' : 'disabled', dirty = czDirty(), A = AG[czAg()];
+  const acts = agPick() + (ed ? `<button class="btn" data-act="cz-revert" ${dirty ? '' : 'disabled'}>${ic('refresh')}되돌리기</button><button class="btn btn-p" data-act="cz-save">${ic('check')}저장</button>` : '');
+  return PH('화면 커스터마이즈', `${esc(A?.name || '')} 고객이 보는 SDK · Web 본인인증 화면의 테마 · 로고 · 색상을 정합니다. 저장하면 다음 인증부터 적용됩니다.`, acts)
+    + (S.role === 'head' ? `<div class="callout info" style="margin-bottom:16px">${ic('lock')}<div><b>KT 조회 전용</b> — 화면 설정은 각 대리점 마스터가 바꿉니다.</div></div>` : '')
+    + `<div class="cz-g"><div class="cz-set">
+      <section class="card"><div class="card-h"><b>SDK 테마</b><span class="badge cz-dirty" style="background:var(--warn-bg);color:var(--warn)" ${dirty ? '' : 'hidden'}>저장 안 됨</span></div><div class="card-b cz-modes">
+        ${CZ_MODE.map(([v, l, d]) => `<label class="cz-md ${t.mode === v ? 'on' : ''}"><input type="radio" name="cz_m" value="${v}" data-czm ${t.mode === v ? 'checked' : ''} ${dis}><i class="cz-sw m-${v}">Aa</i><span><b>${l}</b><small>${d}</small></span></label>`).join('')}</div></section>
+      <section class="card"><div class="card-h"><b>로고 · 브랜드 색상</b></div><div class="card-b">
+        <div class="cz-up m-${t.mode}">${t.logo ? `<img src="${t.logo}" alt="업로드한 로고">` : '<span class="muted">로고 없음 · SIGNION 로고 표시</span>'}</div>
+        <div class="cz-ub"><span class="muted">PNG · SVG · JPG · 1MB 이하 · 가로형 권장${t.mode === 'dark' ? ' · 블랙 테마는 밝은 색 로고 권장' : ''}</span>${ed ? `<span class="grow"></span><label class="btn btn-sm">${ic('upload')}${t.logo ? '변경' : '업로드'}<input type="file" accept="image/png,image/svg+xml,image/jpeg" data-czf hidden></label>${t.logo ? `<button class="btn btn-sm" data-act="cz-logo-del">${ic('trash')}삭제</button>` : ''}` : ''}</div>
+        ${czColor('btnBg', '버튼 색상', t, dis)}${czColor('btnFg', '버튼 텍스트 색상', t, dis)}<div class="cz-crw" id="czCr">${czCrH(t)}</div></div></section>
+      <section class="card"><div class="card-h"><b>이미지 색상</b><span class="sub">안내 그림(여권 · 얼굴 · 완료)에 쓰는 세 가지 색</span></div><div class="card-b">
+        ${czColor('imgMain', '주 색상', t, dis, '그림의 큰 면')}${czColor('imgSub', '보조 색상', t, dis, '강조 · 선')}${czColor('imgBg', '배경 색상', t, dis, '그림 뒤 바탕')}
+        ${ed ? `<button class="btn btn-sm" data-act="cz-auto" style="margin-top:10px">${ic('refresh')}버튼 색상에 맞춰 자동 설정</button>` : ''}</div></section>
+    </div>
+    <section class="card cz-pv"><div class="card-h"><b>미리보기</b><span class="sub">마지막 저장 ${t.at || '—'} · ${esc(t.by || '')}</span></div><div class="card-b" id="czPrev">${czPrev(t)}</div></section></div>`;
+}
+function czRefresh() {
+  const t = czCur(), pv = $('#czPrev'), cr = $('#czCr'), d = $('.cz-dirty'), rv = $('[data-act="cz-revert"]');
+  if (pv) pv.innerHTML = czPrev(t); if (cr) cr.innerHTML = czCrH(t); if (d) d.hidden = !czDirty(); if (rv) rv.disabled = !czDirty();
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-act^="cz-"]'); if (!a || route() !== 'custom' || a.disabled) return; const act = a.dataset.act;
+  if (act === 'cz-scr') { CZS.scr = +a.dataset.i; czRefresh(); return; }
+  if (!czEd()) return;
+  if (act === 'cz-revert') { delete CZS.d[czAg()]; render(); toast('저장 전 변경을 되돌렸습니다.'); }
+  else if (act === 'cz-logo-del') { czDraft().logo = ''; render(); }
+  else if (act === 'cz-auto') { const t = czDraft(), h = t.btnBg, mix = w => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * (1 - w) + 255 * w).toString(16).padStart(2, '0')).join('').toUpperCase(); Object.assign(t, { imgMain:h.toUpperCase(), imgSub:mix(.45), imgBg:mix(.9) }); render(); }
+  else if (act === 'cz-save') { const k = czAg(), t = CZS.d[k], o = czSaved(); if (!t || !czDirty()) return toast('바꾼 내용이 없습니다.');
+    if (!['btnBg', 'btnFg', 'imgMain', 'imgSub', 'imgBg'].every(x => czHex(t[x]))) return toast('색상은 #RRGGBB 형식으로 입력하세요.', true);
+    const L = { mode:'SDK 테마', logo:'로고', btnBg:'버튼 색상', btnFg:'버튼 텍스트 색상', imgMain:'이미지 주 색상', imgSub:'이미지 보조 색상', imgBg:'이미지 배경 색상' }, chg = Object.keys(L).filter(x => t[x] !== o[x]).map(x => L[x]);
+    Object.assign(o, t, { by:me().id, at:`${TODAY} ${nowT().slice(0, 5)}` }); delete CZS.d[k];
+    addLog('화면 커스터마이즈 저장', `${AG[k]?.name || k} · ${chg.join(', ')}`); render(); toast('저장했습니다 · 다음 인증부터 적용됩니다.'); }
+});
+document.addEventListener('input', e => { if (route() !== 'custom' || !czEd()) return; const x = e.target;
+  if (x.dataset.cz) { const t = czDraft(); t[x.dataset.cz] = x.value.toUpperCase(); const h = $(`[data-czx="${x.dataset.cz}"]`); if (h) h.value = x.value.toUpperCase(); czRefresh(); }
+  else if (x.dataset.czx) { let v = x.value.trim(); if (!v.startsWith('#')) v = '#' + v; if (czHex(v)) { czDraft()[x.dataset.czx] = v.toUpperCase(); const c = $(`[data-cz="${x.dataset.czx}"]`); if (c) c.value = v; czRefresh(); } } });
+document.addEventListener('change', e => { if (route() !== 'custom' || !czEd()) return; const x = e.target;
+  if (x.hasAttribute('data-czm')) { czDraft().mode = x.value; render(); }
+  else if (x.dataset.czx) { const t = czCur(); x.value = t[x.dataset.czx]; }
+  else if (x.hasAttribute('data-czf')) { const f = x.files[0]; if (!f) return;
+    if (!/^image\/(png|svg\+xml|jpeg)$/.test(f.type)) return toast('PNG · SVG · JPG 이미지만 올릴 수 있습니다.', true);
+    if (f.size > 1024 * 1024) return toast('1MB 이하 이미지만 올릴 수 있습니다.', true);
+    const r = new FileReader(); r.onload = () => { czDraft().logo = r.result; render(); toast('로고를 올렸습니다 · 저장해야 적용됩니다.'); }; r.readAsDataURL(f); } });
 
 const Denied = p => PH('접근 권한이 없습니다', `「${MENU.find(m => m.id === p)?.l || p}」 메뉴는 ${LV[S.role]} 권한에 제공되지 않습니다.`) + `<div class="callout info">${ic('shieldl')}<div>여권인증 · 고객 · 문서 관리 기능은 마스터 · 총괄 · 서브 모두 같고 데이터 접근 범위만 다릅니다. KT 헤드마스터는 여권인증 없이 전체 대리점 데이터를 조회만 합니다(수정 불가). 계약 · 요금 · 월 이용료 · 계정 관리는 마스터(대리점)와 KT 헤드마스터 메뉴입니다.</div></div>`;
 /* 한도 경고 · 초과 안내 — 보관 용량 잔여 10% 경고 / 초과 시 업로드 · 다운로드 차단 / 문서 처리 월 한도 도달 */
