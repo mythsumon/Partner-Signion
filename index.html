@@ -1154,7 +1154,15 @@ a.dev-vb{text-decoration:none}
 .th-pvo .csel{flex:1;min-width:0}
 .th-sb{flex:1;overflow:auto;padding:4px 16px 16px} .th-sb.ro .th-g{pointer-events:none;opacity:.75}
 .th-g{padding:14px 0;border-bottom:1px solid var(--line-2)} .th-g:last-child{border-bottom:0}
-.th-g h3{margin:0 0 10px;font-size:14px} .th-n{margin:-4px 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
+.th-g h3{margin:0 0 10px;font-size:14px}
+.th-sec{display:flex;align-items:center;gap:8px;margin:16px -16px 0;padding:9px 16px;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink)}
+.th-sec:first-child{margin-top:-4px;border-top:0}
+.th-sec span{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.th-sec + .th-g{border-top:0}
+.th-auto{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 10px;padding:10px 12px;border:1.5px solid var(--brand);border-radius:10px;background:var(--brand-50);color:var(--brand);font:inherit;text-align:left;cursor:pointer}
+.th-auto:hover{background:var(--brand);color:#fff} .th-auto:hover small{color:#fff}
+.th-auto .i{width:18px;height:18px;flex:none}
+.th-auto span{display:flex;flex-direction:column;gap:2px} .th-auto b{font-size:13.5px} .th-auto small{font-size:11.5px;color:var(--ink-2);font-weight:400} .th-n{margin:-4px 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
 .th-kv{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;font-size:13px} .th-kv dt{color:var(--muted)} .th-kv dd{margin:0}
 .th-rc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer} .th-rc.on{border-color:var(--brand);background:var(--brand-50)}
 .th-rc input{margin:0} .th-rc span{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px} .th-rc small{color:var(--muted);font-size:11.5px;line-height:1.4}
@@ -1589,19 +1597,26 @@ function acctN(ag, lv, g = null) { return ACCTS.filter(x => agOf(x.org) === ag &
 function paidN(ag, lv, g = null) { if (lv !== 'sub') return Math.max(0, acctN(ag, lv) - basicN(ag, lv)); return (g ? [{ id:g }] : gensOf(ag)).reduce((t, n) => t + Math.max(0, acctN(ag, 'sub', n.id) - basicN(ag, 'sub', n.id)), 0); }
 /* 새로 만들 계정이 유료인지 — 같은 범위(대리점 총괄 / 그 총괄의 서브)가 이미 기본 수량 이상이면 유료 */
 function willPay(lv, org) { const ag = agOf(org); if (!ag || lv === 'master') return false; const g = lv === 'sub' ? genOf(org) : null; return acctN(ag, lv, g) >= basicN(ag, lv, g); }
+/* 오픈월 최소 이용금액 일할 — 월 최소료 × (해당 월 총 일수 − 오픈일 + 1) ÷ 해당 월 총 일수 · 원 미만 반올림 · 익월부터 정상 최소료 */
+function minOf(min, open, m) {
+  if (!open || open.slice(0, 7) !== m) return { amt:min, pr:false };
+  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), days = dim - +open.slice(8) + 1;
+  return { amt:Math.round(min * days / dim), pr:true, days, dim, open };
+}
+const minNote = (M, min) => M.pr ? `오픈월 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
 /* 월 정산서 — 필수 2항목 매월, 선택 항목은 과금 발생 시에만 */
 function statement(ag, m) {
-  const a = AG[ag], n = AUTHN[ag][m] || 0, use = n * a.unit, authAmt = Math.max(use, a.min), minAp = use < a.min;
+  const a = AG[ag], n = AUTHN[ag][m] || 0, use = n * a.unit, M = minOf(a.min, a.term[0], m), authAmt = Math.max(use, M.amt), minAp = use < M.amt;
   const ex = lv => USE_LOG.filter(u => u.ag === ag && u.m === m && u.lv === lv).length, pk = packN(ag, m);
   const rows = [
     { g:'필수', n:'관리자 시스템 · 고객정보 위탁운영 기본료', q:1, u:a.base, amt:a.base, note:'월 정액 · 매월 표시' },
-    { g:'필수', n:'여권인증 사용료', q:n, u:a.unit, amt:authAmt, minAp, note:minAp ? `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 → 월 최소료 ${fmt(a.min)}원 적용` : `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 · 실사용료 적용 (월 최소료 ${fmt(a.min)}원 이상)` },
+    { g:'필수', n:'여권인증 사용료', q:n, u:a.unit, amt:authAmt, minAp, note:minAp ? `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 → ${M.pr ? '오픈월 최소료' : '월 최소료'} ${minNote(M, a.min)} 적용` : `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 · 실사용료 적용 (${M.pr ? '오픈월 최소료' : '월 최소료'} ${fmt(M.amt)}원 이상)` },
   ];
   if (ex('general')) rows.push({ g:'선택', n:'추가 총괄 관리자', q:ex('general'), u:a.extra.general, amt:ex('general') * a.extra.general, note:`최초 실제 이용 ${ex('general')}계정 · 일할계산 없음` });
   if (ex('sub')) rows.push({ g:'선택', n:'추가 서브 관리자', q:ex('sub'), u:a.extra.sub, amt:ex('sub') * a.extra.sub, note:`최초 실제 이용 ${ex('sub')}계정 · 일할계산 없음` });
   if (pk) rows.push({ g:'선택', n:'이용량 확장팩', q:pk, u:a.pack.price, amt:pk * a.pack.price, note:`마스터 신청 ${packsOf(ag, m).length}회 · 즉시 적용 · 일할계산 없음` });
   const supply = sum(rows.map(r => r.amt)), vat = Math.floor(supply * .1);
-  return { rows, supply, vat, total:supply + vat, n, minAp, st:STMT_STATE[m] || { st:'집계 중', fix:[] } };
+  return { rows, supply, vat, total:supply + vat, n, minAp, M, st:STMT_STATE[m] || { st:'집계 중', fix:[] } };
 }
 const custBy = tx => CUST.find(c => c.tx === tx);
 const isGone = c => c.stage === '개통 완료 · 삭제';
@@ -2283,17 +2298,16 @@ function thPreview(t, id) {
 const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="th-b" style="background:${t.btnBg};color:${t.btnFg}">시작하기</span><span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
 const thColor = (key, label, t, dis, hint = '') => `<div class="th-cl"><span class="th-cll">${label}${hint ? `<small>${hint}</small>` : ''}</span><span class="th-clv"><input type="color" value="${t[key]}" data-th="${key}" ${dis} aria-label="${label}"><input class="input mono" value="${t[key].toUpperCase()}" data-thx="${key}" maxlength="7" ${dis} aria-label="${label} HEX"></span></div>`;
 function thPanel(t, id, ed) {
-  const dis = ed ? '' : 'disabled', s = THC.saved(id);
-  if (TE.sec === 'gen') return `<div class="th-g"><h3>고객사</h3><dl class="th-kv"><dt>이름</dt><dd><b>${esc(THC.name(id))}</b></dd><dt>마지막 저장</dt><dd class="num">${s.at ? `${esc(s.at)} · ${esc(s.by)}` : '<span class="muted">저장 기록 없음 · SIGNION 기본값</span>'}</dd></dl></div>
-    <div class="th-g"><h3>SDK 테마</h3>${TH_MODE.map(([v, l, d]) => `<label class="th-rc ${t.mode === v ? 'on' : ''}"><input type="radio" name="th_m" value="${v}" data-thr="mode" ${t.mode === v ? 'checked' : ''} ${dis}><span><b>${l}</b><small>${d}</small></span><i class="th-md m-${v}"><em>Aa</em></i></label>`).join('')}</div>`;
-  if (TE.sec === 'logo') return `<div class="th-g"><h3>로고</h3><p class="th-n">PNG · SVG · JPG · 1MB 이하 · 가로형 권장 (높이 40px 기준)${t.mode === 'dark' ? ' · 블랙 테마는 밝은 색 로고 권장' : ''}</p>
+  const dis = ed ? '' : 'disabled', H = (n, l) => `<div class="th-sec"><span>${n}</span>${l}</div>`;
+  return H(1, '일반') + `<div class="th-g"><h3>SDK 테마</h3>${TH_MODE.map(([v, l, d]) => `<label class="th-rc ${t.mode === v ? 'on' : ''}"><input type="radio" name="th_m" value="${v}" data-thr="mode" ${t.mode === v ? 'checked' : ''} ${dis}><span><b>${l}</b><small>${d}</small></span><i class="th-md m-${v}"><em>Aa</em></i></label>`).join('')}</div>`
+    + H(2, '로고 &amp; 색상') + `<div class="th-g"><h3>로고</h3><p class="th-n">PNG · SVG · JPG · 1MB 이하 · 가로형 권장 (높이 40px 기준)${t.mode === 'dark' ? ' · 블랙 테마는 밝은 색 로고 권장' : ''}</p>
       <div class="th-up m-${t.mode}">${t.logo ? `<img src="${t.logo}" alt="업로드한 로고">` : `<span class="muted">${ic('upload')}로고 없음 · SIGNION 로고 표시</span>`}</div>
       <div class="th-ub">${ed ? `<label class="btn btn-sm">${ic('upload')}${t.logo ? '변경' : '업로드'}<input type="file" accept="image/png,image/svg+xml,image/jpeg" data-th-file hidden></label>${t.logo ? `<button type="button" class="btn btn-sm" data-act="th-logo-del">${ic('trash')}삭제</button>` : ''}` : ''}</div></div>
-    <div class="th-g"><h3>브랜드 색상</h3>${thColor('btnBg', '버튼 색상', t, dis)}${thColor('btnFg', '버튼 텍스트 색상', t, dis)}<div class="th-sw">${thSwIn(t)}</div></div>`;
-  return `<div class="th-g"><h3>이미지 색상</h3><p class="th-n">안내 그림(여권 · NFC · 얼굴 · 완료)에 쓰는 세 가지 색상입니다.</p>
+    <div class="th-g"><h3>브랜드 색상</h3>${thColor('btnBg', '버튼 색상', t, dis)}${thColor('btnFg', '버튼 텍스트 색상', t, dis)}<div class="th-sw">${thSwIn(t)}</div></div>`
+    + H(3, '이미지 색상') + `<div class="th-g"><p class="th-n">안내 그림(여권 · NFC · 얼굴 · 완료)에 쓰는 세 가지 색상입니다.</p>
+    ${ed ? `<button type="button" class="th-auto" data-act="th-img-reset">${ic('refresh')}<span><b>버튼 색상에 맞춰 자동 설정</b><small>버튼 색상으로 주 · 보조 · 배경 색상을 한 번에 맞춥니다</small></span></button>` : ''}
     ${thColor('imgMain', '주 색상', t, dis, '그림의 큰 면')}${thColor('imgSub', '보조 색상', t, dis, '강조 · 선')}${thColor('imgBg', '배경 색상', t, dis, '그림 뒤 바탕')}
-    <div class="th-arts">${['ocr', 'face', 'done'].map(k => thArt(k, t)).join('')}</div>
-    ${ed ? `<button type="button" class="btn btn-sm" data-act="th-img-reset">${ic('refresh')}버튼 색상에 맞춰 자동 설정</button>` : ''}</div>`;
+    <div class="th-arts">${['ocr', 'face', 'done'].map(k => thArt(k, t)).join('')}</div></div>`;
 }
 /* 편집 화면 — o: { back:뒤로 버튼 HTML, sub:제목 아래 한 줄, pre:맨 위 추가 HTML(예: 대리점 선택) } */
 function thEditor(id, o = {}) {
@@ -2308,8 +2322,7 @@ function thEditor(id, o = {}) {
     <div class="th-body">
       <section class="th-pv card" id="thPrev">${thPreview(t, id)}</section>
       <aside class="th-set card">
-        <div class="th-sh2"><div class="th-tabs" role="tablist" aria-label="설정 항목">${[['gen', '일반', 'settings'], ['logo', '로고 · 색상', 'palette'], ['img', '이미지', 'scan']].map(([v, l, i]) => `<button type="button" role="tab" class="${TE.sec === v ? 'on' : ''}" data-act="th-sec" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
-          <div class="th-pvo"><span class="th-seg2" role="group" aria-label="미리보기 기기"><button type="button" class="${TE.dev === 'mobile' ? 'on' : ''}" data-act="th-dev" data-v="mobile">${ic('phone')}휴대폰</button><button type="button" class="${TE.dev === 'desktop' ? 'on' : ''}" data-act="th-dev" data-v="desktop">${ic('monitor')}데스크톱</button></span>
+        <div class="th-sh2"><div class="th-pvo"><span class="th-seg2" role="group" aria-label="미리보기 기기"><button type="button" class="${TE.dev === 'mobile' ? 'on' : ''}" data-act="th-dev" data-v="mobile">${ic('phone')}휴대폰</button><button type="button" class="${TE.dev === 'desktop' ? 'on' : ''}" data-act="th-dev" data-v="desktop">${ic('monitor')}데스크톱</button></span>
             <select data-thpl aria-label="미리보기 언어">${TH_PLANG.map(([c, l]) => `<option value="${c}" ${TE.plang === c ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
         <div class="th-sb ${ed ? '' : 'ro'}" id="thSet">${thPanel(t, id, ed)}</div>
       </aside>
@@ -2672,7 +2685,7 @@ function Contract() {
   return PH('계약 · 요금', '', `${agPick()}${roTag}`)
   /* 계약 · 월 정액 · ⑤ 기본 제공량 */
   + `<div class="g3">${Card('계약', `<dl class="kv"><dt>대리점</dt><dd>${esc(A.name)} <span class="mono muted">${A.code}</span></dd><dt>요금제</dt><dd>${sp ? '2년 약정 특약 (기본료 인하형)' : '표준 (월 정액)'}</dd><dt>계약 기간</dt><dd class="num">${A.term[0]} ~ ${A.term[1]}</dd><dt>남은 기간</dt><dd>${daysLeft > 60 ? `${fmt(daysLeft)}일` : badge(`${daysLeft}일 · 갱신 확인`, 'warn')}</dd><dt>최종 변경</dt><dd class="num">${A.updated}</dd></dl>`)}
-    ${Card('월 요금', `<div class="ct-big"><span>관리자 시스템 · 고객정보 위탁운영 사용료</span><b class="num">${won(sp ? SPECIAL.base : A.base)}<small> / 월</small></b></div><dl class="kv"><dt>여권인증 건당 단가</dt><dd class="num">${won(A.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(A.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료)</dd></dl>`, { sub:'VAT 별도' })}
+    ${Card('월 요금', `<div class="ct-big"><span>관리자 시스템 · 고객정보 위탁운영 사용료</span><b class="num">${won(sp ? SPECIAL.base : A.base)}<small> / 월</small></b></div><dl class="kv"><dt>여권인증 건당 단가</dt><dd class="num">${won(A.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(A.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료)</dd><dt>오픈월 최소료</dt><dd>서비스 오픈일 ~ 말일 일할 · ${(M => `${A.term[0]} 오픈 → ${won(M.amt)} (${M.days}/${M.dim}일)`)(minOf(A.min, A.term[0], A.term[0].slice(0, 7)))} · 익월부터 ${won(A.min)}</dd></dl>`, { sub:'VAT 별도' })}
     ${Card(`${n('⑤')}기본 제공량`, `<dl class="kv"><dt>문서 업로드 · 다운로드</dt><dd class="num">합산 월 ${fmt(sp ? SPECIAL.docs : A.docLimit)}회</dd><dt>동시 보관 용량</dt><dd class="num">${sp ? SPECIAL.gb : A.storGB}GB <span class="muted">(고객정보 · 제출 문서)</span></dd><dt>월 외부 전송량</dt><dd class="num">${A.xferGB}GB / 월</dd><dt>집계 기준</dt><dd>업로드 · 재업로드 · 다운로드 각 1회</dd></dl>`)}</div>`
   /* ①~④ 포함 서비스 */
   + Card('월 정액에 포함된 서비스', `<div class="ct-svc">${SVC.map(([i, t, l], k) => `<div class="ct-s"><div class="ct-st">${ic(i)}<b>${n('①②③④'[k])}${t}</b></div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, { style:'margin-bottom:16px' })
@@ -2729,7 +2742,7 @@ function stmtPrint() {
     ${st.rows.map(r => `<tr><td>${r.g}</td><td>${r.n}</td>${td(fmt(r.q))}${td(fmt(r.u))}${td(fmt(r.amt))}<td class="note">${esc(r.note)}</td></tr>`).join('')}
     <tr class="tot"><td colspan="4">공급가액</td>${td(fmt(st.supply))}<td></td></tr><tr class="tot"><td colspan="4">부가세 (10%)</td>${td(fmt(st.vat))}<td></td></tr><tr class="tot"><td colspan="4">합계 (원)</td>${td(fmt(st.total))}<td></td></tr></tbody></table>
     <table><thead><tr><th>모듈</th><th>호출</th><th>성공</th><th>실패</th></tr></thead><tbody>${mu.map(x => `<tr><td>${x.k}</td>${td(fmt(x.n))}${td(fmt(x.ok))}${td(fmt(x.fail))}</tr>`).join('')}</tbody></table>
-    <p class="note">금액 단위: 원 · 여권인증 사용료는 MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료) · 출력 ${TODAY} ${nowT().slice(0, 5)} · ${me().id}</p>
+    <p class="note">금액 단위: 원 · 여권인증 사용료는 MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료 — 오픈월은 일할) · 출력 ${TODAY} ${nowT().slice(0, 5)} · ${me().id}</p>
     <button onclick="print()">인쇄</button></body></html>`);
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 300);
   addLog('거래명세서 인쇄', `${A.name} · ${M}`); return w;
