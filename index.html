@@ -1597,20 +1597,24 @@ function acctN(ag, lv, g = null) { return ACCTS.filter(x => agOf(x.org) === ag &
 function paidN(ag, lv, g = null) { if (lv !== 'sub') return Math.max(0, acctN(ag, lv) - basicN(ag, lv)); return (g ? [{ id:g }] : gensOf(ag)).reduce((t, n) => t + Math.max(0, acctN(ag, 'sub', n.id) - basicN(ag, 'sub', n.id)), 0); }
 /* 새로 만들 계정이 유료인지 — 같은 범위(대리점 총괄 / 그 총괄의 서브)가 이미 기본 수량 이상이면 유료 */
 function willPay(lv, org) { const ag = agOf(org); if (!ag || lv === 'master') return false; const g = lv === 'sub' ? genOf(org) : null; return acctN(ag, lv, g) >= basicN(ag, lv, g); }
-/* 오픈월 최소 이용금액 일할 — 월 최소료 × (해당 월 총 일수 − 오픈일 + 1) ÷ 해당 월 총 일수 · 원 미만 반올림 · 익월부터 정상 최소료 */
-function minOf(min, open, m) {
-  if (!open || open.slice(0, 7) !== m) return { amt:min, pr:false };
-  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), days = dim - +open.slice(8) + 1;
-  return { amt:Math.round(min * days / dim), pr:true, days, dim, open };
+/* 첫 달 · 마지막 달 최소 이용금액 일할 — 월 최소료 × 계약 유효 일수 ÷ 해당 월 총 일수 · 원 미만 반올림 · 그 사이 달은 정상 최소료
+   첫 달: 오픈일 ~ 말일 / 마지막 달: 1일 ~ 계약 종료일 */
+function minOf(min, open, m, end) {
+  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate();
+  const f = open && open.slice(0, 7) === m, l = end && end.slice(0, 7) === m, d0 = f ? +open.slice(8) : 1, d1 = l ? +end.slice(8) : dim, days = d1 - d0 + 1;
+  if ((!f && !l) || days === dim) return { amt:min, pr:false, k:'' };
+  return { amt:Math.round(min * days / dim), pr:true, days, dim, k:f ? '첫 달' : '마지막 달', open, end };
 }
-const minNote = (M, min) => M.pr ? `오픈월 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
+const minNote = (M, min) => M.pr ? `${M.k} 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
+/* 계약 기간의 첫 달 · 마지막 달 최소료 */
+const minEnds = (min, from, to) => [minOf(min, from, from.slice(0, 7), to), minOf(min, from, to.slice(0, 7), to)];
 /* 월 정산서 — 필수 2항목 매월, 선택 항목은 과금 발생 시에만 */
 function statement(ag, m) {
-  const a = AG[ag], n = AUTHN[ag][m] || 0, use = n * a.unit, M = minOf(a.min, a.term[0], m), authAmt = Math.max(use, M.amt), minAp = use < M.amt;
+  const a = AG[ag], n = AUTHN[ag][m] || 0, use = n * a.unit, M = minOf(a.min, a.term[0], m, a.term[1]), authAmt = Math.max(use, M.amt), minAp = use < M.amt;
   const ex = lv => USE_LOG.filter(u => u.ag === ag && u.m === m && u.lv === lv).length, pk = packN(ag, m);
   const rows = [
     { g:'필수', n:'관리자 시스템 · 고객정보 위탁운영 기본료', q:1, u:a.base, amt:a.base, note:'월 정액 · 매월 표시' },
-    { g:'필수', n:'여권인증 사용료', q:n, u:a.unit, amt:authAmt, minAp, note:minAp ? `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 → ${M.pr ? '오픈월 최소료' : '월 최소료'} ${minNote(M, a.min)} 적용` : `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 · 실사용료 적용 (${M.pr ? '오픈월 최소료' : '월 최소료'} ${fmt(M.amt)}원 이상)` },
+    { g:'필수', n:'여권인증 사용료', q:n, u:a.unit, amt:authAmt, minAp, note:minAp ? `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 → ${M.pr ? M.k + ' 최소료' : '월 최소료'} ${minNote(M, a.min)} 적용` : `${fmt(n)}건 × ${fmt(a.unit)}원 = ${fmt(use)}원 · 실사용료 적용 (${M.pr ? M.k + ' 최소료' : '월 최소료'} ${fmt(M.amt)}원 이상)` },
   ];
   if (ex('general')) rows.push({ g:'선택', n:'추가 총괄 관리자', q:ex('general'), u:a.extra.general, amt:ex('general') * a.extra.general, note:`최초 실제 이용 ${ex('general')}계정 · 일할계산 없음` });
   if (ex('sub')) rows.push({ g:'선택', n:'추가 서브 관리자', q:ex('sub'), u:a.extra.sub, amt:ex('sub') * a.extra.sub, note:`최초 실제 이용 ${ex('sub')}계정 · 일할계산 없음` });
@@ -2295,7 +2299,7 @@ function thPreview(t, id) {
   return `<div class="th-stage"><button type="button" class="th-nav" data-act="th-scr" data-i="${i - 1}" ${i ? '' : 'disabled'} aria-label="이전 화면">${ic('chevl')}</button>${thFrame(TH_SCR[i][0], t, id)}<button type="button" class="th-nav" data-act="th-scr" data-i="${i + 1}" ${i < TH_SCR.length - 1 ? '' : 'disabled'} aria-label="다음 화면">${ic('chev')}</button></div>
     <div class="th-dots">${TH_SCR.map(([, l], j) => `<button type="button" class="${j === i ? 'on' : ''}" data-act="th-scr" data-i="${j}">${l}</button>`).join('')}</div>`;
 }
-const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="th-b" style="background:${t.btnBg};color:${t.btnFg}">시작하기</span><span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
+const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
 const thColor = (key, label, t, dis, hint = '') => `<div class="th-cl"><span class="th-cll">${label}${hint ? `<small>${hint}</small>` : ''}</span><span class="th-clv"><input type="color" value="${t[key]}" data-th="${key}" ${dis} aria-label="${label}"><input class="input mono" value="${t[key].toUpperCase()}" data-thx="${key}" maxlength="7" ${dis} aria-label="${label} HEX"></span></div>`;
 function thPanel(t, id, ed) {
   const dis = ed ? '' : 'disabled', H = (n, l) => `<div class="th-sec"><span>${n}</span>${l}</div>`;
@@ -2685,7 +2689,7 @@ function Contract() {
   return PH('계약 · 요금', '', `${agPick()}${roTag}`)
   /* 계약 · 월 정액 · ⑤ 기본 제공량 */
   + `<div class="g3">${Card('계약', `<dl class="kv"><dt>대리점</dt><dd>${esc(A.name)} <span class="mono muted">${A.code}</span></dd><dt>요금제</dt><dd>${sp ? '2년 약정 특약 (기본료 인하형)' : '표준 (월 정액)'}</dd><dt>계약 기간</dt><dd class="num">${A.term[0]} ~ ${A.term[1]}</dd><dt>남은 기간</dt><dd>${daysLeft > 60 ? `${fmt(daysLeft)}일` : badge(`${daysLeft}일 · 갱신 확인`, 'warn')}</dd><dt>최종 변경</dt><dd class="num">${A.updated}</dd></dl>`)}
-    ${Card('월 요금', `<div class="ct-big"><span>관리자 시스템 · 고객정보 위탁운영 사용료</span><b class="num">${won(sp ? SPECIAL.base : A.base)}<small> / 월</small></b></div><dl class="kv"><dt>여권인증 건당 단가</dt><dd class="num">${won(A.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(A.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료)</dd><dt>오픈월 최소료</dt><dd>서비스 오픈일 ~ 말일 일할 · ${(M => `${A.term[0]} 오픈 → ${won(M.amt)} (${M.days}/${M.dim}일)`)(minOf(A.min, A.term[0], A.term[0].slice(0, 7)))} · 익월부터 ${won(A.min)}</dd></dl>`, { sub:'VAT 별도' })}
+    ${Card('월 요금', `<div class="ct-big"><span>관리자 시스템 · 고객정보 위탁운영 사용료</span><b class="num">${won(sp ? SPECIAL.base : A.base)}<small> / 월</small></b></div><dl class="kv"><dt>여권인증 건당 단가</dt><dd class="num">${won(A.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(A.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료)</dd></dl>`, { sub:'VAT 별도' })}
     ${Card(`${n('⑤')}기본 제공량`, `<dl class="kv"><dt>문서 업로드 · 다운로드</dt><dd class="num">합산 월 ${fmt(sp ? SPECIAL.docs : A.docLimit)}회</dd><dt>동시 보관 용량</dt><dd class="num">${sp ? SPECIAL.gb : A.storGB}GB <span class="muted">(고객정보 · 제출 문서)</span></dd><dt>월 외부 전송량</dt><dd class="num">${A.xferGB}GB / 월</dd><dt>집계 기준</dt><dd>업로드 · 재업로드 · 다운로드 각 1회</dd></dl>`)}</div>`
   /* ①~④ 포함 서비스 */
   + Card('월 정액에 포함된 서비스', `<div class="ct-svc">${SVC.map(([i, t, l], k) => `<div class="ct-s"><div class="ct-st">${ic(i)}<b>${n('①②③④'[k])}${t}</b></div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, { style:'margin-bottom:16px' })
@@ -2742,7 +2746,7 @@ function stmtPrint() {
     ${st.rows.map(r => `<tr><td>${r.g}</td><td>${r.n}</td>${td(fmt(r.q))}${td(fmt(r.u))}${td(fmt(r.amt))}<td class="note">${esc(r.note)}</td></tr>`).join('')}
     <tr class="tot"><td colspan="4">공급가액</td>${td(fmt(st.supply))}<td></td></tr><tr class="tot"><td colspan="4">부가세 (10%)</td>${td(fmt(st.vat))}<td></td></tr><tr class="tot"><td colspan="4">합계 (원)</td>${td(fmt(st.total))}<td></td></tr></tbody></table>
     <table><thead><tr><th>모듈</th><th>호출</th><th>성공</th><th>실패</th></tr></thead><tbody>${mu.map(x => `<tr><td>${x.k}</td>${td(fmt(x.n))}${td(fmt(x.ok))}${td(fmt(x.fail))}</tr>`).join('')}</tbody></table>
-    <p class="note">금액 단위: 원 · 여권인증 사용료는 MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료 — 오픈월은 일할) · 출력 ${TODAY} ${nowT().slice(0, 5)} · ${me().id}</p>
+    <p class="note">금액 단위: 원 · 여권인증 사용료는 MAX(결과 산출 건수 × 건당 단가, 월 최소 사용료 — 첫 달 · 마지막 달은 일할) · 출력 ${TODAY} ${nowT().slice(0, 5)} · ${me().id}</p>
     <button onclick="print()">인쇄</button></body></html>`);
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 300);
   addLog('거래명세서 인쇄', `${A.name} · ${M}`); return w;
