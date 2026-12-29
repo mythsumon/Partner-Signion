@@ -196,6 +196,80 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 .up{color:var(--ok);font-weight:600} .down{color:var(--bad);font-weight:600}
 .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .g2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+/* SIGNION DEMO */
+.dm-svcs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px} @media (max-width:1100px){.dm-svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dm-svc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:inherit;transition:border-color .12s,box-shadow .12s,background .12s;min-width:0}
+.dm-svc:hover{border-color:var(--brand-100)} .dm-svc.on{border-color:var(--brand);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand)}
+.dm-svc .tg{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)} .dm-svc .tg svg{width:12px;height:12px} .dm-svc .tg em{font-style:normal;font-weight:700;color:var(--brand);margin-left:4px}
+.dm-svc b{font-size:13.5px;line-height:1.3} .dm-svc.on b{color:var(--brand)} .dm-svc .c{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start} @media (max-width:1100px){.dm{grid-template-columns:1fr}}
+.dm-stage{border-radius:16px;border:1px solid var(--line);background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/18px 18px,var(--surface-2);padding:14px 20px 16px;display:flex;flex-direction:column;align-items:center}
+.dm-tb{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:14px} .dm-tb .seg{justify-self:start} .dm-tb .r{justify-self:end} .dm-tb .seg{background:var(--surface)} .dm-tb .seg button{display:inline-flex;align-items:center;gap:5px} .dm-tb .seg svg{width:14px;height:14px}
+.dm-nav{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 4px 14px rgba(0,20,80,.06)}
+.dm-nav button{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer} .dm-nav button:hover:not(:disabled){background:var(--surface-2);color:var(--ink)} .dm-nav button:disabled{color:var(--line);cursor:default} .dm-nav button.nx:not(:disabled){background:var(--brand);color:#fff} .dm-nav button.nx:hover:not(:disabled){background:#0052D6}
+.dm-nav .pos{min-width:104px;white-space:nowrap;text-align:center;font-size:13px;color:var(--muted)} .dm-nav .pos b{color:var(--ink);margin-left:6px}
+.dm-tb .r{display:flex;gap:6px} .dm-tb .btn.on{background:var(--brand-50);border-color:var(--brand);color:var(--brand)}
+.dm-kbd{margin:12px 0 0;font-size:11.5px;color:var(--muted)} .dm-kbd kbd{display:inline-block;min-width:18px;padding:0 5px;margin:0 2px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--surface);font:inherit;font-size:11px;text-align:center}
+.dm-scr .dm-btn:not(.ghost):not(:disabled),.dm-scr .dm-shot{animation:dmPulse 1.8s ease-out infinite} @keyframes dmPulse{0%{box-shadow:0 0 0 0 rgba(0,99,255,.45)}70%,100%{box-shadow:0 0 0 10px rgba(0,99,255,0)}}
+.dm-auto .dm-scr{outline:2px solid rgba(0,99,255,.35);outline-offset:-2px}
+html.dm-full .sb,html.dm-full header.top,html.dm-full .wtabs,html.dm-full .content>.ph{display:none!important} html.dm-full .app{grid-template-columns:1fr} html.dm-full .content{padding:14px 18px}
+.dm-cap{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:var(--muted);font-size:12px;text-align:center;max-width:560px} .dm-cap svg{width:14px;height:14px;flex:none}
+.dm-side{display:flex;flex-direction:column;gap:12px;position:sticky;top:76px} .dm-side .card{padding:16px}
+.dm-sh{font-size:14px;font-weight:700} .dm-sd{margin:3px 0 10px;font-size:12.5px;color:var(--ink-2)}
+.dm-stp{list-style:none;margin:0;padding:0;position:relative} .dm-stp li{position:relative} .dm-stp li:not(:last-child)::after{content:'';position:absolute;left:17px;top:32px;bottom:-4px;width:2px;background:var(--line-2)}
+.dm-stp button{display:flex;align-items:center;gap:10px;width:100%;padding:6px 6px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;text-align:left} .dm-stp button:hover{background:var(--surface-2)}
+.dm-stp .b{position:relative;z-index:1;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--surface);border:2px solid var(--line);color:var(--muted);display:grid;place-items:center;flex:none} .dm-stp .b svg.i{width:12px;height:12px;margin:0}
+.dm-stp button.done{color:var(--ink)} .dm-stp button.done .b{background:var(--brand);border-color:var(--brand);color:#fff}
+.dm-stp button.on{color:var(--brand);font-weight:700;background:var(--brand-50)} .dm-stp button.on .b{border-color:var(--brand);color:var(--brand)}
+.dm-scs{display:flex;flex-direction:column;gap:6px;margin-top:10px} .dm-scs label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer} .dm-scs label.on{border-color:var(--brand);background:var(--brand-50);color:var(--brand);font-weight:600} .dm-scs input{accent-color:var(--brand)}
+.dm-mod{padding:0!important} .dm-mod summary{display:flex;align-items:center;gap:8px;padding:14px 16px;cursor:pointer;font-size:13.5px;font-weight:700;list-style:none} .dm-mod summary::-webkit-details-marker{display:none} .dm-mod summary svg{width:16px;height:16px;color:var(--muted)} .dm-mod summary small{margin-left:auto;font-weight:500;color:var(--muted);font-size:11px}
+.dm-mod summary::after{content:'▾';color:var(--muted);margin-left:6px;transition:transform .15s} .dm-mod[open] summary::after{transform:rotate(180deg)} .dm-mod[open] summary{border-bottom:1px solid var(--line-2)}
+.dm-rows{padding:4px 16px} .dm-row{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:12.5px;cursor:pointer} .dm-row:last-child{border-bottom:0}
+.dm-row.sub{padding-left:12px} .dm-row .no{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums} .dm-row em{font-style:normal;font-size:11px;color:var(--muted);margin-left:3px} .dm-row.fx{cursor:default} .dm-row input{width:16px;height:16px;accent-color:var(--brand)}
+.dm-note{margin:0;padding:10px 16px 14px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line-2)}
+.dm-pc{width:100%;max-width:780px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,20,80,.35)}
+.dm-pc-b{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#E9EDF3} .dm-pc-b > i{width:10px;height:10px;border-radius:50%;background:#C8CFD9} .dm-pc-b span{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-left:10px;background:#fff;border-radius:7px;font-size:12px;color:#4A5568;padding:5px} .dm-pc-b svg{width:12px;height:12px}
+.dm-pc-s{height:560px;display:flex;justify-content:center;background:#F4F6FA} .dm-pc-s .dm-scr{width:460px;background:#fff;box-shadow:0 0 0 1px #E3E8EF}
+.dm-ph{position:relative;width:340px;height:680px;border-radius:44px;background:#0E1726;padding:12px;box-shadow:0 24px 50px rgba(0,20,80,.4)} .dm-ph .dm-scr{height:calc(100% - 26px);border-radius:0 0 32px 32px}
+.dm-ph-n{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:24px;border-radius:0 0 14px 14px;background:#0E1726;z-index:2}
+.dm-ph-st{display:flex;justify-content:space-between;align-items:center;height:26px;padding:4px 22px 0;background:#fff;border-radius:32px 32px 0 0;font-size:11px;color:#0E1726} .dm-ph-st span{font-size:10px;color:#8792A4}
+.dm-scr{position:relative;display:flex;flex-direction:column;background:#fff;color:#0E1726;overflow:hidden}
+.dm-prog{display:flex;gap:4px;padding:12px 20px 0} .dm-prog i{flex:1;height:4px;border-radius:2px;background:#E3E8EF} .dm-prog i.done{background:#0063FF} .dm-prog i.on{background:linear-gradient(90deg,#00E0FF,#0063FF)}
+.dm-c{flex:1;display:flex;flex-direction:column;padding:22px 22px 22px;min-height:0;overflow:auto} .dm-c.dark{background:#0E1726;color:#fff} .dm-c.dark .dm-d{color:#A6B1C2}
+.dm-t{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.35} .dm-d{margin:6px 0 0;font-size:13.5px;color:#4A5568;line-height:1.5} .dm-sp{flex:1;min-height:16px}
+.dm-btn{width:100%;height:50px;border:0;border-radius:12px;background:#0063FF;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px} .dm-btn svg{width:17px;height:17px}
+.dm-btn:hover{background:#0052D6} .dm-btn:disabled{background:#C8CFD9;cursor:not-allowed} .dm-btn.ghost{background:none;color:#4A5568;height:40px;font-weight:600} .dm-c.dark .dm-btn.ghost{color:#A6B1C2}
+.dm-steps{list-style:none;margin:18px 0 0;padding:0} .dm-steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF1F5} .dm-steps svg{width:20px;height:20px;color:#0063FF;flex:none;margin-top:1px} .dm-steps b{display:block;font-size:14.5px} .dm-steps span{font-size:12.5px;color:#4A5568}
+.dm-ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:10px 0 14px} .dm-ico svg{width:30px;height:30px} .dm-ico.ok{background:#E6F6EF;color:#0B8A5B} .dm-ico.bad{background:#FDECEE;color:#D92D3A}
+.dm-done,.dm-fail{align-items:flex-start}
+.dm-code{display:block;margin-top:10px;font-size:11.5px;color:#8792A4} .dm-c.dark .dm-code{color:#6E7A8D}
+.dm-res{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:16px 0 0;padding:14px 16px;background:#F8FAFC;border-radius:12px;font-size:13px;width:100%;box-sizing:border-box} .dm-res dt{color:#8792A4} .dm-res dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums} .dm-res dd.ok{color:#0B8A5B;display:inline-flex;align-items:center;justify-content:flex-end;gap:4px} .dm-res svg{width:14px;height:14px}
+.dm-ck{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #EEF1F5;font-size:13.5px;cursor:pointer} .dm-ck.all{margin-top:14px;padding:13px 14px;border:1px solid #E3E8EF;border-radius:10px;margin-bottom:4px} .dm-ck input{width:18px;height:18px;accent-color:#0063FF} .dm-ck span{flex:1} .dm-ck em{font-style:normal;font-size:12px;color:#8792A4;text-decoration:underline}
+.dm-cam{position:relative;margin:22px auto 0;width:100%;max-width:300px;aspect-ratio:1.42;border-radius:12px;display:grid;place-items:center;background:#1B2536}
+.dm-cam .cr{position:absolute;width:22px;height:22px;border:3px solid #00E0FF} .dm-cam .tl{top:-4px;left:-4px;border-right:0;border-bottom:0;border-radius:8px 0 0 0} .dm-cam .tr{top:-4px;right:-4px;border-left:0;border-bottom:0;border-radius:0 8px 0 0} .dm-cam .bl{bottom:-4px;left:-4px;border-right:0;border-top:0;border-radius:0 0 0 8px} .dm-cam .br{bottom:-4px;right:-4px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.dm-pp{position:relative;width:88%;aspect-ratio:1.42;border-radius:8px;background:linear-gradient(135deg,#F3EEDF,#E4DCC6);color:#3A3326;padding:8px 10px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;font-size:8px}
+.dm-pp .h{display:flex;justify-content:space-between;font-size:8.5px} .dm-pp .m{display:flex;gap:8px;margin-top:5px;flex:1} .dm-pp .ph{width:26%;border-radius:3px;background:#CFC5AC;display:grid;place-items:center;color:#8E846C} .dm-pp .ph svg{width:60%;height:60%}
+.dm-pp .f{display:grid;grid-template-columns:1fr;font-size:7px;line-height:1.25} .dm-pp .f span{color:#8E846C} .dm-pp .f b{font-size:8.5px;margin-bottom:2px} .dm-pp .mrz{font-family:ui-monospace,Consolas,monospace;font-size:6.3px;letter-spacing:.3px;line-height:1.35;word-break:break-all}
+.dm-pp.scan::after{content:'';position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,224,255,.45),transparent);animation:dmScan 1.2s linear infinite}
+@keyframes dmScan{from{top:-30%}to{top:100%}}
+.dm-shot{align-self:center;width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#0063FF;cursor:pointer;box-shadow:0 0 0 4px rgba(0,99,255,.35)} .dm-shot:hover{background:#00A3FF}
+.dm-load{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#A6B1C2;padding:14px} .dm-load i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#00E0FF;animation:dmSpin .8s linear infinite}
+@keyframes dmSpin{to{transform:rotate(360deg)}}
+.dm-qrw{align-items:center;text-align:center} .dm-qr{width:190px;height:190px;margin:20px auto 0;padding:12px;background:#fff;border:1px solid #E3E8EF;border-radius:14px;box-shadow:0 6px 16px rgba(16,24,40,.08)}
+.dm-nfc{position:relative;height:220px;margin-top:18px;display:grid;place-items:center} .dm-nfc .ph{position:relative;z-index:2;width:90px;height:160px;border-radius:16px;border:3px solid #0E1726;background:#fff;display:grid;place-items:center;color:#0063FF} .dm-nfc .ph svg{width:34px;height:34px}
+.dm-nfc .bk{position:absolute;width:130px;height:180px;border-radius:10px;background:#1F3A6B;transform:translate(26px,18px) rotate(-8deg);z-index:1} .dm-nfc .w{position:absolute;z-index:3;width:60px;height:60px;border-radius:50%;border:3px solid #00E0FF;opacity:0}
+.dm-nfc .w,.dm-nfc.on .w{animation:dmWave 1.4s ease-out infinite} @keyframes dmWave{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.dm-bar{height:8px;border-radius:999px;background:#EEF1F5;overflow:hidden;margin-top:14px} .dm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00E0FF,#0063FF);animation:dmFill 2.1s ease-out forwards} @keyframes dmFill{to{width:100%}}
+.dm-face{position:relative;margin:24px auto 0;width:190px;height:240px;border-radius:50%;border:4px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#4A5568;background:#1B2536} .dm-face i svg{width:110px;height:110px}
+.dm-face.on{border-color:#00E0FF;box-shadow:0 0 0 6px rgba(0,224,255,.15);animation:dmPulse 1s ease-in-out infinite alternate} @keyframes dmPulse{to{box-shadow:0 0 0 14px rgba(0,224,255,.05)}}
+.dm-cmp{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px} .dm-cmp span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#A6B1C2} .dm-cmp i{width:92px;height:116px;border-radius:12px;background:#1B2536;display:grid;place-items:center;color:#4A5568} .dm-cmp i svg{width:60px;height:60px} .dm-cmp b{font-size:22px;color:#00E0FF;animation:dmBlink 1s infinite}
+@keyframes dmBlink{50%{opacity:.3}}
+.dm-in{display:flex;flex-direction:column;gap:6px;margin-top:20px;font-size:12.5px;color:#4A5568} .dm-in input{height:48px;border:1px solid #E3E8EF;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:#0E1726;background:#F8FAFC}
+.dm-otp{display:flex;gap:8px;margin-top:22px} .dm-otp span{flex:1;height:54px;border-radius:10px;border:1.5px solid #0063FF;display:grid;place-items:center;font-size:22px;font-weight:700;background:#EBF3FF}
+.dm-dots{display:flex;justify-content:center;gap:14px;margin-top:30px} .dm-dots i{width:16px;height:16px;border-radius:50%;background:#E3E8EF} .dm-dots i.on{background:#0063FF}
+.dm-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .dm-keys button{height:52px;border:0;border-radius:12px;background:#F4F6FA;font:inherit;font-size:21px;font-weight:600;color:#0E1726;cursor:pointer} .dm-keys button:active{background:#D6E6FF}
+.dm-mp{width:100%;box-sizing:border-box;margin-top:16px;padding:16px 18px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#0063FF,#00A3FF);box-shadow:0 10px 24px rgba(0,99,255,.3);display:flex;flex-direction:column;gap:4px}
+.dm-mp .h{display:flex;justify-content:space-between;font-size:11px;opacity:.85;margin-bottom:10px} .dm-mp .n{font-size:18px} .dm-mp > span{font-size:12px;opacity:.85} .dm-mp .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px} .dm-mp .t span{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.2)} .dm-mp svg{width:12px;height:12px}
 .seg{display:inline-flex;padding:3px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
 .seg button{border:0;background:none;height:26px;padding:0 10px;border-radius:6px;font-size:12.5px;cursor:pointer;color:var(--ink-2);font-weight:500}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
@@ -1269,6 +1343,9 @@ Object.assign(IC, {
   grip:'<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
   qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h3v3"/>',
   phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  play:'<path d="M7 4.5v15l12-7.5z"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   unlock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
   swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
 });
@@ -1726,14 +1803,15 @@ const MENU = [
   { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] },
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
   { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
-  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK'],['demo','데모 앱/웹']] },
+  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK']] },
   { id:'custom', l:'화면 커스터마이즈', i:'palette', only:['head','master'] },
+  { id:'sdemo', l:'SIGNION DEMO', i:'monitor', only:['head','master'] },
 ];
 const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboard' : 'login'));
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
    계정마다 저장(a.perm = { 메뉴: 'vcedx' }), 발급 관리자는 자기 권한 안에서만 부여. 대시보드 조회는 항상 허용 */
 const OPS = [['v','조회','View'],['c','등록','Create'],['e','수정','Edit'],['d','삭제','Delete'],['x','다운로드','Download / Export']];
-const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx', custom:'ve' };
+const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx', custom:'ve', sdemo:'v' };
 const STAFF_DEF = { dashboard:'v', start:'vc', history:'vce', usage:'v', retention:'v', logs:'v' };
 const lvMenus = lv => MENU.filter(m => m.id && (lv === 'staff' ? (!m.only || m.only.includes('sub')) && m.id !== 'accounts' : !m.only || m.only.includes(lv)));
 const permDef = lv => Object.fromEntries(lvMenus(lv).map(m => [m.id, lv === 'staff' ? (STAFF_DEF[m.id] || '') : PERM_OPS[m.id]]));
@@ -1770,7 +1848,7 @@ function render() {
   if (p === 'issue') { location.hash = arg ? '#/customer/' + arg : '#/history'; return; } /* C4 독립 메뉴 제거 → 고객 상세 */
   let body;
   if (!allowed(p)) body = Denied(p);
-  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg), custom:() => Custom(arg) })[p]?.() ?? Dashboard();
+  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg), sdemo:DemoPage, custom:() => Custom(arg) })[p]?.() ?? Dashboard();
   root.innerHTML = Shell(p, Banner(p) + body, arg);
   if (r !== lastR) window.scrollTo(0, 0); lastR = r;
   bindPage(p); roPaint(p);
@@ -2062,7 +2140,7 @@ document.addEventListener('change', e => { const s = e.target.closest?.('[data-a
    - 자료실: 연동 규격서 · OpenAPI · 오류 코드표 · Postman · 웹훅 예시 · 테스트 데이터 · 샘플 앱, 문서 개정 이력
    다운로드는 관리자 사용 로그에 남음. 주소 · 패키지명은 모두 예시(.example). 프로토타입은 실제 SDK 바이너리 대신 안내 파일을 내려받음
    ===================================================================== */
-const DEV_KIDS = [['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK'],['demo','데모 앱/웹']];
+const DEV_KIDS = [['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK']];
 const SDK_PLAT = [
   { id:'ios', l:'iOS', v:'3.7.6', date:'2026-10-28', min:'iOS 14.0 이상 · Xcode 15 이상 · Swift 5.9', size:'8.4MB', core:true,
     install:[['CocoaPods', "pod 'SignionSDK', '~> 3.7'"], ['Swift Package Manager', 'https://sdk.signion.example/ios/SignionSDK.git\n# Dependency Rule: Up to Next Minor Version · 3.7.0']],
@@ -2117,7 +2195,7 @@ const devTagB = t => badge(t, SDK_TAG[t] ?? '');
 function Dev(sub) {
   DEV_SNIP.length = 0; if (sub === 'sdk') sub = 'android'; sub = DEV_KIDS.some(k => k[0] === sub) ? sub : DEV_KIDS[0][0];
   if (SDK_HIST[sub]) return DevSdkP(sub);
-  return ({ spec:DevSpec, demo:DevDemo })[sub]();
+  return DevSpec();
 }
 /* 연동 규격서 — 다운로드가 아니라 화면에서 HTML로 봄. 목록: 버전(누르면 그 버전 규격서 열림) · 개정일 · 개정 내용 */
 const specN = v => +v.replace('v', '');
@@ -2195,13 +2273,6 @@ function DevSdkP(pid) {
   const P = SDK_PLAT.find(p => p.id === pid), H = [...SDK_HIST[pid]].reverse();
   return devPage(`${P.l} SDK`, [`최신 버전의 ${P.l} SDK를 제공합니다.`, '아래 버전 버튼을 누르면 원하는 버전의 SDK를 내려받습니다.'],
     devVT('배포일', '버전 설명', H.map(([v, d, items, var_]) => `<tr><td><button class="dev-vb" data-act="dev-dl" data-f="sdk-${pid}@${v}${var_ ? '~' + var_ : ''}" title="${P.l} SDK ${v} 내려받기">${v}${var_ ? ` (${esc(var_)})` : ''}</button></td><td class="num">${d}</td><td>${esc(items.map(i => i[1]).join(', '))}</td></tr>`)));
-}
-function DevDemo() {
-  return `<section class="card dev-pg"><h1>SIGNION 데모 앱/웹</h1><p>여권 · 안면 인증 흐름을 직접 해 볼 수 있는 SIGNION 데모 앱을 설치하거나 데모 웹에서 바로 체험할 수 있습니다.</p>
-    <h2>다운로드 · 접속 링크</h2><p>플랫폼별로 데모 앱 설치 링크와 데모 웹 접속 안내를 제공합니다.</p>
-    <div class="dev-apps">${DEV_DEMO.map(d => `<button type="button" class="dev-app ${d.st === 'on' ? '' : 'off'}" ${d.st === 'on' ? `data-act="dev-dl" data-f="demo-${d.id}" title="v${d.v} · ${esc(d.note)}"` : `disabled title="${esc(d.note)}"`}>
-      <div class="dev-ai"><span class="dev-logo">${logo('sym')}</span><span class="dev-x">×</span><span class="dev-pl">${esc(d.l)}</span></div>
-      <div class="dev-at"><b>SIGNION 데모 ${d.web ? '웹' : '앱'}</b></div></button>`).join('')}</div></section>`;
 }
 /* 다운로드 파일 내용 (프로토타입 예시) */
 function devFile(id) {
@@ -2378,18 +2449,14 @@ const czArg = () => { const a = route().split('/')[1]; return a && czAgs().inclu
 THC = { route:() => route().startsWith('custom/') && !!czArg(), id:czArg, saved:id => CZ[id] || (CZ[id] = { ...TH_DEF, by:'', at:'' }),
   ed:() => S.role !== 'head' && can('custom', 'e'), name:id => AG[id]?.name || id, url:id => `kyc.${(AG[id]?.code || 'partner').toLowerCase()}.example`,
   who:() => me().id, now:() => `${TODAY} ${nowT().slice(0, 5)}`, onSave:(id, chg) => addLog('화면 커스터마이즈 저장', `${AG[id]?.name || id} · ${chg.join(', ')}`), render:() => render() };
+/* 목록 없이 바로 편집 화면 — 마스터는 내 대리점, KT 헤드마스터는 위쪽 선택 칸에서 대리점을 바꿔 조회 */
 function Custom(arg) {
-  const id = arg && czAgs().includes(arg) ? arg : null, ed = THC.ed();
-  if (id) return thEditor(id, { back:`<a class="btn btn-sm" href="#/custom">${ic('chevl')}목록</a>`, sub:`<span class="mono">${esc(AG[id]?.code || '')}</span> · ${S.role === 'head' ? 'KT 조회 전용 — 화면 설정은 각 대리점 마스터가 바꿉니다' : 'SIGNION 백오피스 › 화면 커스터마이즈와 같은 화면 · 같은 값 · 저장하면 다음 인증부터 적용'}` });
-  const L = czAgs();
-  return PH('화면 커스터마이즈', `${S.role === 'head' ? '대리점별' : '우리 대리점'} 고객이 보는 SDK · Web 본인인증 화면(SDK 테마 · 로고 · 색상)을 확인하고 수정합니다. SIGNION 백오피스에서도 같은 화면으로 확인 · 수정할 수 있습니다.`)
-    + (S.role === 'head' ? `<div class="callout info" style="margin-bottom:16px">${ic('lock')}<div><b>KT 조회 전용</b> — 화면 설정은 각 대리점 마스터가 바꿉니다.</div></div>` : '')
-    + `<section class="card"><div class="card-h"><b>대리점</b><span class="sub">${L.length} · 설정함 ${L.filter(k => THC.saved(k).at).length}</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>대리점</th><th>대리점 코드</th><th>SDK 테마</th><th>색상</th><th>로고</th><th>마지막 저장</th><th></th></tr></thead><tbody>
-      ${L.map(k => { const t = thCur(k); return `<tr class="th-tr" data-czgo="${k}" tabindex="0"><td><b>${esc(AG[k]?.name || k)}</b>${thDirty(k) ? ' <span class="th-dirty">저장 안 됨</span>' : ''}${!t.at ? ' <span class="badge">기본값</span>' : ''}</td><td class="mono">${esc(AG[k]?.code || '')}</td>
-        <td><span class="th-md sm m-${t.mode}"><em>Aa</em></span> ${TH_MODE.find(m => m[0] === t.mode)[1]}</td><td><span class="th-dots2">${['btnBg', 'btnFg', 'imgMain', 'imgSub', 'imgBg'].map(x => `<i style="background:${t[x]}" title="${TH_KEYS[x]} ${t[x]}"></i>`).join('')}</span></td>
-        <td>${t.logo ? '등록' : '<span class="muted">없음</span>'}</td><td class="num">${t.at ? `${t.at}<div class="muted mono th-ds">${esc(t.by)}</div>` : '<span class="muted">—</span>'}</td>
-        <td style="text-align:right"><span class="btn btn-sm">${ic(ed ? 'edit' : 'eye')}${ed ? '수정' : '보기'}</span></td></tr>`; }).join('')}</tbody></table></div></section>`;
+  const L = czAgs(), id = arg && L.includes(arg) ? arg : null;
+  if (!id) { location.replace('#/custom/' + L[0]); return ''; }
+  const pick = L.length > 1 ? `<select class="select" data-czsel aria-label="대리점 선택" style="width:auto;min-width:180px;height:32px">${L.map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${esc(AG[k]?.name || k)}</option>`).join('')}</select>` : '';
+  return thEditor(id, { back:pick, sub:`<span class="mono">${esc(AG[id]?.code || '')}</span> · ${S.role === 'head' ? 'KT 조회 전용 — 화면 설정은 각 대리점 마스터가 바꿉니다' : 'SIGNION 백오피스 › 화면 커스터마이즈와 같은 화면 · 같은 값 · 저장하면 다음 인증부터 적용'}` });
 }
+document.addEventListener('change', e => { const t = e.target.closest?.('[data-czsel]'); if (t) location.hash = '#/custom/' + t.value; });
 document.addEventListener('click', e => { const r = e.target.closest('[data-czgo]'); if (r && route() === 'custom') location.hash = '#/custom/' + r.dataset.czgo; });
 document.addEventListener('keydown', e => { const r = e.target.closest?.('[data-czgo]'); if (r && e.key === 'Enter' && route() === 'custom') location.hash = '#/custom/' + r.dataset.czgo; });
 const Denied = p => PH('접근 권한이 없습니다', `「${MENU.find(m => m.id === p)?.l || p}」 메뉴는 ${LV[S.role]} 권한에 제공되지 않습니다.`) + `<div class="callout info">${ic('shieldl')}<div>여권인증 · 고객 · 문서 관리 기능은 마스터 · 총괄 · 서브 모두 같고 데이터 접근 범위만 다릅니다. KT 헤드마스터는 여권인증 없이 전체 대리점 데이터를 조회만 합니다(수정 불가). 계약 · 요금 · 월 이용료 · 계정 관리는 마스터(대리점)와 KT 헤드마스터 메뉴입니다.</div></div>`;
@@ -3034,6 +3101,201 @@ document.addEventListener('keydown', e => { if (!MD?.cfm) return; const k = e.ke
   if ((k === 'y' && !typing) || (k === 'enter' && !typing && !tg.closest?.('.m-f .btn:not(.cfm-y), [data-act="close-modal"]'))) { e.preventDefault(); e.stopImmediatePropagation(); MD.onOk?.(); }
   else if ((k === 'n' && !typing) || k === 'escape') { e.preventDefault(); e.stopImmediatePropagation(); MD.no === 'acc-back' && MD.back ? MD.back() : closeModal(); } }, true);
 function closeModal() { $('#modal').classList.remove('on'); $('#mscrim').classList.remove('on'); MD = null; }
+/* =====================================================================
+   SIGNION DEMO — WEB · SDK 시연 화면 (파트너 관리자)
+   · 실제 API · 서버 DATA 연동 없음 — 모든 화면 Hard Coding · 고정 Dummy Data (실제 고객 정보 아님)
+   · 서비스 5개: KYC Web / KYC App / Mobile Passport + Email / + PIN / Onboarding(초안)
+   · 모듈 체크를 바꾸면 데모 단계가 바로 바뀜 (번호 = 관리자 KYC Module 번호 · 실제 설정은 바뀌지 않음)
+   · NFC 단계는 PC 웹에서 실행하지 않음 → QR 표시 → 휴대폰 화면으로 이어서 진행
+   ===================================================================== */
+const DM_STEP = { terms:['약관 동의', 'file'], ocr:['여권 촬영', 'passport'], nfc:['여권 칩 확인', 'nfc'], face:['얼굴 확인', 'face'], email:['이메일 확인', 'mail'], pin:['비밀번호 설정', 'lock'] };
+const DM_SVC = [
+  { id:'web', t:'웹에서 본인 확인', d:'앱 설치 없이 인터넷 화면에서 확인해요', code:'KYC Web', ch:'pc', base:['ocr', 'face'] },
+  { id:'app', t:'앱에서 본인 확인', d:'여권 속 칩까지 확인해 더 안전해요', code:'KYC App', ch:'app', base:['ocr', 'nfc', 'face'] },
+  { id:'mp', t:'모바일여권 만들기', d:'이메일을 확인하고 휴대폰에 여권을 담아요', code:'Mobile Passport + Email', ch:'app', base:['ocr', 'nfc', 'face', 'email'] },
+  { id:'mpin', t:'비밀번호로 지키는 모바일여권', d:'비밀번호 6자리를 더해 나만 열 수 있어요', code:'Mobile Passport + Email + PIN', ch:'app', base:['ocr', 'nfc', 'face', 'email', 'pin'] },
+  { id:'onb', t:'처음 가입하기', d:'약관 동의부터 모바일여권까지 한 번에 해요', code:'Onboarding', ch:'app', draft:true, base:['terms', 'ocr', 'nfc', 'face', 'email', 'pin'] },
+];
+/* 가상 견본 (Dummy) — 실제 인물 · 여권 아님 */
+const DM_P = { name:'HONG GILDONG', kor:'홍길동', no:'M00000000', nat:'대한민국 (KOR)', birth:'1990-01-01', sex:'남 (M)', exp:'2033-05-20', mrz:['P<KORHONG<<GILDONG<<<<<<<<<<<<<<<<<<<<<<<<<<', 'M000000004KOR9001011M3305204<<<<<<<<<<<<<<06'], mail:'demo@signion.example', code:'482913' };
+const DM_TERMS = [['svc', '[필수] 서비스 이용약관', 1], ['pi', '[필수] 개인정보 수집 · 이용 동의', 1], ['uid', '[필수] 고유식별정보(여권번호) 처리 동의', 1], ['mk', '[선택] 이벤트 · 혜택 알림 받기', 0]];
+const DM_FAIL = { ocr:['OCR_001', '여권이 제대로 촬영되지 않았어요', '빛 반사 없이 여권 정보면 전체가 보이도록 다시 찍어 주세요.', '다시 촬영'], nfc:['NFC_002', '여권 칩을 읽지 못했어요', '여권을 휴대폰 뒷면 가운데에 대고, 끝날 때까지 움직이지 말아 주세요.', '다시 시도'], face:['LIV_007', '실제 얼굴인지 확인하지 못했어요', '화면이나 사진이 아닌 실제 얼굴로, 밝은 곳에서 정면을 보고 다시 시도해 주세요.', '다시 시도'] };
+const DM = { svc:'web', filt:'all', dev:'pc', sc:'ok', i:0, ph:0, failed:false, terms:{}, pin:'', mods:{}, t:0, auto:false, at:0 };
+const dmSvc = () => DM_SVC.find(x => x.id === DM.svc);
+const dmMods = s => DM.mods[s.id] ||= { exp:1, nfc:s.base.includes('nfc') ? 1 : 0, face:1, pin:s.base.includes('pin') ? 1 : 0 };
+const dmMob = s => s.base.includes('email');
+function dmSteps(s = dmSvc()) { const m = dmMods(s);
+  return ['intro', ...(s.base.includes('terms') ? ['terms'] : []), 'ocr', ...(s.ch !== 'pc' && m.nfc ? ['nfc'] : []), ...(m.face ? ['face'] : []), ...(dmMob(s) ? ['email'] : []), ...(dmMob(s) && m.pin ? ['pin'] : []), 'done']; }
+/* 관리자 KYC Module 번호와 같은 모듈 표 — [번호, 이름, 키, 상태(fix 고정 켜짐 · off 고정 꺼짐 · na App 전용 · opt 변경 가능), 하위] */
+function dmRows(s) { const pc = s.ch === 'pc', r = [
+  ['1', '여권 AI OCR 인식/인증', '', 'fix'], ['1-1', 'Web 연동', '', pc ? 'fix' : 'off', 1], ['1-2', 'SDK 연동', '', pc ? 'off' : 'fix', 1], ['1-5', '여권 유효기간 만료 날짜 검사', 'exp', 'opt', 1],
+  ['2', '전자여권 인식/인증 (NFC)', 'nfc', pc ? 'na' : 'opt'], ['3', '소유자 안면 인식/인증', 'face', 'opt']];
+  if (dmMob(s)) r.push(['5', '모바일여권 발급', '', 'fix'], ['', '이메일 확인', '', 'fix', 1], ['', '비밀번호 6자리 (PIN)', 'pin', 'opt', 1]);
+  if (s.base.includes('terms')) r.push(['5-4', 'Onboarding — 약관 동의', '', 'fix']);
+  return r; }
+const dmChips = s => dmSteps(s).filter(k => DM_STEP[k]).map(k => `<span>${ic(DM_STEP[k][1])}${DM_STEP[k][0]}</span>`).join('');
+/* 가짜 QR 무늬 (데모 표시용 — 실제 서비스는 세션 이어가기 URL을 QR로 발급) */
+function dmQR() { const n = 25, c = 6.4; let sd = 7, o = '';
+  const fin = (x, y) => `<rect x="${x * c}" y="${y * c}" width="${7 * c}" height="${7 * c}" fill="#0E1726"/><rect x="${(x + 1) * c}" y="${(y + 1) * c}" width="${5 * c}" height="${5 * c}" fill="#fff"/><rect x="${(x + 2) * c}" y="${(y + 2) * c}" width="${3 * c}" height="${3 * c}" fill="#0E1726"/>`;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if ((x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9)) continue; sd = (sd * 16807) % 2147483647; if (sd % 100 < 46) o += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}" fill="#0E1726"/>`; }
+  return `<svg class="dm-qr" viewBox="0 0 ${n * c} ${n * c}" role="img" aria-label="휴대폰으로 이어서 진행하는 QR 코드 (데모)">${o}${fin(0, 0)}${fin(n - 7, 0)}${fin(0, n - 7)}</svg>`; }
+const dmPassport = (scan) => `<div class="dm-pp ${scan ? 'scan' : ''}"><div class="h"><b>PASSPORT</b><span>여권 · SAMPLE</span></div><div class="m"><i class="ph">${ic('user')}</i><div class="f"><span>성명 / Name</span><b>${DM_P.name}</b><span>여권번호 / No.</span><b>${DM_P.no}</b><span>만료일 / Expiry</span><b>${DM_P.exp}</b></div></div><div class="mrz">${DM_P.mrz.join('<br>')}</div></div>`;
+function dmScreen() {
+  const s = dmSvc(), st = dmSteps(s), k = st[DM.i], ph = DM.ph, m = dmMods(s), mob = dmMob(s);
+  const btn = (l, a, x = '', dis = false) => `<button type="button" class="dm-btn ${x}" data-dm="${a}" ${dis ? 'disabled' : ''}>${l}</button>`;
+  const head = (t, d = '') => `<h2 class="dm-t">${t}</h2>${d ? `<p class="dm-d">${d}</p>` : ''}`;
+  if (ph === 'f') { const [c, t, d, b] = DM_FAIL[k]; return `<div class="dm-c dm-fail"><div class="dm-ico bad">${ic('alert')}</div>${head(t, d)}<span class="dm-code">오류 코드 ${c} · 데모</span><div class="dm-sp"></div>${btn(b, 'retry')}${btn('처음으로', 'restart', 'ghost')}</div>`; }
+  if (k === 'intro') return `<div class="dm-c">${head(mob ? '모바일여권을 만듭니다' : '본인 확인을 시작합니다', `여권을 준비해 주세요. ${st.length - 2}단계로 진행됩니다.`)}
+      <ul class="dm-steps">${st.filter(x => DM_STEP[x]).map(x => `<li>${ic(DM_STEP[x][1])}<div><b>${DM_STEP[x][0]}</b><span>${{ terms:'서비스 이용에 필요한 약관에 동의합니다', ocr:'사진을 찍으면 여권 정보가 자동으로 입력됩니다', nfc:'여권 속 칩을 휴대폰으로 읽어 위조 여부를 확인합니다', face:'여권 사진과 같은 사람인지 확인합니다', email:'모바일여권을 받을 이메일을 확인합니다', pin:'나만 열 수 있도록 비밀번호 6자리를 정합니다' }[x]}</span></div></li>`).join('')}</ul>
+      <div class="dm-sp"></div>${btn('시작하기', 'start')}</div>`;
+  if (k === 'done') return `<div class="dm-c dm-done"><div class="dm-ico ok">${ic('check')}</div>${head(mob ? '모바일여권이 만들어졌어요' : '본인 확인이 끝났어요', mob ? '이제 휴대폰에서 여권 없이 본인을 확인할 수 있어요.' : '확인 결과가 이용 중인 서비스로 전달되었습니다.')}
+      ${mob ? `<div class="dm-mp"><div class="h"><b>MOBILE PASSPORT</b><span>SIGNION</span></div><b class="n">${DM_P.name}</b><span>${DM_P.no} · ${DM_P.nat}</span><div class="t"><span>${ic('mail')}${DM_P.mail}</span>${m.pin ? `<span>${ic('lock')}PIN 보호</span>` : ''}</div></div>`
+        : `<dl class="dm-res"><dt>성명</dt><dd>${DM_P.name}</dd><dt>여권번호</dt><dd>${DM_P.no}</dd>${st.filter(x => DM_STEP[x]).map(x => `<dt>${DM_STEP[x][0]}</dt><dd class="ok">${ic('check')}완료</dd>`).join('')}</dl>`}
+      <div class="dm-sp"></div>${btn('처음부터 다시 보기', 'restart', 'ghost')}</div>`;
+  if (k === 'terms') { const all = DM_TERMS.every(([t]) => DM.terms[t]), req = DM_TERMS.filter(x => x[2]).every(([t]) => DM.terms[t]);
+    return `<div class="dm-c">${head('약관에 동의해 주세요', '모바일여권 서비스를 이용하려면 아래 약관에 동의가 필요해요.')}
+      <label class="dm-ck all"><input type="checkbox" data-dm="termall" ${all ? 'checked' : ''}><b>전체 동의</b></label>
+      ${DM_TERMS.map(([t, l]) => `<label class="dm-ck"><input type="checkbox" data-dm="term" data-v="${t}" ${DM.terms[t] ? 'checked' : ''}><span>${l}</span><em>보기</em></label>`).join('')}
+      <div class="dm-sp"></div>${btn('동의하고 계속', 'next', '', !req)}</div>`; }
+  if (k === 'ocr') {
+    if (ph === 0) return `<div class="dm-c dark">${head('여권 정보면을 찍어 주세요', '사각형 안에 여권이 꽉 차도록 맞춰 주세요.')}<div class="dm-cam">${dmPassport(false)}<i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i></div><div class="dm-sp"></div><button type="button" class="dm-shot" data-dm="ph" data-v="1" aria-label="촬영"></button></div>`;
+    if (ph === 1) return `<div class="dm-c dark">${head('여권 정보를 읽고 있어요', '잠시만 기다려 주세요.')}<div class="dm-cam">${dmPassport(true)}</div><div class="dm-sp"></div><div class="dm-load"><i></i>AI OCR 판독 중</div></div>`;
+    return `<div class="dm-c">${head('여권 정보를 확인해 주세요', '사진에서 읽은 정보예요.')}
+      <dl class="dm-res"><dt>성명</dt><dd>${DM_P.name}</dd><dt>여권번호</dt><dd>${DM_P.no}</dd><dt>국적</dt><dd>${DM_P.nat}</dd><dt>생년월일</dt><dd>${DM_P.birth}</dd><dt>성별</dt><dd>${DM_P.sex}</dd><dt>만료일</dt><dd>${DM_P.exp}</dd>
+      <dt>MRZ 검증</dt><dd class="ok">${ic('check')}일치</dd>${m.exp ? `<dt>유효기간</dt><dd class="ok">${ic('check')}만료 전 (1-5)</dd>` : ''}</dl>
+      <div class="dm-sp"></div>${btn('정보가 맞아요', 'next')}${btn('다시 촬영', 'ph" data-v="0', 'ghost')}</div>`; }
+  if (k === 'nfc') {
+    if (DM.dev === 'pc') return `<div class="dm-c dm-qrw">${head('휴대폰으로 이어서 진행해 주세요', '여권 칩 확인은 NFC가 있는 휴대폰에서만 할 수 있어요.<br>휴대폰 카메라로 아래 QR 코드를 찍어 주세요.')}${dmQR()}<span class="dm-code">QR 유효시간 04:59 · 지금까지 한 단계는 그대로 이어져요</span><div class="dm-sp"></div>${btn(`${ic('phone')}QR을 스캔한 것으로 보기 (데모)`, 'qr')}</div>`;
+    if (ph === 0) return `<div class="dm-c">${head('여권을 휴대폰 뒷면에 대 주세요', '여권 뒤표지 안쪽에 칩이 있어요. 끝날 때까지 움직이지 마세요.')}<div class="dm-nfc"><i class="ph">${ic('phone')}</i><i class="bk"></i><span class="w"></span></div><div class="dm-sp"></div>${btn('여권을 댔어요', 'ph" data-v="1')}</div>`;
+    if (ph === 1) return `<div class="dm-c">${head('여권 칩을 읽고 있어요', '휴대폰과 여권을 그대로 두세요.')}<div class="dm-nfc on"><i class="ph">${ic('phone')}</i><i class="bk"></i><span class="w"></span></div><div class="dm-bar"><i></i></div><span class="dm-code">칩 데이터 읽기 · 서명 확인 (Passive Authentication)</span></div>`;
+    return `<div class="dm-c dm-done"><div class="dm-ico ok">${ic('check')}</div>${head('여권 칩을 확인했어요', '진짜 여권 칩이고, 사진으로 읽은 정보와 같아요.')}<dl class="dm-res"><dt>칩 서명</dt><dd class="ok">${ic('check')}정상</dd><dt>사진 정보와 비교</dt><dd class="ok">${ic('check')}일치</dd><dt>칩 얼굴 사진</dt><dd class="ok">${ic('check')}읽음</dd></dl><div class="dm-sp"></div>${btn('다음', 'next')}</div>`; }
+  if (k === 'face') {
+    if (ph === 0) return `<div class="dm-c dark">${head('얼굴을 원 안에 맞춰 주세요', '모자 · 마스크 · 선글라스는 벗어 주세요.')}<div class="dm-face"><i>${ic('user')}</i></div><div class="dm-sp"></div>${btn('얼굴 확인 시작', 'ph" data-v="1')}</div>`;
+    if (ph === 1) return `<div class="dm-c dark">${head('눈을 천천히 깜빡여 주세요', '살아있는 얼굴인지 확인하고 있어요.')}<div class="dm-face on"><i>${ic('user')}</i></div><div class="dm-sp"></div><div class="dm-load"><i></i>라이브니스 확인 중</div></div>`;
+    if (ph === 2) return `<div class="dm-c dark">${head('여권 사진과 비교하고 있어요', '잠시만 기다려 주세요.')}<div class="dm-cmp"><span><i>${ic('user')}</i>여권 사진</span><b>⇄</b><span><i>${ic('user')}</i>내 얼굴</span></div><div class="dm-sp"></div><div class="dm-load"><i></i>얼굴 비교 중</div></div>`;
+    return `<div class="dm-c dm-done"><div class="dm-ico ok">${ic('check')}</div>${head('얼굴 확인이 끝났어요', '여권 사진과 같은 사람이에요.')}<dl class="dm-res"><dt>라이브니스</dt><dd class="ok">${ic('check')}통과 · 0.97</dd><dt>얼굴 유사도</dt><dd class="ok">${ic('check')}0.96</dd></dl><div class="dm-sp"></div>${btn('다음', 'next')}</div>`; }
+  if (k === 'email') {
+    if (ph === 0) return `<div class="dm-c">${head('이메일을 확인해 주세요', '모바일여권 안내와 인증번호를 받을 이메일이에요.')}<label class="dm-in"><span>이메일</span><input type="email" value="${DM_P.mail}" readonly></label><span class="dm-code">데모: 실제 메일은 보내지 않아요</span><div class="dm-sp"></div>${btn('인증번호 받기', 'ph" data-v="1')}</div>`;
+    return `<div class="dm-c">${head('인증번호 6자리를 입력해 주세요', `${DM_P.mail}로 보낸 번호예요.`)}<div class="dm-otp">${[...DM_P.code].map(d => `<span>${d}</span>`).join('')}</div><span class="dm-code">데모: 인증번호가 자동으로 입력됐어요 · 남은 시간 02:58</span><div class="dm-sp"></div>${btn('확인', 'next')}</div>`; }
+  if (k === 'pin') {
+    const n = DM.pin.length, keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
+    return `<div class="dm-c">${head(ph === 0 ? '비밀번호 6자리를 정해 주세요' : '한 번 더 입력해 주세요', ph === 0 ? '모바일여권을 열 때 사용해요. 생년월일 같은 쉬운 번호는 피해 주세요.' : '확인을 위해 같은 번호를 입력해 주세요.')}
+      <div class="dm-dots">${Array.from({ length:6 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div><div class="dm-sp"></div>
+      <div class="dm-keys">${keys.map(x => x === '' ? '<span></span>' : `<button type="button" data-dm="key" data-v="${x}" aria-label="${x === 'del' ? '지우기' : x}">${x === 'del' ? '⌫' : x}</button>`).join('')}</div></div>`; }
+  return '';
+}
+function DemoPage() {
+  const s = dmSvc(), st = dmSteps(s), k = st[DM.i], m = dmMods(s), mob = dmMob(s);
+  const scs = [['ok', '문제없이 끝나는 경우'], ['ocr', '여권 촬영 실패'], ...(st.includes('nfc') ? [['nfc', '여권 칩 읽기 실패']] : []), ...(st.includes('face') ? [['face', '얼굴 확인 실패']] : [])];
+  const mid = st.filter(x => DM_STEP[x]), pos = mid.indexOf(k), scr = dmScreen();
+  const bar = pos > -1 ? `<div class="dm-prog">${mid.map((x, i) => `<i class="${i < pos ? 'done' : i === pos ? 'on' : ''}"></i>`).join('')}</div>` : '';
+  const dev = DM.dev === 'pc'
+    ? `<div class="dm-pc"><div class="dm-pc-b"><i></i><i></i><i></i><span>${ic('lock')}auth.signion.net${s.ch === 'pc' ? '' : '/app'}</span></div><div class="dm-pc-s"><div class="dm-scr">${bar}${scr}</div></div></div>`
+    : `<div class="dm-ph"><div class="dm-ph-n"></div><div class="dm-ph-st"><b>9:41</b><span>${s.ch === 'pc' ? 'auth.signion.net' : 'SIGNION SDK'}</span></div><div class="dm-scr">${bar}${scr}</div></div>`;
+  /* 진행 단계 — 누르면 그 단계로 바로 이동 */
+  const SL = { intro:['시작', 'play'], done:['완료', 'check'] };
+  const steps = st.map((x, i) => { const [l, icn] = DM_STEP[x] || SL[x], cls = i < DM.i ? 'done' : i === DM.i ? 'on' : '';
+    return `<li><button type="button" class="${cls}" data-dm="go" data-v="${i}" aria-current="${i === DM.i ? 'step' : 'false'}"><span class="b">${i < DM.i ? ic('check') : ic(icn)}</span>${l}</button></li>`; }).join('');
+  const rows = dmRows(s).map(([no, l, key, stt, sub]) => `<label class="dm-row ${sub ? 'sub' : ''} ${stt !== 'opt' ? 'fx' : ''}"><span class="no">${no || '·'}</span><span class="l">${l}${stt === 'fix' || stt === 'off' ? ' <em>고정</em>' : stt === 'na' ? ' <em>App 전용</em>' : ''}</span>
+      <input type="checkbox" ${stt === 'opt' ? `data-dmm="${key}" ${m[key] ? 'checked' : ''}` : `disabled ${stt === 'fix' ? 'checked' : ''}`} aria-label="${l}"></label>`).join('');
+  return PH('SIGNION DEMO', '서비스를 고르고 화면을 직접 눌러 보세요. 실제 API · 서버 연동 없이 가상 데이터로 동작합니다.')
+  + `<div class="dm-svcs" role="tablist" aria-label="데모 서비스">${DM_SVC.map(x => `<button type="button" role="tab" class="dm-svc ${x.id === s.id ? 'on' : ''}" data-dm="svc" data-v="${x.id}" aria-selected="${x.id === s.id}" title="${x.code}">
+      <span class="tg">${ic(x.ch === 'pc' ? 'monitor' : 'phone')}${x.ch === 'pc' ? 'PC · 웹' : '앱'}${x.draft ? '<em>초안</em>' : ''}</span><b>${x.t}</b></button>`).join('')}</div>
+  <div class="dm">
+    <div class="dm-stage ${DM.auto ? 'dm-auto' : ''}">
+      <div class="dm-tb">
+        <div class="seg" role="group" aria-label="기기">${[['pc', 'monitor', 'PC 웹'], ['mobile', 'phone', '휴대폰']].map(([v, i, l]) => `<button type="button" class="${DM.dev === v ? 'on' : ''}" data-dm="dev" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
+        <div class="dm-nav" role="group" aria-label="단계 이동"><button type="button" data-dm="prev" ${DM.i === 0 ? 'disabled' : ''}>‹ 이전</button>
+        <span class="pos">${DM.i + 1} / ${st.length}<b>${(DM_STEP[k] || SL[k])[0]}</b></span>
+        <button type="button" class="nx" data-dm="next" ${DM.i >= st.length - 1 ? 'disabled' : ''}>다음 ›</button></div>
+        <div class="r"><button type="button" class="btn btn-sm ${DM.auto ? 'on' : ''}" data-dm="auto" aria-pressed="${!!DM.auto}">${ic(DM.auto ? 'x' : 'play')}${DM.auto ? '멈춤' : '자동 재생'}</button>
+        <button type="button" class="btn btn-sm" data-dm="full" aria-pressed="${dmFull()}">${ic('monitor')}${dmFull() ? '발표 끝내기' : '발표 모드'}</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-dm="restart" title="처음부터 (R)" aria-label="처음부터">${ic('refresh')}</button></div>
+      </div>
+      ${dev}
+      <p class="dm-kbd"><kbd>←</kbd><kbd>→</kbd> 단계 이동 · <kbd>A</kbd> 자동 재생 · <kbd>R</kbd> 처음부터 · <kbd>F</kbd> 발표 모드${dmFull() ? ' · <kbd>Esc</kbd> 나가기' : ''}</p>
+      <p class="dm-cap">${ic('info')}체험용 화면입니다. 실제 촬영 · 메일 발송은 없고 여권과 인물은 가상 견본입니다.${DM.dev === 'pc' && st.includes('nfc') ? ' 여권 칩 확인은 PC에서 QR을 보여 주고 휴대폰으로 이어집니다.' : ''}</p>
+    </div>
+    <aside class="dm-side">
+      <section class="card"><div class="dm-sh">${s.t}</div><p class="dm-sd">${s.d}</p>
+        <ol class="dm-stp">${steps}</ol></section>
+      <section class="card"><div class="dm-sh">시연 상황</div>
+        <div class="dm-scs">${scs.map(([v, l]) => `<label class="${DM.sc === v ? 'on' : ''}"><input type="radio" name="dmsc" value="${v}" data-dm-sc ${DM.sc === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></section>
+      <details class="card dm-mod" ${DM.modOpen ? 'open' : ''} data-dm-mod><summary>${ic('settings')}<span>담당자용 모듈 설정</span><small>${s.code}</small></summary>
+        <div class="dm-rows">${rows}</div><p class="dm-note">체크를 바꾸면 단계가 바로 바뀝니다. 번호는 관리자 KYC Module 번호와 같고, 실제 설정은 바뀌지 않습니다.</p></details>
+    </aside>
+  </div>`;
+}
+/* 상태 바꾸기 → 다시 그리기 → 자동으로 넘어가는 단계(판독 · 확인 중)는 타이머 */
+/* 기기 화면이 창 높이 안에 다 보이도록 비율 그대로 축소 */
+function dmFit() { const d = $('.dm-ph, .dm-pc'); if (!d) return; d.style.zoom = '';
+  const top = d.getBoundingClientRect().top + scrollY, avail = innerHeight - top - 16;
+  d.style.zoom = Math.max(.7, Math.min(1, avail / d.offsetHeight)).toFixed(3); }
+window.addEventListener('resize', () => { if (route() === 'sdemo') dmFit(); });
+function dmGo() {
+  clearTimeout(DM.t); render();
+  const k = dmSteps()[DM.i], ph = DM.ph, fail = DM.sc === k && !DM.failed, after = (ms, fn) => DM.t = setTimeout(() => { if (route() === 'sdemo') { fn(); dmGo(); } }, ms);
+  if (k === 'ocr' && ph === 1) after(1500, () => DM.ph = fail ? 'f' : 2);
+  if (k === 'nfc' && ph === 1 && DM.dev === 'mobile') after(2200, () => DM.ph = fail ? 'f' : 2);
+  if (k === 'face' && ph === 1) after(1700, () => DM.ph = 2);
+  if (k === 'face' && ph === 2) after(1300, () => DM.ph = fail ? 'f' : 3);
+}
+const dmReset = () => { DM.i = 0; DM.ph = 0; DM.failed = false; DM.terms = {}; DM.pin = ''; };
+/* 자동 재생 — 화면 속 주 버튼을 차례로 눌러 끝까지 진행 (사용자가 누르면 멈춤) */
+const dmFull = () => document.documentElement.classList.contains('dm-full');
+function dmFullSet(on) { const h = document.documentElement; h.classList.toggle('dm-full', on);
+  if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && dmFull()) { dmFullSet(false); if (route() === 'sdemo') dmGo(); } });
+window.addEventListener('hashchange', () => { if (route() !== 'sdemo') { DM.auto = false; clearTimeout(DM.at); if (dmFull()) dmFullSet(false); } });
+function dmAutoTick() {
+  DM.at = 0; if (!DM.auto || route() !== 'sdemo') { DM.auto = false; return; }
+  const scr = $('.dm-scr'); let ms = 1200;
+  if (dmSteps()[DM.i] === 'done' || !scr) { DM.auto = false; return dmGo(); }
+  const all = scr.querySelector('[data-dm="termall"]'), key = scr.querySelector('[data-dm="key"]:not([data-v="del"])');
+  if (all && !all.checked) { all.checked = true; all.dispatchEvent(new Event('change', { bubbles:true })); ms = 800; }
+  else if (key) { if (DM.pin.length < 6) key.click(); ms = DM.pin.length < 6 ? 180 : 400; }
+  else scr.querySelector('.dm-btn:not(.ghost):not(:disabled), .dm-shot')?.click();
+  DM.at = setTimeout(dmAutoTick, ms);
+}
+function dmAuto(on) { clearTimeout(DM.at); DM.auto = on; if (on) { if (dmSteps()[DM.i] === 'done') dmReset(); DM.at = setTimeout(dmAutoTick, 700); } }
+document.addEventListener('keydown', e => { if (route() !== 'sdemo' || e.ctrlKey || e.metaKey || e.altKey || MD) return;
+  if (e.target.matches?.('input:not([type="checkbox"]):not([type="radio"]),textarea,select')) return;
+  const k = e.key.toLowerCase(), n = dmSteps().length;
+  if (k === 'escape' && dmFull()) { dmFullSet(false); return dmGo(); }
+  if (!['arrowleft', 'arrowright', 'r', 'a', 'f'].includes(k)) return; e.preventDefault();
+  if (k === 'a') { dmAuto(!DM.auto); return dmGo(); }
+  if (DM.auto) dmAuto(false);
+  if (k === 'f') dmFullSet(!dmFull());
+  else if (k === 'r') dmReset();
+  else { const i = Math.max(0, Math.min(n - 1, DM.i + (k === 'arrowright' ? 1 : -1))); if (i === DM.i) return; DM.i = i; DM.ph = 0; DM.pin = ''; DM.failed = false; }
+  dmGo(); });
+document.addEventListener('click', e => { if (route() !== 'sdemo') return;
+  if (e.isTrusted && DM.auto && e.target.closest('.dm, .dm-svcs') && !e.target.closest('[data-dm="auto"]')) dmAuto(false);
+  const b = e.target.closest('[data-dm]'); if (!b || b.disabled) return;
+  const a = b.dataset.dm, v = b.dataset.v;
+  if (a === 'term' || a === 'termall') return;
+  if (a === 'auto') { dmAuto(!DM.auto); return dmGo(); }
+  if (a === 'full') { dmFullSet(!dmFull()); return dmGo(); }
+  if (a === 'prev') { DM.i = Math.max(0, DM.i - 1); DM.ph = 0; DM.pin = ''; DM.failed = false; return dmGo(); }
+  if (a === 'svc') { if (DM.svc === v) return; DM.svc = v; DM.dev = dmSvc().ch === 'pc' ? 'pc' : 'mobile'; DM.sc = 'ok'; dmReset(); }
+  else if (a === 'go') { DM.i = +v; DM.ph = 0; DM.pin = ''; DM.failed = false; if (DM.i > 0 && dmSteps()[DM.i] === 'terms') DM.terms = {}; }
+  else if (a === 'dev') DM.dev = v;
+  else if (a === 'restart') dmReset();
+  else if (a === 'start') { DM.i = 1; DM.ph = 0; }
+  else if (a === 'next') { DM.i = Math.min(DM.i + 1, dmSteps().length - 1); DM.ph = 0; DM.failed = false; DM.pin = ''; }
+  else if (a === 'ph') DM.ph = +v;
+  else if (a === 'retry') { DM.failed = true; DM.ph = 0; }
+  else if (a === 'qr') { DM.dev = 'mobile'; DM.ph = 0; toast('휴대폰에서 여권 칩 확인을 이어서 진행합니다 (데모).'); }
+  else if (a === 'key') { if (v === 'del') DM.pin = DM.pin.slice(0, -1); else if (DM.pin.length < 6) DM.pin += v;
+    if (DM.pin.length === 6) { dmGo(); clearTimeout(DM.t); DM.t = setTimeout(() => { if (route() !== 'sdemo') return; if (DM.ph === 0) { DM.ph = 1; DM.pin = ''; } else { DM.i++; DM.ph = 0; DM.pin = ''; } dmGo(); }, 280); return; } }
+  dmGo(); });
+document.addEventListener('change', e => { if (route() !== 'sdemo') return; const t = e.target;
+  if (t.dataset.dm === 'term') { DM.terms[t.dataset.v] = t.checked; return dmGo(); }
+  if (t.dataset.dm === 'termall') { DM_TERMS.forEach(([k]) => DM.terms[k] = t.checked); return dmGo(); }
+  if (t.dataset.dmm) { DM.modOpen = true; dmMods(dmSvc())[t.dataset.dmm] = t.checked ? 1 : 0; if (!dmSteps().includes(DM.sc)) DM.sc = 'ok'; dmReset(); return dmGo(); }
+  if ('dmSc' in t.dataset) { DM.sc = t.value; dmReset(); dmGo(); } });
+
 function toast(msg, bad) { const t = document.createElement('div'); t.className = 'toast ' + (bad ? 'bad' : ''); t.innerHTML = ic(bad ? 'alert' : 'check') + esc(msg); $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2800); }
 const okBtns = (ok, danger) => `<div class="m-f"><button class="btn" data-act="close-modal">취소</button><button class="btn ${danger ? 'btn-df' : 'btn-p'}" data-act="modal-ok">${ok}</button></div>`;
 
@@ -3181,6 +3443,7 @@ function addFiles(tx, d, files) {
   toast(files.length > room ? `항목당 최대 ${MAXF}개 · 남은 월 처리 한도 안에서만 올립니다 — ${files.length - room}개는 제외했습니다.` : before !== c.stage ? `${d} 업로드 · 단계가 「${c.stage}」(으)로 바뀌었습니다.` : `${d} ${ok.length}건 업로드 완료`, files.length > room);
 }
 function bindPage(p) {
+  if (p === 'sdemo') dmFit();
   $('#gq')?.addEventListener('keydown', e => { if (e.key === 'Enter') { S.hist.q = e.target.value; S.hist.stage = 'all'; S.range.hist = [DP_MIN, TODAY]; location.hash = '#/history'; if (route() === 'history') render(); } });
   $('#hq')?.addEventListener('keydown', e => { if (e.key === 'Enter') { S.hist.q = e.target.value; render(); setTimeout(() => { const q = $('#hq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }); } });
   $('#fname')?.addEventListener('input', e => { S.fname = e.target.value; $('.fname-out').textContent = '→ ' + fileName(custBy(e.target.dataset.tx)); });
