@@ -244,7 +244,10 @@ table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 .qs-d .qs-pf{margin-top:0} .qs-d .qs-sum{margin-bottom:0}
 /* SIGNION DEMO */
 .dm-lt{padding:14px 16px;border-bottom:1px solid var(--line-2)} .dm-lt .sfield{max-width:320px}
-.dm-tbl td{vertical-align:top;padding-top:14px;padding-bottom:14px} .dm-tbl td svg.i{width:15px;height:15px;vertical-align:-3px;color:var(--muted)}
+.dm-tbl td{vertical-align:top;padding-top:14px;padding-bottom:14px}
+.dm-pick{margin-bottom:18px} .dm-pick .dm-tbl td{padding-top:10px;padding-bottom:10px} .dm-pick tbody tr{cursor:pointer} .dm-pick tbody tr:hover{background:var(--surface-2)}
+.dm-pick tbody tr.on{background:var(--brand-50)} .dm-pick tbody tr.on .dm-ln{color:var(--brand)} .dm-pick tr.on .dm-ln svg.i{width:13px;height:13px;color:var(--brand);margin-right:4px;vertical-align:-1px}
+html.dm-full .dm-pick{display:none} .dm-tbl td svg.i{width:15px;height:15px;vertical-align:-3px;color:var(--muted)}
 .dm-ln{font-weight:600} .dm-ld{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:normal}
 .dm-ic{display:inline-flex;gap:8px;margin-right:8px} .dm-lc{font-size:12px;color:var(--muted)}
 .dm-la{text-align:right;width:96px;white-space:nowrap} .dm-la .ibtn{display:inline-grid;place-items:center;margin-left:2px;vertical-align:top} .dm-run{color:var(--brand)!important} .dm-run svg.i{color:var(--brand)!important}
@@ -3178,11 +3181,11 @@ function closeModal() { $('#modal').classList.remove('on'); $('#mscrim').classLi
    ===================================================================== */
 const DM_STEP = { terms:['약관 동의', 'file'], ocr:['여권 촬영', 'passport'], nfc:['여권 칩 확인', 'nfc'], face:['얼굴 확인', 'face'], email:['이메일 확인', 'mail'], pin:['비밀번호 설정', 'lock'] };
 const DM_SVC = [
-  { id:'web', t:'웹에서 본인 확인', d:'앱 설치 없이 인터넷 화면에서 확인해요', code:'KYC Web', ch:'pc', base:['ocr', 'face'] },
-  { id:'app', t:'앱에서 본인 확인', d:'여권 속 칩까지 확인해 더 안전해요', code:'KYC App', ch:'app', base:['ocr', 'nfc', 'face'] },
+  { id:'web', t:'웹에서 본인 확인', d:'앱 설치 없이 인터넷 화면에서 확인해요', code:'KYC Web', svc:'KYC – Web', env:'Web (Mobile / PC / Tablet)', feat:'OCR 스캔 및 안면인식을 통한 본인 인증', ch:'pc', base:['ocr', 'face'] },
+  { id:'app', t:'앱에서 본인 확인', d:'여권 속 칩까지 확인해 더 안전해요', code:'KYC App', svc:'KYC – App', env:'App Only (iOS / Android)', feat:'OCR 스캔, NFC 칩 인증 및 안면인식을 통한 본인 인증', ch:'app', base:['ocr', 'nfc', 'face'] },
   { id:'mp', t:'모바일여권 만들기', d:'이메일을 확인하고 휴대폰에 여권을 담아요', code:'Mobile Passport + Email', ch:'app', base:['ocr', 'nfc', 'face', 'email'] },
-  { id:'mpin', t:'비밀번호로 지키는 모바일여권', d:'비밀번호 6자리를 더해 나만 열 수 있어요', code:'Mobile Passport + Email + PIN', ch:'app', base:['ocr', 'nfc', 'face', 'email', 'pin'] },
-  { id:'onb', t:'처음 가입하기', d:'약관 동의부터 모바일여권까지 한 번에 해요', code:'Onboarding', ch:'app', draft:true, base:['terms', 'ocr', 'nfc', 'face', 'email', 'pin'] },
+  { id:'mpin', t:'비밀번호로 지키는 모바일여권', d:'비밀번호 6자리를 더해 나만 열 수 있어요', code:'Mobile Passport + Email + PIN', svc:'Mobile Passport', env:'App Only (iOS / Android)', feat:'모바일여권 발급을 위한 전체 인증 절차', ch:'app', base:['ocr', 'nfc', 'face', 'email', 'pin'] },
+  { id:'onb', t:'처음 가입하기', d:'약관 동의부터 모바일여권까지 한 번에 해요', code:'Onboarding', svc:'Onboarding', env:'App Only (iOS / Android)', feat:'기존 등록 정보가 있으면 재등록 없이 인증 가능', ch:'app', draft:true, base:['terms', 'ocr', 'nfc', 'face', 'email', 'pin'] },
 ];
 /* 가상 견본 (Dummy) — 실제 인물 · 여권 아님 */
 const DM_P = { name:'HONG GILDONG', kor:'홍길동', no:'M00000000', nat:'대한민국 (KOR)', birth:'1990-01-01', sex:'남 (M)', exp:'2033-05-20', mrz:['P<KORHONG<<GILDONG<<<<<<<<<<<<<<<<<<<<<<<<<<', 'M000000004KOR9001011M3305204<<<<<<<<<<<<<<06'], mail:'demo@signion.example', code:'482913' };
@@ -3253,23 +3256,15 @@ function dmScreen() {
   return '';
 }
 /* 목록(#/sdemo) — 인증 흐름 목록에서 ▶ 실행 · 실행(#/sdemo/<흐름>) — 기기 화면 하나만 크게 */
-const dmOn = () => /^sdemo\/./.test(route());
+const dmOn = () => /^sdemo(\/|$)/.test(route());
 const DM_SL = { intro:['시작', 'play'], done:['완료', 'check'] };
 function DemoPage(arg) {
-  const s0 = DM_SVC.find(x => x.id === arg);
-  if (!s0) {
-    const rows = DM_SVC.map(x => { const st = dmSteps(x).filter(k => DM_STEP[k]);
-      return `<tr data-dmrun="${x.id}" data-q="${esc((x.t + ' ' + x.code + ' ' + x.d).toLowerCase())}">
-        <td><div class="dm-ln">${esc(x.t)}${x.draft ? ' <span class="badge">초안</span>' : ''}</div><div class="dm-ld">${esc(x.d)}</div></td>
-        <td><span class="dm-ic">${st.map(k => `<span title="${DM_STEP[k][0]}">${ic(DM_STEP[k][1])}</span>`).join('')}</span><span class="dm-lc">${st.length}단계</span></td>
-        <td>${ic(x.ch === 'pc' ? 'monitor' : 'phone')} ${x.ch === 'pc' ? 'PC 웹' : '앱'}</td>
-        <td class="muted">${esc(x.code)}</td>
-        <td class="dm-la"><button type="button" class="ibtn" data-dmlink="${x.id}" title="데모 링크 복사" aria-label="${esc(x.t)} 데모 링크 복사">${ic('link')}</button><button type="button" class="ibtn dm-run" data-dmrun="${x.id}" title="실행" aria-label="${esc(x.t)} 실행">${ic('play')}</button></td></tr>`; }).join('');
-    return PH('SIGNION DEMO', '인증 흐름을 골라 ▶ 실행하면 새 탭에서 화면을 직접 눌러 체험할 수 있습니다. 실제 API · 서버 연동 없이 가상 데이터로 동작합니다.')
-    + `<section class="card"><div class="dm-lt"><label class="sfield">${ic('search')}<input type="search" data-dmq placeholder="흐름 이름으로 검색" aria-label="흐름 이름으로 검색"></label></div>
-      <div class="tbl-wrap"><table class="tbl dm-tbl"><thead><tr><th>이름</th><th>단계</th><th>채널</th><th>서비스</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="dm-lf">검색 결과: <b data-dmcnt>${DM_SVC.length}</b></div></section>`;
-  }
+  /* 목록 페이지 없음 — 서비스 표와 데모 실행 화면을 한 화면에. 줄을 누르면 아래 데모가 바뀜 */
+  const list = DM_SVC.filter(x => x.svc), s0 = list.find(x => x.id === arg) || list.find(x => x.id === DM.svc) || list[0];
+  const pick = `<section class="card dm-pick"><div class="tbl-wrap"><table class="tbl dm-tbl"><thead><tr><th>서비스</th><th>지원 환경</th><th>주요 기능</th><th>단계</th></tr></thead><tbody>${list.map((x, n) => { const st = dmSteps(x).filter(k => DM_STEP[k]);
+    return `<tr data-dmrun="${x.id}" class="${x.id === s0.id ? 'on' : ''}" aria-selected="${x.id === s0.id}"><td><div class="dm-ln">${x.id === s0.id ? ic('play') : ''}${n + 1}. ${esc(x.svc)}${x.draft ? ' <span class="badge">초안</span>' : ''}</div></td>
+      <td>${ic(x.ch === 'pc' ? 'monitor' : 'phone')} ${esc(x.env)}</td><td>${esc(x.feat)}</td>
+      <td><span class="dm-ic">${st.map(k => `<span title="${DM_STEP[k][0]}">${ic(DM_STEP[k][1])}</span>`).join('')}</span><span class="dm-lc">${st.length}단계</span></td></tr>`; }).join('')}</tbody></table></div></section>`;
   if (DM.svc !== s0.id) { DM.svc = s0.id; DM.dev = s0.ch === 'pc' ? 'pc' : 'mobile'; DM.sc = 'ok'; dmReset(); }
   const s = dmSvc(), st = dmSteps(s), k = st[DM.i];
   const scs = [['ok', '정상 진행'], ['ocr', '여권 촬영 실패'], ...(st.includes('nfc') ? [['nfc', '여권 칩 읽기 실패']] : []), ...(st.includes('face') ? [['face', '얼굴 확인 실패']] : [])];
@@ -3278,8 +3273,8 @@ function DemoPage(arg) {
   const dev = DM.dev === 'pc'
     ? `<div class="dm-pc"><div class="dm-pc-b"><i></i><i></i><i></i><span>${ic('lock')}auth.signion.net${s.ch === 'pc' ? '' : '/app'}</span></div><div class="dm-pc-s"><div class="dm-scr">${bar}${scr}</div></div></div>`
     : `<div class="dm-ph"><div class="dm-ph-n"></div><div class="dm-ph-st"><b>9:41</b><span>${s.ch === 'pc' ? 'auth.signion.net' : 'SIGNION SDK'}</span></div><div class="dm-scr">${bar}${scr}</div></div>`;
-  return `<div class="dm-run-h">
-      <div class="dm-run-t"><a class="dm-back" href="#/sdemo">${ic('chevl')}SIGNION DEMO</a><h1>${esc(s.t)}${s.draft ? ' <span class="badge">초안</span>' : ''}</h1><span class="muted">${esc(s.code)} · ${mid.length}단계</span></div>
+  return PH('SIGNION DEMO', '서비스를 고르면 아래에서 화면을 직접 눌러 체험할 수 있습니다. 실제 API · 서버 연동 없이 가상 데이터로 동작합니다.') + pick + `<div class="dm-run-h">
+      <div class="dm-run-t"><h1>${esc(s.svc || s.t)}${s.draft ? ' <span class="badge">초안</span>' : ''}</h1><span class="muted">${esc(s.feat || s.code)} · ${mid.length}단계</span></div>
       <div class="dm-run-a">
         <select class="select" data-dm-sc aria-label="시연 상황">${scs.map(([v, l]) => `<option value="${v}" ${DM.sc === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <div class="seg" role="group" aria-label="기기">${[['pc', 'monitor', 'PC'], ['mobile', 'phone', '휴대폰']].map(([v, i, l]) => `<button type="button" class="${DM.dev === v ? 'on' : ''}" data-dm="dev" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
@@ -3295,15 +3290,14 @@ function DemoPage(arg) {
       <p class="dm-cap">${ic('info')}체험용 화면입니다. 실제 촬영 · 메일 발송은 없고 여권과 인물은 가상 견본입니다.${DM.dev === 'pc' && st.includes('nfc') ? ' 여권 칩 확인은 PC에서 QR을 보여 주고 휴대폰으로 이어집니다.' : ''}</p>
     </div>`;
 }
-document.addEventListener('click', e => { if (route() !== 'sdemo') return;
-  const l = e.target.closest('[data-dmlink]'); if (l) { const u = location.origin + location.pathname + '?demo=1#/sdemo/' + l.dataset.dmlink; navigator.clipboard?.writeText(u).catch(() => {}); toast('데모 링크를 복사했습니다.'); return; }
-  const r = e.target.closest('[data-dmrun]'); if (r) window.open(location.pathname + '?demo=1#/sdemo/' + r.dataset.dmrun, '_blank'); });
+document.addEventListener('click', e => { if (!dmOn()) return;
+  const r = e.target.closest('[data-dmrun]'); if (r && r.dataset.dmrun !== DM.svc) location.hash = '#/sdemo/' + r.dataset.dmrun; });
 document.addEventListener('input', e => { if (route() !== 'sdemo' || !e.target.matches('[data-dmq]')) return; const q = e.target.value.trim().toLowerCase(); let n = 0;
   $$('.dm-tbl tbody tr').forEach(tr => { const on = !q || tr.dataset.q.includes(q); tr.hidden = !on; n += on; }); $('[data-dmcnt]').textContent = n; });
 /* 상태 바꾸기 → 다시 그리기 → 자동으로 넘어가는 단계(판독 · 확인 중)는 타이머 */
 /* 기기 화면이 창 높이 안에 다 보이도록 비율 그대로 축소 */
 function dmFit() { const d = $('.dm-ph, .dm-pc'); if (!d) return; d.style.zoom = '';
-  const top = d.getBoundingClientRect().top + scrollY, avail = innerHeight - top - 16;
+  const avail = innerHeight - (dmFull() ? d.getBoundingClientRect().top + scrollY + 16 : 190);
   d.style.zoom = Math.max(.7, Math.min(1, avail / d.offsetHeight)).toFixed(3); }
 window.addEventListener('resize', () => { if (dmOn()) dmFit(); });
 function dmGo() {
