@@ -1441,20 +1441,29 @@ const ROLES = {
   master: { scope:'hi',    tier:1, label:'마스터',     range:'현대인피니티(대리점) 전체 고객' },
   general:{ scope:'vn',    tier:2, label:'총괄',       range:'본인 및 소속 서브 담당 고객 (베트남 총괄 · 영업소 3)' },
   sub:    { scope:'vn-hn', tier:3, label:'서브',       range:'본인 담당 고객' },
+  cs:     { scope:'cs',    tier:1, label:'데이터 저장 고객',   range:'한빛송금 — 인증 결과 · 인증자 정보 보관' },
+  cn:     { scope:'cn',    tier:2, label:'데이터 미저장 고객', range:'누리페이 — 인증 결과만 전달 (개인정보 미보관)' },
 };
 const ME = {
   head:   { id:'kt-ops01',  name:'한지수',          org:'KT 외국인개통팀',   ip:'121.140.33.9',  mail:'h•••••@kt.example' },
   master: { id:'hi-master', name:'윤재민',          org:'현대인피니티 본사', ip:'211.234.10.5',  mail:'y•••••@hyundai-infinity.example' },
   general:{ id:'vn-gm',     name:'Nguyen Quoc Bao', org:'베트남 총괄 사무소', ip:'113.160.92.7',  mail:'n•••••@vn-agency.example' },
   sub:    { id:'vn-hn-01',  name:'Pham Thi Thu',    org:'하노이 영업소',     ip:'103.21.148.22', mail:'p•••••@vn-agency.example' },
+  cs:     { id:'hanbit-admin', name:'서민호',        org:'한빛송금',          ip:'175.209.44.12', mail:'s•••••@hanbit.example' },
+  cn:     { id:'nuri-admin',   name:'정하은',        org:'누리페이',          ip:'59.10.71.30',   mail:'j•••••@nuri.example' },
 };
-const ROLE_BY_ID = { 'kt-ops01':'head', 'hi-master':'master', 'vn-gm':'general', 'vn-hn-01':'sub' };
-const LV = { head:'헤드마스터', master:'마스터', general:'총괄', sub:'서브', staff:'직원' };
-const LV_TIER = { head:0, master:1, general:2, sub:3, staff:4 };
+const ROLE_BY_ID = { 'kt-ops01':'head', 'hi-master':'master', 'vn-gm':'general', 'vn-hn-01':'sub', 'hanbit-admin':'cs', 'nuri-admin':'cn' };
+const LV = { head:'헤드마스터', master:'마스터', general:'총괄', sub:'서브', staff:'직원', cs:'데이터 저장 고객', cn:'데이터 미저장 고객' };
+const LV_TIER = { head:0, master:1, general:2, sub:3, staff:4, cs:1, cn:2 };
+/* 일반 고객사 (KT 아님) — 데이터 저장 고객 · 데이터 미저장 고객. 메뉴는 둘 다 같음: 대시보드 · KYC 조회 · 정산 관리 · 개발자 센터
+   인증 현황(국적 · 나이 · 성별 분포)은 데이터 저장 고객 대시보드에만 표시. 회사 · 수치는 모두 가상 */
+const CUS = { cs:{ name:'한빛송금', code:'CU-0101', store:true, tries:540, ok:503, price:900 }, cn:{ name:'누리페이', code:'CU-0102', store:false, tries:388, ok:357, price:700 } };
+const isCus = () => !!CUS[S.role];
+const CUS_MENU = ['dashboard', 'kyc', 'cset', 'dev'];
 /* 계정 등록 권한 — 마스터는 SIGNION 백오피스에서 파트너 등록 시 발급. 각 관리자는 바로 아래 관리자와 본인 조직의 직원을 등록 */
 const CAN_ADD = { head:[], master:['general','staff'], general:['sub','staff'], sub:['staff'] };
 /* 최초 로그인 인증번호를 받는 「지정된 관리자」 = 계정을 발급한 상위 관리자 */
-const ISSUER = { head:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, master:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, general:{ by:'hi-master · 윤재민', mail:'y•••••@hyundai-infinity.example' }, sub:{ by:'vn-gm · Nguyen Quoc Bao', mail:'n•••••@vn-agency.example' } };
+const ISSUER = { cs:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, cn:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, head:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, master:{ by:'SIGNION 백오피스', mail:'o•••••@lordsystem.example' }, general:{ by:'hi-master · 윤재민', mail:'y•••••@hyundai-infinity.example' }, sub:{ by:'vn-gm · Nguyen Quoc Bao', mail:'n•••••@vn-agency.example' } };
 const ORG = { id:'kt', name:'KT', lv:'head', c:[
   { id:'hi', name:'현대인피니티', lv:'master', c:[
     { id:'vn', name:'베트남 총괄 사무소', lv:'general', c:[{ id:'vn-hn', name:'하노이 영업소', lv:'sub' }, { id:'vn-hcm', name:'호찌민 영업소', lv:'sub' }, { id:'vn-dn', name:'다낭 영업소', lv:'sub' }] },
@@ -1857,11 +1866,11 @@ const root = $('#root');
    이용 · 정산: 대리점별 설정값(내부 어드민) 읽기 전용 반영 */
 const MENU = [
   { id:'dashboard', l:'대시보드', i:'grid' },
-  { sec:'서비스' }, { id:'start', l:'여권인증', i:'scan', only:['master','general','sub'] }, { id:'history', l:'인증결과', i:'shield' },
-  { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] },
+  { sec:'서비스' }, { id:'start', l:'여권인증', i:'scan', only:['master','general','sub'] }, { id:'history', l:'인증결과', i:'shield' }, { id:'kyc', l:'KYC 조회', i:'shield', only:['cs','cn'] },
+  { sec:'이용 & 정산' }, { id:'usage', l:'이용현황', i:'chart' }, { id:'contract', l:'계약 & 요금', i:'file', only:['head','master'] }, { id:'settle', l:'월 이용료', i:'coins', only:['head','master'] }, { id:'cset', l:'정산 관리', i:'file', only:['cs','cn'] },
   { sec:'관리' }, { id:'accounts', l:'계정 관리', i:'users', only:['head','master','general','sub'] }, { id:'retention', l:'개인정보 보관', i:'lock' }, { id:'logs', l:'관리자 사용 로그', i:'log' },
   { sec:'보안' }, { id:'abuse', l:'어뷰징 관리', i:'alert', only:['head','master'], kids:[['home','어뷰징 모니터링'],['country','국가별 모니터링'],['policy','탐지 · 차단 정책'],['event','어뷰징 이벤트 조회'],['log','어뷰징 로그 · 상세 이력']] },
-  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK']] },
+  { sec:'개발 · 연동' }, { id:'dev', l:'개발자 센터', i:'code', only:['head','master','cs','cn'], kids:[['spec','연동 규격서'],['android','Android SDK'],['ios','iOS SDK']] },
   { id:'custom', l:'화면 커스터마이즈', i:'palette', only:['head','master'] },
   { id:'sdemo', l:'SIGNION DEMO', i:'monitor', only:['head','master'] },
 ];
@@ -1869,13 +1878,13 @@ const route = () => (location.hash.replace(/^#\/?/, '') || (S.authed ? 'dashboar
 /* 메뉴별 권한 — View(조회) · Create(등록) · Edit(수정) · Delete(삭제) · Download/Export(다운로드)
    계정마다 저장(a.perm = { 메뉴: 'vcedx' }), 발급 관리자는 자기 권한 안에서만 부여. 대시보드 조회는 항상 허용 */
 const OPS = [['v','조회','View'],['c','등록','Create'],['e','수정','Edit'],['d','삭제','Delete'],['x','다운로드','Download / Export']];
-const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx', custom:'ve', sdemo:'v' };
+const PERM_OPS = { dashboard:'vx', start:'vc', history:'vcedx', usage:'vx', contract:'v', settle:'vx', accounts:'vcedx', retention:'vex', logs:'vx', abuse:'vx', dev:'vx', custom:'ve', sdemo:'v', kyc:'vx', cset:'vx' };
 const STAFF_DEF = { dashboard:'v', start:'vc', history:'vce', usage:'v', retention:'v', logs:'v' };
 const lvMenus = lv => MENU.filter(m => m.id && (lv === 'staff' ? (!m.only || m.only.includes('sub')) && m.id !== 'accounts' : !m.only || m.only.includes(lv)));
 const permDef = lv => Object.fromEntries(lvMenus(lv).map(m => [m.id, lv === 'staff' ? (STAFF_DEF[m.id] || '') : PERM_OPS[m.id]]));
 const permOf = id => { const a = ACCTS.find(x => x.id === id); return a?.perm || permDef(a?.lv || ROLE_BY_ID[id] || S.role); };
 const can = (menu, op) => S.role === 'head' ? op === 'v' || op === 'x' : (menu === 'dashboard' && op === 'v') || (permOf(me().id)[menu] || '').includes(op);
-const allowed = id => { const m = MENU.find(x => x.id === id); return (!m || !m.only || m.only.includes(S.role)) && (!PERM_OPS[id] || can(id, 'v')); };
+const allowed = id => { if (isCus() && !CUS_MENU.includes(id)) return false; const m = MENU.find(x => x.id === id); return (!m || !m.only || m.only.includes(S.role)) && (!PERM_OPS[id] || can(id, 'v')); };
 /* 버튼 → 필요한 권한 */
 const ACT_PERM = { xls:['history','x'], 'xls-raw':['history','x'], 'form-dl':['history','x'], dl:['history','x'], issue:['history','x'],
   review:['history','e'], 'review-sel':['history','e'], memo:['history','e'], up:['history','e'], reup:['history','e'], 'form-up':['history','e'], done:['history','e'], mv:['history','e'], tok:['history','e'], rm:['history','d'],
@@ -1906,7 +1915,7 @@ function render() {
   if (p === 'issue') { location.hash = arg ? '#/customer/' + arg : '#/history'; return; } /* C4 독립 메뉴 제거 → 고객 상세 */
   let body;
   if (!allowed(p)) body = Denied(p);
-  else body = ({ dashboard:Dashboard, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg), sdemo:() => DemoPage(arg), custom:() => Custom(arg) })[p]?.() ?? Dashboard();
+  else body = ({ dashboard:() => isCus() ? CDash() : Dashboard(), kyc:Kyc, cset:CSettle, history:History, customer:() => Customer(arg), start:Start, usage:Usage, contract:Contract, settle:Settle, accounts:Accounts, retention:Retention, logs:Logs, abuse:() => Abuse(arg), dev:() => Dev(arg), sdemo:() => DemoPage(arg), custom:() => Custom(arg) })[p]?.() ?? Dashboard();
   root.innerHTML = Shell(p, Banner(p) + body, arg);
   if (r !== lastR) window.scrollTo(0, 0); lastR = r;
   bindPage(p); roPaint(p);
@@ -1951,8 +1960,8 @@ function Shell(p, body, arg) {
       <button class="ibtn burger" data-act="burger" aria-label="메뉴">${ic('menu')}</button>
       <button class="ibtn fold-top" data-act="mini" aria-label="${fl}" title="${fl}">${ic('fold')}</button>
       <div class="crumb">${cr.map((c, i) => i === cr.length - 1 ? `<b>${esc(c)}</b>` : `<span>${esc(c)}</span>${ic('chev')}`).join('')}</div>
-      <label class="gsearch" style="margin-left:auto">${ic('search')}<input id="gq" placeholder="인증번호 · 고객 이름 검색" autocomplete="off"><kbd>Enter</kbd></label>
-      <span class="pill-kt">KT 외국인 휴대폰 개통</span>
+      ${isCus() ? `<span class="pill-kt" style="margin-left:auto">${esc(CUS[S.role].name)} · ${CUS[S.role].store ? '데이터 저장' : '데이터 미저장'}</span>` : `<label class="gsearch" style="margin-left:auto">${ic('search')}<input id="gq" placeholder="인증번호 · 고객 이름 검색" autocomplete="off"><kbd>Enter</kbd></label>
+      <span class="pill-kt">KT 외국인 휴대폰 개통</span>`}
       <div class="dd-wrap"><button class="role-btn" data-act="dd" aria-haspopup="true" title="프로토타입 전용: 위계별 화면 확인">${ic('swap')}보기 권한 · ${R.label}</button>
         <div class="dd" style="min-width:270px"><div class="dd-h">프로토타입 전용 — 위계별 화면 확인</div>${Object.keys(ROLES).map(k => `<button class="dd-i ${k === S.role ? 'on' : ''}" data-act="role" data-r="${k}">${tierB(k)}<span>${esc(ME[k].org)}<small>${ME[k].id} · ${esc(ROLES[k].range)}</small></span></button>`).join('')}</div></div>
       <button class="ibtn" data-act="theme" aria-label="테마 전환">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
@@ -2520,6 +2529,7 @@ document.addEventListener('keydown', e => { const r = e.target.closest?.('[data-
 const Denied = p => PH('접근 권한이 없습니다', `「${MENU.find(m => m.id === p)?.l || p}」 메뉴는 ${LV[S.role]} 권한에 제공되지 않습니다.`) + `<div class="callout info">${ic('shieldl')}<div>여권인증 · 고객 · 문서 관리 기능은 마스터 · 총괄 · 서브 모두 같고 데이터 접근 범위만 다릅니다. KT 헤드마스터는 여권인증 없이 전체 대리점 데이터를 조회만 합니다(수정 불가). 계약 · 요금 · 월 이용료 · 계정 관리는 마스터(대리점)와 KT 헤드마스터 메뉴입니다.</div></div>`;
 /* 한도 경고 · 초과 안내 — 보관 용량 잔여 10% 경고 / 초과 시 업로드 · 다운로드 차단 / 문서 처리 월 한도 도달 */
 function Banner(p) {
+  if (isCus()) return '';
   if (S.role === 'head') {
     const hot = Object.keys(AG).filter(k => { const s = agState(k); return s.warn || s.storOver || s.docFull; });
     return hot.length && p !== 'usage' ? `<div class="banner info">${ic('bell')}<span class="grow">한도 경고 · 초과 대리점 <b>${hot.length}곳</b> — ${hot.map(k => esc(AG[k].name)).join(', ')}</span><a class="btn btn-sm" href="#/usage">이용 현황</a></div>` : '';
@@ -2609,8 +2619,7 @@ function Dashboard() {
 
   XLD.dash = { a, b, s, tot, series, kr, tries, ok, fail, open, dm, vt };
   return PH('대시보드', '', dpBtn('dash', '조회 기간') + xlBtn('xl-dash'))
-    + stages + `<div class="g2">${trend}${comp}</div>` + orgs
-    + (['head', 'master'].includes(S.role) ? qsSection() : '');
+    + stages + `<div class="g2">${trend}${comp}</div>` + orgs;
 }
 
 /* ---------- 인증 결과 (C1 · C2 통합) ---------- */
@@ -3390,6 +3399,12 @@ const QSTAT = (() => {
       for (let j = 0; j < ok; j++) { const k = c.mix[wp(c.mix.map(m => m[1]))][0]; x.nat[k] = (x.nat[k] || 0) + 1; x.age[wp([3, 46, 31, 13, 5, 2])]++; x.gen[wp([58, 41.9, .1])]++; }
       days.push(x); });
     out[id] = days; });
+  /* 데이터 저장 고객만 — 미저장 고객은 인증자 정보가 없어 분포를 만들지 않음 */
+  const cid = 'cs', cc = { mix:[['VNM', 34], ['PHL', 18], ['UZB', 14], ['NPL', 12], ['IDN', 9], ['THA', 7], ['KHM', 4], ['MNG', 2]] }, nA = scaleInts(DAILY, CUS[cid].tries), okA = scaleInts(DAILY, CUS[cid].ok);
+  out[cid] = DAYS.map((d, i) => { const n = nA[i], ok = Math.min(n, okA[i]), x = { d, n, ok, nat:{}, age:QS_AGE.map(() => 0), gen:QS_GEN.map(() => 0), fr:QS_FR.map(() => 0) };
+    for (let j = 0; j < n - ok; j++) x.fr[wp([22, 18, 20, 12, 16, 12])]++;
+    for (let j = 0; j < ok; j++) { const k = cc.mix[wp(cc.mix.map(m => m[1]))][0]; x.nat[k] = (x.nat[k] || 0) + 1; x.age[wp([2, 38, 34, 16, 7, 3])]++; x.gen[wp([55, 44.9, .1])]++; }
+    return x; });
   return out;
 })();
 function qsAgg(ids, from, to) {
@@ -3422,9 +3437,9 @@ const qsDelta = (v, pv, bad) => !pv ? '<span class="muted">이전 기간 자료 
 const qsLt = n => n > 0 && n < 5;
 const qsPct = (n, t) => t ? (n / t * 100).toFixed(1) + '%' : '—';
 function qsSection() {
-  const c = S.qs, head = S.role === 'head', ags = head ? Object.keys(AG) : [myAg() || 'hi'];
+  const c = S.qs, head = S.role === 'head', ags = isCus() ? [S.role] : head ? Object.keys(AG) : [myAg() || 'hi'];
   if (!head || !ags.includes(c.ag)) c.ag = head ? (ags.includes(c.ag) ? c.ag : '') : ags[0];
-  const ids = c.ag ? [c.ag] : ags, ag = c.ag ? AG[c.ag] : null, [from, to] = qsRange();
+  const ids = c.ag ? [c.ag] : ags, ag = c.ag ? AG[c.ag] || CUS[c.ag] : null, [from, to] = qsRange();
   const len = diffD(from, to) + 1, a = qsAgg(ids, from, to), pa = qsAgg(ids, addD(from, -len), addD(from, -1)), fail = a.n - a.ok, rate = a.n ? (a.ok / a.n * 100).toFixed(1) : '0.0';
   const per = from === to ? from : `${from} ~ ${to}`, okW = a.n ? a.ok / a.n * 100 : 0;
   const fr = QS_FR.map((l, i) => [l, a.fr[i]]).filter(([, n]) => n).sort((x, y) => y[1] - x[1]);
@@ -3438,7 +3453,7 @@ function qsSection() {
   const days = []; for (let d = to; d >= from; d = addD(d, -1)) days.push([d, a.day[d] || { n:0, ok:0 }]);
   const empty = t => `<div class="qs-empty">${t}</div>`;
     return `<div class="qs-d" id="qs">
-    <h2 class="qs-sec qs-top">인증 현황 <small>${ag ? esc(ag.name) : head ? 'KT 전체 대리점' : ''} · 집계 수치만 표시 · 개인별 내역 없음</small></h2>
+    <h2 class="qs-sec ${isCus() ? '' : 'qs-top'}">인증 현황 <small>${ag ? esc(ag.name) : head ? 'KT 전체 대리점' : ''} · 집계 수치만 표시 · 개인별 내역 없음</small></h2>
     <section class="card qs-pf">
       <div class="qs-pf-f" style="border-top:0">
         ${head ? `<select class="select" data-qs="ag" aria-label="대리점"><option value="">전체 대리점</option>${ags.map(k => `<option value="${k}" ${c.ag === k ? 'selected' : ''}>${esc(AG[k].name)} · ${AG[k].code}</option>`).join('')}</select>` : ''}
@@ -3478,6 +3493,64 @@ function qsSection() {
 }
 document.addEventListener('click', e => { if (route() !== 'dashboard') return; const b = e.target.closest('[data-qsr]'); if (!b) return; S.qs.rg = b.dataset.qsr; render(); });
 document.addEventListener('change', e => { if (route() !== 'dashboard') return; const t = e.target.closest?.('[data-qs]'); if (!t) return; S.qs[t.dataset.qs] = t.value; render(); });
+
+/* =====================================================================
+   일반 고객사 화면 — 데이터 저장 고객(cs) · 데이터 미저장 고객(cn). 메뉴 같음: 대시보드 · KYC 조회 · 정산 관리 · 개발자 센터
+   · 대시보드: 저장 고객 = 인증 현황 전체(국적 · 나이 · 성별 분포 포함) / 미저장 고객 = 건수 · 일별 추이만
+   · 모든 회사 · 인증 · 금액은 가상 데이터
+   ===================================================================== */
+const cusDays = c => { const nA = scaleInts(DAILY, c.tries), okA = scaleInts(DAILY, c.ok); return DAYS.map((d, i) => ({ d, n:nA[i], ok:Math.min(nA[i], okA[i]) })); };
+function CDash() {
+  const C = CUS[S.role];
+  if (C.store) return PH('대시보드', `${esc(C.name)} · ${C.code} · 데이터 저장 고객`) + qsSection();
+  const c = S.qs, [from, to] = qsRange(), len = diffD(from, to) + 1, per = from === to ? from : `${from} ~ ${to}`;
+  const all = cusDays(C), rows = all.filter(x => x.d >= from && x.d <= to), day = Object.fromEntries(rows.map(x => [x.d, x]));
+  const n = sum(rows.map(x => x.n)), ok = sum(rows.map(x => x.ok));
+  const seg = [['today', '오늘'], ['7', '7일'], ['30', '30일'], ['custom', '직접 설정']].map(([v, l]) => `<button type="button" class="${c.rg === v ? 'on' : ''}" data-qsr="${v}" aria-pressed="${c.rg === v}">${l}</button>`).join('');
+  const filt = `<section class="card qs-pf" style="margin-bottom:16px"><div class="qs-pf-f" style="border-top:0"><div class="seg" role="group" aria-label="기간">${seg}</div>
+    ${c.rg === 'custom' ? `<span class="qs-dt"><input type="date" class="input" data-qs="from" value="${c.from || from}" min="${PILOT}" max="${TODAY}" aria-label="시작일"> ~ <input type="date" class="input" data-qs="to" value="${c.to || to}" min="${PILOT}" max="${TODAY}" aria-label="종료일"></span>` : ''}
+    <span class="qs-per">${per} · ${len}일${from === PILOT && c.rg !== 'today' ? ' (시범 운영 시작일부터)' : ''}</span></div></section>`;
+  return PH('대시보드', `${esc(C.name)} · ${C.code} · 데이터 미저장 고객`)
+    + `<div class="callout info" style="margin-bottom:16px">${ic('lock')}<div><b>데이터 미저장 고객</b> — 인증 결과만 전달하고 이름 · 국적 · 여권 이미지 등 인증자 정보는 저장하지 않습니다. 그래서 인증자 분포(국적 · 나이 · 성별)는 제공되지 않습니다.</div></div>`
+    + filt + `<div class="kpis kpis-sm">${KPI('누적 인증', fmt(sum(all.map(x => x.n))), '건', '시범 운영 시작 이후', 'scan', 'hero')}${KPI('기간 내 인증', fmt(n), '건', per, 'shield')}${KPI('성공', fmt(ok), '건', `성공률 ${pct(ok, n)}%`, 'check')}${KPI('실패', fmt(n - ok), '건', `실패율 ${pct(n - ok, n)}%`, 'alert')}</div>`
+    + `<section class="card" style="margin-top:16px"><div class="card-h"><h3>일별 인증</h3><span class="sub">${per}</span><div class="r qs-lg"><span><i class="ok"></i>성공</span><span><i class="f"></i>실패</span></div></div><div class="card-b">${qsChart(from, to, day)}</div></section>`;
+}
+/* KYC 조회 — 저장 고객은 마스킹된 인증자 정보까지, 미저장 고객은 결과만 */
+const KYC_ROWS = (() => { let sd = 20261229; const r = () => (sd = (sd * 16807) % 2147483647, (sd - 1) / 2147483646);
+  const NM = ['NGUYEN V** A**', 'TRAN T** H**', 'SANTOS M** R**', 'KARIMOV B**', 'SHRESTHA R**', 'PUTRI D** A**', 'SOMCHAI K**', 'BATBAYAR T**', 'LE M** T**', 'REYES J** C**'];
+  const NT = ['VNM', 'VNM', 'PHL', 'UZB', 'NPL', 'IDN', 'THA', 'MNG', 'VNM', 'PHL'], FR = QS_FR;
+  const out = {}; Object.entries(CUS).forEach(([id, c]) => { const L = []; let d = TODAY;
+    for (let i = 0; i < 40; i++) { if (r() < .25) d = addD(d, -1); const okR = r() < c.ok / c.tries, k = Math.floor(r() * NM.length), h = 9 + Math.floor(r() * 10), m = Math.floor(r() * 60);
+      L.push({ dt:`${d} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`, ch:r() < .6 ? 'KYC App' : 'KYC Web', nm:NM[k], nat:NT[k], ok:okR, fr:okR ? '' : FR[Math.floor(r() * FR.length)] }); }
+    L.sort((x, y) => y.dt.localeCompare(x.dt)).forEach((x, i) => x.tx = `${id === 'cs' ? 'HB' : 'NR'}-${x.dt.slice(0, 10).replace(/-/g, '')}-${String(400 - i).padStart(4, '0')}`);
+    out[id] = L; });
+  return out; })();
+function Kyc() {
+  const C = CUS[S.role], st = C.store, L = KYC_ROWS[S.role];
+  const head = st ? '<th>일시</th><th>인증번호</th><th>서비스</th><th>이름</th><th>국적</th><th>결과</th><th>실패 사유</th>' : '<th>일시</th><th>인증번호</th><th>서비스</th><th>결과</th><th>실패 사유</th>';
+  const rows = L.map(x => `<tr data-kq="${esc((x.tx + ' ' + (st ? x.nm + ' ' + x.nat : '')).toLowerCase())}" data-kr="${x.ok ? 'ok' : 'f'}"><td class="num">${x.dt.slice(5)}</td><td class="mono">${x.tx}</td><td>${x.ch}</td>${st ? `<td>${esc(x.nm)}</td><td>${esc(QS_NAT[x.nat] || x.nat)}</td>` : ''}<td>${x.ok ? badge('성공', 'ok') : badge('실패', 'bad')}</td><td>${x.fr ? esc(x.fr) : '<span class="muted">—</span>'}</td></tr>`).join('');
+  return PH('KYC 조회', `${esc(C.name)} · ${st ? '인증자 정보는 마스킹되어 표시됩니다' : '인증 결과만 표시 — 인증자 정보는 저장하지 않습니다'}`)
+    + `<section class="card"><div class="tb"><label class="sfield" style="width:260px">${ic('search')}<input data-kyq placeholder="${st ? '인증번호 · 이름 · 국적' : '인증번호'} 검색" autocomplete="off"></label>
+      <select class="select" data-kyr aria-label="결과"><option value="">결과 전체</option><option value="ok">성공</option><option value="f">실패</option></select></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="tf">표시 <b class="num" data-kyc-n>${L.length}</b>건 · 최근 인증 ${L.length}건</div></section>`;
+}
+const kycFilter = () => { const q = ($('[data-kyq]')?.value || '').trim().toLowerCase(), rr = $('[data-kyr]')?.value || ''; let n = 0;
+  $$('tr[data-kq]').forEach(tr => { const on = (!q || tr.dataset.kq.includes(q)) && (!rr || tr.dataset.kr === rr); tr.hidden = !on; if (on) n++; });
+  const c = $('[data-kyc-n]'); if (c) c.textContent = n; };
+document.addEventListener('input', e => { if (route() === 'kyc' && e.target.closest?.('[data-kyq]')) kycFilter(); });
+document.addEventListener('change', e => { if (route() === 'kyc' && e.target.closest?.('[data-kyr]')) kycFilter(); });
+/* 정산 관리 — 월별 인증 · 과금(성공 건) · 금액 (VAT 별도) */
+function CSettle() {
+  const C = CUS[S.role], all = cusDays(C), ms = [...new Set(all.map(x => x.d.slice(0, 7)))].reverse();
+  const rows = ms.map(m => { const ds = all.filter(x => x.d.startsWith(m)), n = sum(ds.map(x => x.n)), ok = sum(ds.map(x => x.ok)), cur = m === TODAY.slice(0, 7);
+    return { m, per:`${ds[0].d} ~ ${ds[ds.length - 1].d}`, n, ok, amt:ok * C.price, cur }; });
+  const now = rows[0];
+  return PH('정산 관리', `${esc(C.name)} · 성공 건만 과금 · 단가 ${won(C.price)} · VAT 별도`)
+    + `<div class="kpis kpis-sm" style="margin-bottom:16px">${KPI('이번 달 과금 건수', fmt(now.ok), '건', `${now.per} · 인증 ${fmt(now.n)}건`, 'check', 'hero')}${KPI('이번 달 예상 금액', fmt(now.amt), '원', '월말 확정', 'coins')}${KPI('누적 청구 금액', fmt(sum(rows.map(x => x.amt))), '원', `${rows.length}개월`, 'file')}</div>`
+    + Card('월별 정산', `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>청구월</th><th>이용 기간</th><th class="n">인증</th><th class="n">과금 (성공)</th><th class="n">단가</th><th class="n">금액</th><th>상태</th></tr></thead><tbody>
+      ${rows.map(x => `<tr><td class="strong">${x.m}</td><td class="num">${x.per}</td><td class="n num">${fmt(x.n)}</td><td class="n num">${fmt(x.ok)}</td><td class="n num">${won(C.price)}</td><td class="n num strong">${won(x.amt)}</td><td>${x.cur ? badge('집계 중', 'info') : badge('청구 완료', 'ok')}</td></tr>`).join('')}</tbody></table></div>`, { flush:true, sub:'실패 · 중단 건은 청구하지 않습니다' });
+}
 
 function toast(msg, bad) { const t = document.createElement('div'); t.className = 'toast ' + (bad ? 'bad' : ''); t.innerHTML = ic(bad ? 'alert' : 'check') + esc(msg); $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2800); }
 const okBtns = (ok, danger) => `<div class="m-f"><button class="btn" data-act="close-modal">취소</button><button class="btn ${danger ? 'btn-df' : 'btn-p'}" data-act="modal-ok">${ok}</button></div>`;
